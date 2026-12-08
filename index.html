@@ -1235,6 +1235,73 @@ table.lb .v::after{content:"";height:8px;border-radius:4px;width:calc(var(--v)*1
 #comparison .legend.t1l .mk2,#comparison .legend.t1l .mk2 svg,#comparison .legend.t1l .mk2.y svg{width:20px;height:20px}
 @media (max-width:1100px){#comparison .scroll{margin:0;width:auto;max-width:100%;padding:6px 14px 10px;border-radius:18px}}
 @media (prefers-reduced-motion:reduce){#comparison .mk2,#comparison table.t1 .mk2 svg>*,#comparison table.t1 thead tr.ic .ichip{transition:none!important;animation:none!important}}
+
+/* agents table, after 4dcodebench's leaderboard: one column per task, a thin fill under each number, the first row lit */
+.qb .scroll:has(table.lb2){padding:6px 16px 10px;border:1px solid transparent;border-radius:24px;
+  background:linear-gradient(#F3F5FA,#F3F5FA) padding-box,linear-gradient(160deg,rgba(15,20,36,.17),rgba(15,20,36,.05) 55%,rgba(15,20,36,.11)) border-box}
+table.lb.lb2{min-width:860px;border:0;border-collapse:separate;border-spacing:0;table-layout:fixed}
+table.lb2 thead th{padding:14px 4px 12px;vertical-align:bottom;font:500 12.5px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--sub);white-space:normal;border-bottom:1px solid rgba(15,20,36,.2)}
+table.lb2 thead th:first-child{width:236px;padding-left:16px;text-align:left}
+table.lb2 thead th.tk{text-align:center;text-wrap:balance}
+table.lb2 tbody tr>*{padding:13px 4px;border-bottom:1px solid rgba(15,20,36,.07);transition:background-color .25s ease}
+table.lb2 tbody tr:last-child>*{border-bottom:0}
+table.lb2 tbody th{padding-left:16px;white-space:normal}
+table.lb2 tbody tr>:first-child{border-radius:14px 0 0 14px}
+table.lb2 tbody tr>:last-child{border-radius:0 14px 14px 0}
+table.lb2 tbody tr.us>*{background:#fff;border-bottom-color:transparent}
+table.lb2 tbody tr:hover>*{background:#fff}
+table.lb2 .ag{display:grid;grid-template-columns:10px minmax(0,1fr);align-items:center;gap:12px}
+table.lb2 .ag i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+table.lb2 .ag b{display:block;font-weight:600;color:var(--tk);white-space:nowrap}
+table.lb2 .ag .eff{font-weight:400;color:var(--sub)}
+table.lb2 .ag small{display:block;margin-top:3px;font:400 12.5px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--sub);white-space:nowrap}
+table.lb2 td.tk{text-align:center}
+table.lb2 .v{display:inline-grid;grid-template-columns:none;justify-items:center;gap:6px;width:40px;font-weight:500;color:var(--tk)}
+table.lb2 tr.us .v{font-weight:700}
+table.lb2 td.z .v{color:#A9AFBE;font-weight:400}
+table.lb2 .v::after{content:"";display:block;justify-self:start;width:100%;min-width:0;height:3px;border-radius:2px;transform:none;
+  background:linear-gradient(var(--c),var(--c)) 0 0/calc(var(--v)*1%) 100% no-repeat,rgba(15,20,36,.09);transition:background-size .9s cubic-bezier(.2,.75,.2,1) calc(var(--k,0)*.045s + .1s)}
+table.lb2 td.z .v::after{background:rgba(15,20,36,.06)}
+table.lb2.pre .v::after{background-size:0 100%,auto}
+table.lb2 tbody td:nth-child(3){--k:1}table.lb2 tbody td:nth-child(4){--k:2}table.lb2 tbody td:nth-child(5){--k:3}table.lb2 tbody td:nth-child(6){--k:4}table.lb2 tbody td:nth-child(7){--k:5}
+table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}table.lb2 tbody td:nth-child(10){--k:8}table.lb2 tbody td:nth-child(11){--k:9}
+@media (max-width:1100px){.qb .scroll:has(table.lb2){padding:4px 12px 8px;border-radius:18px}table.lb2 thead th:first-child{width:208px}}
+@media (max-width:900px){.qb .scroll:has(table.lb2){padding-left:0}table.lb2 thead th:first-child,table.lb2 tbody th{position:sticky;left:0;z-index:1;background:#F3F5FA;border-radius:0!important}table.lb2 tbody tr.us th,table.lb2 tbody tr:hover th{background:#fff}}
+@media (prefers-reduced-motion:reduce){table.lb2 .v::after,table.lb2 tbody tr>*{transition:none}}
+
+/* qualitative rows, after Fig. 5 of the paper */
+.colhead{border-bottom:0!important;padding-bottom:6px}
+.colhead div,.tclips{gap:34px}
+.colhead div span{position:relative;text-align:center}
+.colhead div span+span::before,.tclips figure+figure::before{content:"";position:absolute;top:50%;width:22px;height:10px;margin-top:-5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 12'%3E%3Cpath d='M1.2 6h24.6M20.6 1.4l5.4 4.6-5.4 4.6' fill='none' stroke='%23D6282C' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.colhead div span+span::before{left:-28px}
+.tasks{gap:16px;padding-top:8px}
+.task{border:1px solid transparent;border-radius:24px;padding:24px 22px;margin:0 -23px;
+  background:linear-gradient(#F3F5FA,#F3F5FA) padding-box,linear-gradient(160deg,rgba(15,20,36,.17),rgba(15,20,36,.05) 55%,rgba(15,20,36,.11)) border-box}
+.task h3{letter-spacing:-.015em}
+.tsucc{align-items:baseline;gap:3px}
+.tsucc span{color:var(--accent);font-weight:700}
+.tsucc small{color:var(--accent);font-weight:600;opacity:.72}
+.tbar{height:4px;border-radius:2px;background:rgba(15,20,36,.09);overflow:hidden}
+.tbar i{background:var(--accent);border-radius:2px}
+.subs li i{height:3px;border-radius:2px;background:linear-gradient(to right,#5C6477 var(--p),rgba(15,20,36,.1) var(--p))}
+.subs li.hard i{background:linear-gradient(to right,var(--accent) var(--p),rgba(15,20,36,.1) var(--p))}
+.subs li b{font-weight:600}
+.subs li.hard span{font-weight:500}
+.tclips figure{position:relative;border-radius:12px;transition:transform .45s cubic-bezier(.2,.75,.2,1),box-shadow .45s ease}
+.tclips video{border:0;border-radius:12px;box-shadow:0 0 0 1px rgba(15,20,36,.1)}
+.tclips figure+figure::before{left:-28px}
+@media (hover:hover){.tclips figure:hover{transform:translateY(-4px);box-shadow:0 26px 44px -24px rgba(91,108,240,.5),0 14px 26px -18px rgba(15,20,36,.28)}}
+@media (prefers-reduced-motion:no-preference){
+.tclips figure+figure::before{animation:q-flow 2.6s cubic-bezier(.45,0,.55,1) infinite}
+.tclips figure:nth-child(3)::before{animation-delay:.45s}
+}
+@keyframes q-flow{0%,100%{translate:-3px 0;opacity:.5}50%{translate:3px 0;opacity:1}}
+@media (max-width:1100px){.task{margin:0;padding:18px 16px;border-radius:20px}.colhead{padding-inline:17px}}
+@media (max-width:860px){.tclips figcaption{text-align:center}}
+@media (max-width:720px){.tclips{gap:28px}.tclips figure+figure::before{left:-25px}}
+@media (max-width:560px){.tclips{gap:34px}.tclips figure+figure::before{left:50%;top:-22px;margin-top:0;margin-left:-11px;rotate:90deg}
+@keyframes q-flow{0%,100%{translate:0 -3px;opacity:.5}50%{translate:0 3px;opacity:1}}}
 </style>
 </head>
 <body>
@@ -1555,13 +1622,13 @@ table.lb .v::after{content:"";height:8px;border-radius:4px;width:calc(var(--v)*1
       <div class="charts">
         <div class="qb">
           <div class="hx"><h4>Comparison with agents</h4><p class="st">Every agent is given one human demonstration per task and no teleoperation data; its reasoning effort is in brackets.</p></div>
-          <div class="scroll"><table class="lb">
-            <thead><tr><th scope="col" class="rk">#</th><th scope="col">Agent</th><th scope="col">Harness</th><th scope="col" class="sc">Average success (%)</th></tr></thead>
+          <div class="scroll"><table class="lb lb2">
+            <thead><tr><th scope="col">Agent</th><th scope="col" class="tk">Knot the rope</th><th scope="col" class="tk">Tie the shoelace</th><th scope="col" class="tk">Fold the T-shirt</th><th scope="col" class="tk">Shuffle the cards</th><th scope="col" class="tk">Fold a paper plane</th><th scope="col" class="tk">Fold a paper box</th><th scope="col" class="tk">Use the pipette</th><th scope="col" class="tk">Cut and serve the bread</th><th scope="col" class="tk">Make a snowball</th><th scope="col" class="tk">Fly a plane by hair dryer</th></tr></thead>
             <tbody>
-              <tr><td class="rk">1</td><th scope="row">STRING</th><td>Codex + STRING harness</td><td class="sc"><span class="v" style="--v:50">50.0</span></td></tr>
-              <tr><td class="rk">2</td><th scope="row">GPT-6 Astra [Max]</th><td>Codex</td><td class="sc"><span class="v" style="--v:2.5">2.5</span></td></tr>
-              <tr><td class="rk">3</td><th scope="row">Claude Opus 5.5 [High]</th><td>Claude Code</td><td class="sc"><span class="v" style="--v:2">2.0</span></td></tr>
-              <tr><td class="rk">4</td><th scope="row">Claude Fable 5.1 [High]</th><td>Claude Code</td><td class="sc"><span class="v" style="--v:1">1.0</span></td></tr>
+              <tr class="us" style="--c:#D6282C"><th scope="row"><span class="ag"><i></i><span><b>STRING</b><small>Codex + STRING harness</small></span></span></th><td class="tk"><span class="v" style="--v:65">65</span></td><td class="tk"><span class="v" style="--v:25">25</span></td><td class="tk"><span class="v" style="--v:60">60</span></td><td class="tk"><span class="v" style="--v:80">80</span></td><td class="tk"><span class="v" style="--v:30">30</span></td><td class="tk"><span class="v" style="--v:40">40</span></td><td class="tk"><span class="v" style="--v:40">40</span></td><td class="tk"><span class="v" style="--v:65">65</span></td><td class="tk"><span class="v" style="--v:65">65</span></td><td class="tk"><span class="v" style="--v:30">30</span></td></tr>
+              <tr style="--c:#257DE0"><th scope="row"><span class="ag"><i></i><span><b>GPT-6 Astra <span class="eff">[Max]</span></b><small>Codex</small></span></span></th><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk"><span class="v" style="--v:10">10</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk"><span class="v" style="--v:5">5</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk"><span class="v" style="--v:10">10</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td></tr>
+              <tr style="--c:#00A383"><th scope="row"><span class="ag"><i></i><span><b>Claude Opus 5.5 <span class="eff">[High]</span></b><small>Claude Code</small></span></span></th><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk"><span class="v" style="--v:15">15</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk"><span class="v" style="--v:5">5</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td></tr>
+              <tr style="--c:#6A4CE2"><th scope="row"><span class="ag"><i></i><span><b>Claude Fable 5.1 <span class="eff">[High]</span></b><small>Claude Code</small></span></span></th><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk"><span class="v" style="--v:10">10</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td></tr>
             </tbody>
           </table></div>
         <figure class="chart agents">
@@ -2680,4 +2747,13 @@ void main(){
   window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); window.addEventListener('load', focus);
   focus(); window.__chapFocus = focus;
 })();
-</script></body></html>
+</script><script>
+/* agents table: the fills under the numbers run out once, when the table comes into view */
+(function () {
+  var t = document.querySelector('table.lb2');
+  if (!t || !('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  t.classList.add('pre');
+  new IntersectionObserver(function (es, io) { if (!es[0].isIntersecting) return; io.disconnect(); t.classList.remove('pre'); }, { threshold: .3 }).observe(t);
+})();
+</script>
+</body></html>
