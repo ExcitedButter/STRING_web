@@ -1196,6 +1196,39 @@ table.lb .v::after{content:"";height:8px;border-radius:4px;width:calc(var(--v)*1
   #simulator .chapters .chap:nth-child(n).soft{filter:none;opacity:1;transform:none}
   #simulator .chapters.has-hover .chap:nth-child(n):not(.is-hover),#simulator .chapters.has-front .chap:nth-child(n):not(.is-front){filter:none;opacity:.5;transform:none}
   #simulator .chapters .chap:nth-child(n).is-hover,#simulator .chapters .chap:nth-child(n).is-front{transform:none}}
+
+#comparison .scroll{padding:8px 26px 12px;margin:0 -27px;width:calc(100% + 54px);max-width:none;border:1px solid transparent;border-radius:24px;
+  background:linear-gradient(#F3F5FA,#F3F5FA) padding-box,linear-gradient(160deg,rgba(15,20,36,.17),rgba(15,20,36,.05) 55%,rgba(15,20,36,.11)) border-box}
+#comparison table.t1{border-top:0;border-bottom:0;border-collapse:separate;border-spacing:0}
+#comparison table.t1 thead tr.hd th{border-bottom:1px solid rgba(15,20,36,.2)}
+#comparison table.t1 thead tr.grp th span{border-bottom-color:rgba(15,20,36,.2)}
+#comparison table.t1 tbody tr>*,#comparison table.t1 tbody tr.ours>*{border-bottom:1px solid rgba(15,20,36,.07);padding-top:17px;padding-bottom:17px}
+#comparison table.t1 tbody tr:last-child>*{border-bottom:0}
+#comparison table.t1 tbody th{padding-left:16px}
+#comparison table.t1 tbody tr>:first-child{border-radius:14px 0 0 14px!important}
+#comparison table.t1 tbody tr>:last-child{border-radius:0 14px 14px 0!important}
+#comparison table.t1 tbody tr:hover>*{background:#fff!important}
+#comparison table.t1 .hc,#comparison table.t1 tbody tr.ours>td.hc{background:rgba(255,255,255,.62)!important}
+#comparison table.t1 tbody tr:hover>.hc{background:#fff!important}
+#comparison table.t1 thead tr.ic .ichip{transition:scale .35s cubic-bezier(.2,.75,.2,1),translate .35s cubic-bezier(.2,.75,.2,1)}
+#comparison table.t1 thead tr.ic th.hc .ichip{scale:1.2;translate:0 -3px}
+/* gauges */
+#comparison .mk2,#comparison table.t1 tr.ours .mk2.y{position:relative;display:inline-block;width:44px;height:10px;border-radius:99px;vertical-align:middle;overflow:visible}
+#comparison .mk2 svg{display:none!important}
+#comparison .mk2::before{all:unset;content:""!important;position:absolute;inset:0;border-radius:99px;background:rgba(15,20,36,.1)}
+#comparison .mk2.n::before{background:none;box-shadow:inset 0 0 0 1.2px rgba(15,20,36,.16)}
+#comparison .mk2.y::after,#comparison .mk2.p::after{content:"";position:absolute;inset:0;border-radius:99px;
+  background:linear-gradient(#141826,#141826) 0 0/100% 100% no-repeat,linear-gradient(90deg,#D6282C,#8A5CE6 58%,#2F9BDB);
+  clip-path:inset(0 0 0 0 round 99px);transition:clip-path .8s cubic-bezier(.2,.75,.2,1) calc(var(--d,0s) + .3s),background-size .35s ease,box-shadow .35s ease,scale .35s cubic-bezier(.2,.75,.2,1)}
+#comparison .mk2.p::after{clip-path:inset(0 50% 0 0 round 99px)}
+#comparison table.t1.tpre:not(.tin) .mk2::after{clip-path:inset(0 100% 0 0 round 99px)}
+#comparison table.t1 tbody tr:hover .mk2::after,#comparison table.t1 td.hc .mk2::after{background-size:100% 0,auto}
+#comparison table.t1 tbody tr:hover td.hc .mk2::after{scale:1.14;box-shadow:0 6px 16px -6px rgba(138,92,230,.75)}
+#comparison .legend.t1l{margin-top:16px;gap:10px 30px}
+#comparison .legend.t1l .mk2{width:34px;height:9px}
+#comparison .legend.t1l{padding-left:0}
+@media (max-width:1100px){#comparison .scroll{margin:0;width:auto;max-width:100%;padding:6px 14px 10px;border-radius:18px}}
+@media (prefers-reduced-motion:reduce){#comparison .mk2::after,#comparison table.t1 thead tr.ic .ichip{transition:none}}
 </style>
 </head>
 <body>
