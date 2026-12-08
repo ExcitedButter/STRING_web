@@ -1174,6 +1174,28 @@ table.lb .v::after{content:"";height:8px;border-radius:4px;width:calc(var(--v)*1
 #simulator .chap .stats dd,#simulator .chap .stats .ms dd{color:var(--ink)}
 /* near the three buttons the dryer is gone and the pointer is an ordinary one */
 @media (hover:hover) and (pointer:fine){.hero.calm{cursor:auto}}
+
+#simulator .chapters .chap{--f:0;position:relative;cursor:pointer;border:1px solid transparent!important;
+  background:linear-gradient(#F3F5FA,#F3F5FA) padding-box,linear-gradient(160deg,rgba(15,20,36,.17),rgba(15,20,36,.05) 55%,rgba(15,20,36,.11)) border-box;
+  transition:transform .5s cubic-bezier(.2,.75,.2,1),filter .32s ease-out,opacity .32s ease-out,box-shadow .45s ease}
+#simulator .chapters .chap::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;
+  background:linear-gradient(120deg,rgba(214,40,44,.9),rgba(138,92,230,.7) 34%,rgba(47,155,219,.9) 67%,rgba(214,40,44,.9)) 0 0/300% 100%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  transition:opacity .45s ease}
+#simulator .chapters .chap:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+#simulator .chapters .chap:nth-child(n).soft{filter:blur(calc(var(--f)*4.5px)) saturate(calc(1 - var(--f)*.4));opacity:calc(1 - var(--f)*.42);transform:scale(calc(1 - var(--f)*.035))}
+#simulator .chapters.has-hover .chap:nth-child(n):not(.is-hover),#simulator .chapters.has-front .chap:nth-child(n):not(.is-front){filter:blur(6px) saturate(.55);opacity:.42;transform:scale(.975);box-shadow:none}
+#simulator .chapters .chap:nth-child(n).is-hover,#simulator .chapters .chap:nth-child(n).is-front{z-index:3;filter:none;opacity:1;transform:scale(1.04);
+  box-shadow:0 44px 100px -36px rgba(91,108,240,.5),0 26px 60px -28px rgba(15,20,36,.3)}
+#simulator .chapters .chap.is-hover::after,#simulator .chapters .chap.is-front::after{opacity:1;animation:chap-ring 7s linear infinite}
+@keyframes chap-ring{to{background-position:-300% 0}}
+@media (max-width:860px){#simulator .chapters .chap:nth-child(n).soft{filter:none;opacity:1;transform:none}
+  #simulator .chapters.has-hover .chap:nth-child(n):not(.is-hover),#simulator .chapters.has-front .chap:nth-child(n):not(.is-front){filter:none;opacity:.4;transform:none}
+  #simulator .chapters .chap:nth-child(n).is-hover,#simulator .chapters .chap:nth-child(n).is-front{transform:none}}
+@media (prefers-reduced-motion:reduce){#simulator .chapters .chap:nth-child(n),#simulator .chapters .chap::after{transition:none;animation:none}
+  #simulator .chapters .chap:nth-child(n).soft{filter:none;opacity:1;transform:none}
+  #simulator .chapters.has-hover .chap:nth-child(n):not(.is-hover),#simulator .chapters.has-front .chap:nth-child(n):not(.is-front){filter:none;opacity:.5;transform:none}
+  #simulator .chapters .chap:nth-child(n).is-hover,#simulator .chapters .chap:nth-child(n).is-front{transform:none}}
 </style>
 </head>
 <body>
@@ -2580,5 +2602,42 @@ void main(){
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   spy();
   window.__spy = spy;
+})();
+</script><script>
+/* STRING World clips: one card forward, the rest soft (as the task clips on the FACT page) */
+(function () {
+  var grid = document.querySelector('#simulator .chapters'); if (!grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.chap')), front = -1, hoverT = 0, tick = 0;
+  var small = window.matchMedia('(max-width:860px)'), calm = window.matchMedia('(prefers-reduced-motion:reduce)');
+  function hover(i) {
+    clearTimeout(hoverT);
+    if (i < 0) { hoverT = setTimeout(function () { grid.classList.remove('has-hover'); cards.forEach(function (c) { c.classList.remove('is-hover'); }); }, 130); return; }
+    grid.classList.add('has-hover'); cards.forEach(function (c, k) { c.classList.toggle('is-hover', k === i); });
+  }
+  function bring(i) {
+    front = i === front ? -1 : i; grid.classList.toggle('has-front', front >= 0);
+    cards.forEach(function (c, k) { c.classList.toggle('is-front', k === front); c.setAttribute('aria-pressed', String(k === front)); });
+  }
+  cards.forEach(function (c, i) {
+    c.tabIndex = 0; c.setAttribute('aria-pressed', 'false');
+    c.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !small.matches) hover(i); });
+    c.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover(-1); });
+    c.addEventListener('click', function (e) { if (e.target.closest('a')) return; if (String(window.getSelection())) return; bring(i); });
+    c.addEventListener('keydown', function (e) { if (e.target === c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); bring(i); } });
+  });
+  document.addEventListener('click', function (e) { if (front >= 0 && !e.target.closest('#simulator .chap')) bring(front); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && front >= 0) bring(front); });
+  function focus() {
+    tick = 0;
+    var vh = window.innerHeight, r0 = grid.getBoundingClientRect(), live = !calm.matches && !small.matches && r0.bottom > 0 && r0.top < vh;
+    cards.forEach(function (c) {
+      var f = 0;
+      if (live) { var r = c.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - vh / 2) / vh; f = Math.round(Math.max(0, Math.min(1, (d - .3) / .34)) * 40) / 40; }
+      if (c._f !== f) { c._f = f; c.style.setProperty('--f', f); c.classList.toggle('soft', f > 0); }
+    });
+  }
+  function ask() { if (!tick) tick = requestAnimationFrame(focus); }
+  window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); window.addEventListener('load', focus);
+  focus(); window.__chapFocus = focus;
 })();
 </script></body></html>
