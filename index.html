@@ -1306,6 +1306,138 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
 /* v156: the film and the Abstract a little wider */
 #film .in{max-width:1212px}
 .abs p{max-width:1030px}
+
+/* v157 ------------------------------------------------------------------------------------------------------------ */
+:root{--o1:#FF6A13;--o2:#FFA826;--o:#F26A1B}
+/* one width for everything: the FACT page's clip grid, min(1320px, 84vw) on screen (the page is zoomed .92) */
+@media (min-width:900px){
+  .in,#film .in{max-width:calc(min(1435px,91.3vw) + 32px)}
+  #simulator .sub:has(>.chapters){width:auto;max-width:none;left:auto;transform:none}
+  .abs p{max-width:none;font-size:21px;line-height:1.75}
+  .abs .in{justify-items:center}
+  .bib{max-width:none}
+  .bib pre{font-size:16.5px;line-height:1.8}
+  .bib{padding:30px 34px;border-radius:20px}
+  .shead,.rhead .shead{max-width:1080px}
+  .shead .st{max-width:none}
+  #agent .shead .lead{max-width:92ch}
+}
+/* STRING World clips: one forward, and everything else in the section goes soft behind it */
+#simulator .chapters.has-hover .chap:nth-child(n):not(.is-hover),#simulator .chapters.has-front .chap:nth-child(n):not(.is-front){filter:blur(7px) saturate(.5);opacity:.36;transform:scale(.97)}
+#simulator .chapters .chap:nth-child(n).is-hover,#simulator .chapters .chap:nth-child(n).is-front{transform:scale(1.06);
+  box-shadow:0 60px 120px -40px rgba(91,108,240,.55),0 30px 70px -30px rgba(15,20,36,.34)}
+#simulator .rhead,#simulations>.hx,#comparison,#film,#abstract .in,#agent .in{transition:filter .4s ease,opacity .4s ease}
+@media (min-width:861px) and (prefers-reduced-motion:no-preference){
+  #simulator:has(.chapters.has-hover,.chapters.has-front) :is(.rhead,#simulations>.hx,#comparison){filter:blur(5px) saturate(.6);opacity:.35}
+  main:has(#simulator .chapters.has-front) :is(#abstract .in,#agent .in,#film .film){filter:blur(5px) saturate(.6);opacity:.4}
+}
+/* Comparison: each glyph in its column's colour */
+table.t1 thead tr.ic .ichip .gl{display:block;height:34px;aspect-ratio:1.15;background:linear-gradient(140deg,color-mix(in oklab,var(--c) 78%,#fff),var(--c) 55%,color-mix(in oklab,var(--c) 82%,#101736));
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;transform-origin:50% 50%;will-change:transform}
+table.t1 thead tr.ic .ichip{position:relative;height:40px}
+table.t1 thead tr.ic .ichip::before{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 26%,transparent),transparent);pointer-events:none;transition:scale .35s ease,opacity .35s ease;opacity:.85}
+table.t1 thead tr.ic th.hc .ichip::before{scale:1.35;opacity:1}
+table.t1 thead tr.ic .gl.g-arrows{height:18px;aspect-ratio:2.6}
+table.t1 thead tr.ic .gl.g-wind{height:30px}
+table.t1 thead tr.ic .gl.g-tshirt{transform-origin:50% 0;animation:g-sway 4.6s ease-in-out infinite}
+table.t1 thead tr.ic .gl.g-hammer{transform-origin:22% 82%;animation:g-strike 3.4s cubic-bezier(.5,0,.3,1) infinite}
+table.t1 thead tr.ic .gl.g-snowflake{animation:g-turn 14s linear infinite}
+table.t1 thead tr.ic .gl.g-tint{transform-origin:50% 100%;animation:g-drop 3s cubic-bezier(.5,0,.6,1) infinite}
+table.t1 thead tr.ic .gl.g-guitar{transform-origin:30% 70%;animation:g-strum 3.8s linear infinite}
+table.t1 thead tr.ic .gl.g-wind{animation:g-blow 3.6s ease-in-out infinite}
+table.t1 thead tr.ic .gl.g-arrows{animation:g-pull 2.8s ease-in-out infinite}
+table.t1 thead tr.ic .gl.g-stethoscope{animation:g-beat 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){table.t1 thead tr.ic .gl{animation:none!important}}
+/* STRING Agent: the triptych as wide as the column, leaning as one parallelogram, its three clips parted by the page */
+.trinote{margin:-6px 0 0;text-align:center;font:400 var(--fss)/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--sub)}
+@media (min-width:700px){
+  .rhead>.tri,.tri{--s:0%;--k7:7deg;aspect-ratio:2.02;width:calc(100% - 84px);border-radius:30px;transform:skewX(calc(var(--k7)*-1));
+    box-shadow:0 0 0 1px rgba(15,20,36,.08),0 50px 90px -46px rgba(91,108,240,.5),0 30px 60px -36px rgba(15,20,36,.4)}
+  .tri video{transform:skewX(var(--k7)) scale(1.1)}
+  .tri figcaption b,.tri figcaption span{display:inline-block;transform:skewX(var(--k7))}
+  .cut.c1{clip-path:polygon(calc(var(--a) - 5px) 0,calc(var(--a) + 5px) 0,calc(var(--a) + 5px) 100%,calc(var(--a) - 5px) 100%)}
+  .cut.c2{clip-path:polygon(calc(var(--b) - 5px) 0,calc(var(--b) + 5px) 0,calc(var(--b) + 5px) 100%,calc(var(--b) - 5px) 100%)}
+  .cut,.cut.c1,.cut.c2{background:var(--band)}
+}
+/* the schema figure */
+#agent .sub{margin-top:56px;justify-items:center}
+#agent .sub .hx{justify-items:center;text-align:center}
+.schemafig{margin:6px 0 0;width:100%;display:grid;gap:16px;justify-items:center}
+.schemafig video{display:block;width:100%;height:auto;aspect-ratio:2500/1212;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(15,20,36,.1),0 50px 90px -50px rgba(91,108,240,.45),0 26px 50px -34px rgba(15,20,36,.3)}
+.schemafig figcaption{max-width:86ch;text-align:center;font:400 var(--fss)/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--sub)}
+/* Results in orange, after the first version of this page: the rate in ink, the hardest subgoal and the fills in orange */
+#results{--accent:var(--o)}
+.colhead div span+span::before,.tclips figure+figure::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 12'%3E%3Cpath d='M1.2 6h24.6M20.6 1.4l5.4 4.6-5.4 4.6' fill='none' stroke='%23F26A1B' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.task{position:relative;grid-template-columns:286px minmax(0,1fr);gap:30px;padding:26px 26px 26px 30px;margin:0;border-radius:26px;cursor:zoom-in;overflow:visible;
+  background:linear-gradient(#F3F5FA,#F3F5FA) padding-box,linear-gradient(160deg,rgba(15,20,36,.17),rgba(15,20,36,.05) 55%,rgba(15,20,36,.11)) border-box;
+  transition:transform .45s cubic-bezier(.2,.75,.2,1),box-shadow .45s ease,filter .35s ease,opacity .35s ease,background .35s ease}
+.task::before{content:"";position:absolute;left:-1px;top:26px;bottom:26px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(var(--o1),var(--o2));opacity:.9}
+.colhead{grid-template-columns:286px minmax(0,1fr);gap:30px;padding-inline:31px 27px}
+.colhead>span{white-space:normal;text-wrap:balance}
+.tno{margin:0 0 -2px;font:700 13px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.08em;color:var(--o);font-variant-numeric:tabular-nums}
+.tno i{font-style:normal;font-weight:500;color:#9AA1B2;margin-left:5px}
+.tnum{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+.tnum p{margin:0}
+.tsucc span,.tsucc small{color:var(--tk,#0F1424)}
+.tsucc small{opacity:1;font-weight:600;font-size:22px}
+.tsucc em,.ttime em{font-style:normal;font:500 12.5px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.02em;color:var(--sub)}
+.tsucc em{margin-left:8px;align-self:flex-end;padding-bottom:6px}
+.ttime{display:grid;justify-items:end;gap:5px;padding-bottom:3px}
+.ttime span{font:600 21px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;color:var(--tk,#0F1424);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ttime em{order:-1}
+.tbar{height:5px;border-radius:3px}
+.tbar i{background:linear-gradient(90deg,var(--o1),var(--o2));border-radius:3px}
+.subs li.hard,.subs li.hard b{color:var(--o)}
+.subs li.hard i{background:linear-gradient(to right,var(--o) var(--p),rgba(15,20,36,.1) var(--p))}
+@media (hover:hover) and (min-width:861px){
+  .tasks:not(.has-spot) .task:hover{transform:translateY(-3px);background:linear-gradient(#fff,#fff) padding-box,linear-gradient(140deg,var(--o1),var(--o2) 45%,rgba(91,108,240,.55)) border-box;
+    box-shadow:0 40px 80px -44px rgba(242,106,27,.5),0 22px 44px -30px rgba(15,20,36,.3)}
+  .tclips figure:hover{transform:none;box-shadow:none}
+}
+/* a click brings one task forward over the page: the row is laid out again at almost the window's width, the rest blurs */
+.spot-veil{position:fixed;inset:0;z-index:90;background:rgba(240,243,250,.62);-webkit-backdrop-filter:blur(16px) saturate(.7);backdrop-filter:blur(16px) saturate(.7);opacity:0;pointer-events:none;transition:opacity .4s ease;cursor:zoom-out}
+.spot-veil.on{opacity:1;pointer-events:auto}
+.task-ph{border-radius:26px;border:1.5px dashed rgba(15,20,36,.14)}
+.task.spot{position:fixed;z-index:91;inset:0;margin:auto;width:min(calc(96vw / .92),2100px);height:fit-content;max-height:calc(94vh / .92);overflow:auto;cursor:zoom-out;
+  grid-template-columns:minmax(260px,.2fr) minmax(0,1fr);gap:40px;padding:38px 40px 38px 46px;border-radius:34px;
+  background:linear-gradient(#fff,#fff) padding-box,linear-gradient(140deg,var(--o1),var(--o2) 40%,rgba(138,92,230,.6) 75%,rgba(47,155,219,.7)) border-box;border:2px solid transparent;
+  box-shadow:0 80px 160px -60px rgba(15,20,36,.55),0 40px 90px -50px rgba(242,106,27,.45)}
+.task.spot::before{top:38px;bottom:38px;width:5px}
+.task.spot .tclips{gap:44px}
+.task.spot .tclips figcaption{display:block;text-align:center;padding-bottom:6px;font-size:16.5px!important}
+.task.spot .tclips video{border-radius:16px}
+.task.spot h3{font-size:31px}
+.task.spot .tsucc span{font-size:68px}
+.task.spot .ttime span{font-size:26px}
+.task.spot .subs{gap:11px}
+.task.spot .tclips figure+figure::before{left:-35px;width:26px;height:12px;top:calc(50% + 14px)}
+.spot-x{position:absolute;top:14px;right:16px;display:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(15,20,36,.14);background:#fff;color:#0F1424;font:400 20px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer;place-items:center}
+.task.spot .spot-x{display:grid}
+@media (max-width:860px){.task{grid-template-columns:minmax(0,1fr);padding:20px 18px 20px 22px;cursor:default}.task::before{top:20px;bottom:20px}.colhead{padding-inline:23px 19px}}
+@media (prefers-reduced-motion:reduce){.task,.spot-veil{transition:none}}
+/* agents table and charts: wider, STRING's row lit in orange */
+table.lb2 thead th:first-child{width:280px}
+table.lb2 thead th{font-size:14px}
+table.lb2 tbody tr>*{padding-block:16px}
+table.lb2 tbody tr.us>*{background:linear-gradient(#fff,#fff)}
+table.lb2 tbody tr.us>:first-child{box-shadow:inset 4px 0 0 var(--o)}
+table.lb2 tr.us .v{color:var(--o)}
+table.lb2 tr.us .v::after{background:linear-gradient(90deg,var(--o1),var(--o2)) 0 0/calc(var(--v)*1%) 100% no-repeat,rgba(15,20,36,.09)}
+table.lb2.pre tr.us .v::after{background-size:0 100%,auto}
+table.lb2 .v{width:52px}
+/* hero: a light crosses the word mark now and then, the knot sways, and the title block arrives in steps */
+@media (prefers-reduced-motion:no-preference){
+.hero h1 .nm{background-image:linear-gradient(100deg,transparent 43%,rgba(255,255,255,.75) 50%,transparent 57%),linear-gradient(100deg,#D6282C 22%,#B5317F 60%,#4457D8 98%);background-size:260% 100%,100% 100%;background-repeat:no-repeat;animation:nm-sheen 6.5s cubic-bezier(.4,0,.2,1) 1.4s infinite both}
+.hero .hlogo{transform-origin:50% 52%;animation:knot-sway 9s ease-in-out infinite}
+.hero .in>*{animation:hero-up 1.1s cubic-bezier(.2,.75,.2,1) both}
+.hero .in>:nth-child(2){animation-delay:.14s}.hero .in>:nth-child(3){animation-delay:.24s}.hero .in>:nth-child(4){animation-delay:.34s}.hero .in>:nth-child(5){animation-delay:.44s}.hero .in>:nth-child(n+6){animation-delay:.54s}
+}
+@keyframes nm-sheen{0%,50%{background-position:130% 0,0 0}100%{background-position:-30% 0,0 0}}
+@keyframes knot-sway{0%,100%{rotate:-6deg}50%{rotate:6deg}}
+@keyframes hero-up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+/* Robustness: the re-cut clip */
+.rfig.abl .shot{aspect-ratio:1280/568;height:auto;border-radius:22px;overflow:hidden;background:#0A0A0A;box-shadow:0 50px 90px -50px rgba(15,20,36,.55)}
+.rfig.abl .shot video{display:block;width:100%;height:auto;aspect-ratio:1280/568;background:#0A0A0A}
 </style>
 </head>
 <body>
@@ -1436,7 +1568,7 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
         <table class="cov t1">
           <thead>
             <tr class="grp"><th></th><th colspan="6" scope="colgroup"><span>Matter, one solver each</span></th><th colspan="2" scope="colgroup" class="g2"><span>Coupling and observables</span></th></tr>
-            <tr class="ic"><th></th><th class="s" aria-hidden="true"><span class="ichip" style="--c:#5B6CF0"><img src="media/icons/c/tshirt.png" alt="" class="g-tshirt"></span></th><th aria-hidden="true"><span class="ichip" style="--c:#D9468F"><img src="media/icons/c/hammer.png" alt="" class="g-hammer"></span></th><th class="s" aria-hidden="true"><span class="ichip" style="--c:#2F9BDB"><img src="media/icons/c/snowflake.png" alt="" class="g-snowflake"></span></th><th aria-hidden="true"><span class="ichip" style="--c:#2B6FD6"><img src="media/icons/c/tint.png" alt="" class="g-tint"></span></th><th class="s" aria-hidden="true"><span class="ichip" style="--c:#8A5CE6"><img src="media/icons/c/guitar.png" alt="" class="g-guitar"></span></th><th aria-hidden="true"><span class="ichip" style="--c:#0E9F8A"><img src="media/icons/c/wind.png" alt="" class="g-wind"></span></th><th class="s g2" aria-hidden="true"><span class="ichip" style="--c:#5E6878"><img src="media/icons/c/arrows.png" alt="" class="g-arrows"></span></th><th aria-hidden="true"><span class="ichip" style="--c:#5E6878"><img src="media/icons/c/stethoscope.png" alt="" class="g-stethoscope"></span></th></tr>
+            <tr class="ic"><th></th><th class="s" aria-hidden="true"><span class="ichip" style="--c:#5B6CF0"><i class="gl g-tshirt" style="-webkit-mask-image:url(media/icons/c/tshirt.png);mask-image:url(media/icons/c/tshirt.png)"></i></span></th><th aria-hidden="true"><span class="ichip" style="--c:#D9468F"><i class="gl g-hammer" style="-webkit-mask-image:url(media/icons/c/hammer.png);mask-image:url(media/icons/c/hammer.png)"></i></span></th><th class="s" aria-hidden="true"><span class="ichip" style="--c:#2F9BDB"><i class="gl g-snowflake" style="-webkit-mask-image:url(media/icons/c/snowflake.png);mask-image:url(media/icons/c/snowflake.png)"></i></span></th><th aria-hidden="true"><span class="ichip" style="--c:#2B6FD6"><i class="gl g-tint" style="-webkit-mask-image:url(media/icons/c/tint.png);mask-image:url(media/icons/c/tint.png)"></i></span></th><th class="s" aria-hidden="true"><span class="ichip" style="--c:#8A5CE6"><i class="gl g-guitar" style="-webkit-mask-image:url(media/icons/c/guitar.png);mask-image:url(media/icons/c/guitar.png)"></i></span></th><th aria-hidden="true"><span class="ichip" style="--c:#0E9F8A"><i class="gl g-wind" style="-webkit-mask-image:url(media/icons/c/wind.png);mask-image:url(media/icons/c/wind.png)"></i></span></th><th class="s g2" aria-hidden="true"><span class="ichip" style="--c:#5E6878"><i class="gl g-arrows" style="-webkit-mask-image:url(media/icons/c/arrows.png);mask-image:url(media/icons/c/arrows.png)"></i></span></th><th aria-hidden="true"><span class="ichip" style="--c:#5E6878"><i class="gl g-stethoscope" style="-webkit-mask-image:url(media/icons/c/stethoscope.png);mask-image:url(media/icons/c/stethoscope.png)"></i></span></th></tr>
             <tr class="hd"><th></th><th class="s" scope="col" aria-label="Solids and shells">Solids and<br>shells</th><th scope="col" aria-label="Fracturing solids">Fracturing<br>solids</th><th class="s" scope="col" aria-label="Granular">Granular</th><th scope="col" aria-label="Liquid">Liquid</th><th class="s" scope="col" aria-label="Strings with audio">Strings<br>with audio</th><th scope="col" aria-label="Air">Air</th><th class="s g2" scope="col" aria-label="Two-way shell–air">Two-way<br>shell&ndash;air</th><th scope="col" aria-label="Forces and solver state">Forces and<br>solver state</th></tr>
           </thead>
           <tbody><tr class=""><th scope="row">MuJoCo 4.0</th><td class="s"><span class="mk2 p" title="partial"><svg viewBox="0 0 20 20" aria-hidden="true"><circle pathLength="1" cx="10" cy="10" r="4.9" transform="rotate(-90 10 10)"/></svg><span class="vh">partial</span></span></td><td><span class="mk2 n" title="none"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M6 10h8"/></svg><span class="vh">none</span></span></td><td class="s"><span class="mk2 n" title="none"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M6 10h8"/></svg><span class="vh">none</span></span></td><td><span class="mk2 n" title="none"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M6 10h8"/></svg><span class="vh">none</span></span></td><td class="s"><span class="mk2 p" title="partial"><svg viewBox="0 0 20 20" aria-hidden="true"><circle pathLength="1" cx="10" cy="10" r="4.9" transform="rotate(-90 10 10)"/></svg><span class="vh">partial</span></span></td><td><span class="mk2 p" title="partial"><svg viewBox="0 0 20 20" aria-hidden="true"><circle pathLength="1" cx="10" cy="10" r="4.9" transform="rotate(-90 10 10)"/></svg><span class="vh">partial</span></span></td><td class="s g2"><span class="mk2 n" title="none"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M6 10h8"/></svg><span class="vh">none</span></span></td><td><span class="mk2 y" title="native"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M3.8 10.6l4 4.1L16.3 5"/></svg><span class="vh">native</span></span></td></tr><tr class="alt"><th scope="row">Isaac Sim</th><td class="s"><span class="mk2 p" title="partial"><svg viewBox="0 0 20 20" aria-hidden="true"><circle pathLength="1" cx="10" cy="10" r="4.9" transform="rotate(-90 10 10)"/></svg><span class="vh">partial</span></span></td><td><span class="mk2 n" title="none"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M6 10h8"/></svg><span class="vh">none</span></span></td><td class="s"><span class="mk2 y" title="native"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M3.8 10.6l4 4.1L16.3 5"/></svg><span class="vh">native</span></span></td><td><span class="mk2 y" title="native"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M3.8 10.6l4 4.1L16.3 5"/></svg><span class="vh">native</span></span></td><td class="s"><span class="mk2 n" title="none"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M6 10h8"/></svg><span class="vh">none</span></span></td><td><span class="mk2 n" title="none"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M6 10h8"/></svg><span class="vh">none</span></span></td><td class="s g2"><span class="mk2 n" title="none"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M6 10h8"/></svg><span class="vh">none</span></span></td><td><span class="mk2 p" title="partial"><svg viewBox="0 0 20 20" aria-hidden="true"><circle pathLength="1" cx="10" cy="10" r="4.9" transform="rotate(-90 10 10)"/></svg><span class="vh">partial</span></span></td></tr><tr class=""><th scope="row">Genesis</th><td class="s"><span class="mk2 y" title="native"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M3.8 10.6l4 4.1L16.3 5"/></svg><span class="vh">native</span></span></td><td><span class="mk2 p" title="partial"><svg viewBox="0 0 20 20" aria-hidden="true"><circle pathLength="1" cx="10" cy="10" r="4.9" transform="rotate(-90 10 10)"/></svg><span class="vh">partial</span></span></td><td class="s"><span class="mk2 y" title="native"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M3.8 10.6l4 4.1L16.3 5"/></svg><span class="vh">native</span></span></td><td><span class="mk2 y" title="native"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M3.8 10.6l4 4.1L16.3 5"/></svg><span class="vh">native</span></span></td><td class="s"><span class="mk2 n" title="none"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M6 10h8"/></svg><span class="vh">none</span></span></td><td><span class="mk2 p" title="partial"><svg viewBox="0 0 20 20" aria-hidden="true"><circle pathLength="1" cx="10" cy="10" r="4.9" transform="rotate(-90 10 10)"/></svg><span class="vh">partial</span></span></td><td class="s g2"><span class="mk2 n" title="none"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M6 10h8"/></svg><span class="vh">none</span></span></td><td><span class="mk2 p" title="partial"><svg viewBox="0 0 20 20" aria-hidden="true"><circle pathLength="1" cx="10" cy="10" r="4.9" transform="rotate(-90 10 10)"/></svg><span class="vh">partial</span></span></td></tr><tr class="alt"><th scope="row">Newton</th><td class="s"><span class="mk2 p" title="partial"><svg viewBox="0 0 20 20" aria-hidden="true"><circle pathLength="1" cx="10" cy="10" r="4.9" transform="rotate(-90 10 10)"/></svg><span class="vh">partial</span></span></td><td><span class="mk2 p" title="partial"><svg viewBox="0 0 20 20" aria-hidden="true"><circle pathLength="1" cx="10" cy="10" r="4.9" transform="rotate(-90 10 10)"/></svg><span class="vh">partial</span></span></td><td class="s"><span class="mk2 y" title="native"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M3.8 10.6l4 4.1L16.3 5"/></svg><span class="vh">native</span></span></td><td><span class="mk2 n" title="none"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M6 10h8"/></svg><span class="vh">none</span></span></td><td class="s"><span class="mk2 n" title="none"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M6 10h8"/></svg><span class="vh">none</span></span></td><td><span class="mk2 n" title="none"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M6 10h8"/></svg><span class="vh">none</span></span></td><td class="s g2"><span class="mk2 n" title="none"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M6 10h8"/></svg><span class="vh">none</span></span></td><td><span class="mk2 p" title="partial"><svg viewBox="0 0 20 20" aria-hidden="true"><circle pathLength="1" cx="10" cy="10" r="4.9" transform="rotate(-90 10 10)"/></svg><span class="vh">partial</span></span></td></tr><tr class="ours"><th scope="row">STRING World</th><td class="s"><span class="mk2 y" title="native"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M3.8 10.6l4 4.1L16.3 5"/></svg><span class="vh">native</span></span></td><td><span class="mk2 y" title="native"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M3.8 10.6l4 4.1L16.3 5"/></svg><span class="vh">native</span></span></td><td class="s"><span class="mk2 y" title="native"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M3.8 10.6l4 4.1L16.3 5"/></svg><span class="vh">native</span></span></td><td><span class="mk2 y" title="native"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M3.8 10.6l4 4.1L16.3 5"/></svg><span class="vh">native</span></span></td><td class="s"><span class="mk2 y" title="native"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M3.8 10.6l4 4.1L16.3 5"/></svg><span class="vh">native</span></span></td><td><span class="mk2 y" title="native"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M3.8 10.6l4 4.1L16.3 5"/></svg><span class="vh">native</span></span></td><td class="s g2"><span class="mk2 y" title="native"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M3.8 10.6l4 4.1L16.3 5"/></svg><span class="vh">native</span></span></td><td><span class="mk2 y" title="native"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M3.8 10.6l4 4.1L16.3 5"/></svg><span class="vh">native</span></span></td></tr></tbody>
@@ -1454,7 +1586,7 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
     <div class="rhead sync">
       <div class="shead">
         <h2><img src="media/brand/string-logo.svg" alt="">STRING Agent</h2>
-        <p class="st">Watch once, rehearse, perform.</p>
+        <p class="st">A harness built on a new kind of skill: the physical schema.</p>
         <p class="lead">Robot agents built on language models usually collect skills, and each skill overfits to the task it was found on. STRING keeps physical schemas instead: roles, relations, phases and force ranges, written as predicates over what STRING World computes. It learns them by rehearsing a task in simulation, from one human demonstration.</p>
       </div>
       <div class="tri" id="tri">
@@ -1463,6 +1595,13 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
         <figure tabindex="0"><video class="" data-src="media/refresh/calibrated_bread_real.mp4" poster="media/refresh/calibrated_bread_real.jpg" aria-label="Cut and serve the bread: real robot" muted loop playsinline preload="none" autoplay></video><figcaption><b>Perform</b><span>Real robot</span></figcaption></figure>
         <i class="cut c1"></i><i class="cut c2"></i>
       </div>
+      <p class="trinote">Cut and serve the bread: watch one human demonstration, rehearse in STRING World, perform on the real robot.</p>
+    </div>
+
+    <div class="sub" id="schema">
+      <div class="hx"><h3>Physical schema</h3><p class="st">A new kind of skill. A schema records roles, relations, phases and force ranges instead of a motion, so one formed on a task is recalled on the next.</p></div>
+      <figure class="schemafig"><video data-src="media/v13/schema.mp4" poster="media/v13/schema.jpg" aria-label="Animated schema figure: joint angle, joint velocity, force and contact feed six events; the events form three physical schemas on the rope task; one schema, Support Redistribution, is reused on the card shuffle; its record is written line by line" muted loop playsinline preload="none" autoplay></video>
+      <figcaption>Joint angle, joint velocity, force and contact give six events. On the rope the events form three schemas; one of them, Support Redistribution, is recalled when the agent shuffles the cards.</figcaption></figure>
     </div>
 
   </div>
@@ -1476,13 +1615,14 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
     <div class="sub" id="qualitative" data-nav="Qualitative">
       <div class="hx"><h3>Qualitative</h3><p class="st">Each row is one task, from the human demonstration through simulation to the real world.</p></div>
       <div>
-      <div class="colhead" aria-hidden="true"><span>Task and success rate over 20 trials</span><div><span>Human demonstration</span><span>Simulation</span><span>Real world</span></div></div>
+      <div class="colhead" aria-hidden="true"><span>Task, success over 20 trials, time</span><div><span>Human demonstration</span><span>Simulation</span><span>Real world</span></div></div>
       <div class="tasks">
 <article class="task sync">
   <div class="tmeta">
     
+    <p class="tno">01<i>/ 10</i></p>
     <h3>Shuffle the cards</h3>
-    <p class="tsucc"><span>80</span><small>%</small></p>
+    <div class="tnum"><p class="tsucc"><span>80</span><small>%</small><em>success</em></p><p class="ttime"><span>52 s</span><em>time</em></p></div>
     <p class="tbar" style="--p:80%"><i></i></p>
     <ol class="subs" aria-label="Subgoal success"><li class="hard"><span>Riffle and release</span><i style="--p:80%"></i><b>80%</b></li><li class=""><span>Settle cards and withdraw</span><i style="--p:100%"></i><b>100%</b></li></ol>
   </div>
@@ -1495,8 +1635,9 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
 <article class="task sync">
   <div class="tmeta">
     
+    <p class="tno">02<i>/ 10</i></p>
     <h3>Knot the rope</h3>
-    <p class="tsucc"><span>65</span><small>%</small></p>
+    <div class="tnum"><p class="tsucc"><span>65</span><small>%</small><em>success</em></p><p class="ttime"><span>13.6 min</span><em>time</em></p></div>
     <p class="tbar" style="--p:65%"><i></i></p>
     <ol class="subs" aria-label="Subgoal success"><li class=""><span>Grasp, cross, grasp both strands</span><i style="--p:70%"></i><b>70%</b></li><li class="hard"><span>Thread the loop</span><i style="--p:65%"></i><b>65%</b></li><li class=""><span>Grasp the rope end</span><i style="--p:70%"></i><b>70%</b></li></ol>
   </div>
@@ -1509,8 +1650,9 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
 <article class="task sync">
   <div class="tmeta">
     
+    <p class="tno">03<i>/ 10</i></p>
     <h3>Cut and serve the bread</h3>
-    <p class="tsucc"><span>65</span><small>%</small></p>
+    <div class="tnum"><p class="tsucc"><span>65</span><small>%</small><em>success</em></p><p class="ttime"><span>4.0 min</span><em>time</em></p></div>
     <p class="tbar" style="--p:65%"><i></i></p>
     <ol class="subs" aria-label="Subgoal success"><li class=""><span>Grasp the knife</span><i style="--p:80%"></i><b>80%</b></li><li class=""><span>Cut the bread</span><i style="--p:80%"></i><b>80%</b></li><li class="hard"><span>Place halves on plates</span><i style="--p:65%"></i><b>65%</b></li></ol>
   </div>
@@ -1523,8 +1665,9 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
 <article class="task sync">
   <div class="tmeta">
     
+    <p class="tno">04<i>/ 10</i></p>
     <h3>Make a snowball</h3>
-    <p class="tsucc"><span>65</span><small>%</small></p>
+    <div class="tnum"><p class="tsucc"><span>65</span><small>%</small><em>success</em></p><p class="ttime"><span>3.2 min</span><em>time</em></p></div>
     <p class="tbar" style="--p:65%"><i></i></p>
     <ol class="subs" aria-label="Subgoal success"><li class=""><span>Gather the snow</span><i style="--p:80%"></i><b>80%</b></li><li class=""><span>Compress with both hands</span><i style="--p:70%"></i><b>70%</b></li><li class="hard"><span>Set down the snowball</span><i style="--p:65%"></i><b>65%</b></li></ol>
   </div>
@@ -1537,8 +1680,9 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
 <article class="task sync">
   <div class="tmeta">
     
+    <p class="tno">05<i>/ 10</i></p>
     <h3>Fold the T-shirt</h3>
-    <p class="tsucc"><span>60</span><small>%</small></p>
+    <div class="tnum"><p class="tsucc"><span>60</span><small>%</small><em>success</em></p><p class="ttime"><span>9.1 min</span><em>time</em></p></div>
     <p class="tbar" style="--p:60%"><i></i></p>
     <ol class="subs" aria-label="Subgoal success"><li class="hard"><span>Grasp one corner</span><i style="--p:60%"></i><b>60%</b></li><li class=""><span>Right-hand grasp</span><i style="--p:70%"></i><b>70%</b></li><li class="hard"><span>Fold sleeves, fold in half</span><i style="--p:60%"></i><b>60%</b></li></ol>
   </div>
@@ -1551,8 +1695,9 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
 <article class="task sync">
   <div class="tmeta">
     
+    <p class="tno">06<i>/ 10</i></p>
     <h3>Use the pipette</h3>
-    <p class="tsucc"><span>40</span><small>%</small></p>
+    <div class="tnum"><p class="tsucc"><span>40</span><small>%</small><em>success</em></p><p class="ttime"><span>8.1 min</span><em>time</em></p></div>
     <p class="tbar" style="--p:40%"><i></i></p>
     <ol class="subs" aria-label="Subgoal success"><li class=""><span>Grasp</span><i style="--p:75%"></i><b>75%</b></li><li class=""><span>Attach tip</span><i style="--p:50%"></i><b>50%</b></li><li class="hard"><span>Aspirate</span><i style="--p:40%"></i><b>40%</b></li><li class=""><span>Transfer</span><i style="--p:55%"></i><b>55%</b></li><li class=""><span>Eject tip</span><i style="--p:50%"></i><b>50%</b></li></ol>
   </div>
@@ -1565,8 +1710,9 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
 <article class="task sync">
   <div class="tmeta">
     
+    <p class="tno">07<i>/ 10</i></p>
     <h3>Fold a paper box</h3>
-    <p class="tsucc"><span>40</span><small>%</small></p>
+    <div class="tnum"><p class="tsucc"><span>40</span><small>%</small><em>success</em></p><p class="ttime"><span>3.7 min</span><em>time</em></p></div>
     <p class="tbar" style="--p:40%"><i></i></p>
     <ol class="subs" aria-label="Subgoal success"><li class=""><span>Lift and stand the box</span><i style="--p:70%"></i><b>70%</b></li><li class="hard"><span>Fold side flaps inward</span><i style="--p:40%"></i><b>40%</b></li><li class="hard"><span>Press closed</span><i style="--p:40%"></i><b>40%</b></li></ol>
   </div>
@@ -1579,8 +1725,9 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
 <article class="task sync">
   <div class="tmeta">
     
+    <p class="tno">08<i>/ 10</i></p>
     <h3>Fly a plane by hair dryer</h3>
-    <p class="tsucc"><span>30</span><small>%</small></p>
+    <div class="tnum"><p class="tsucc"><span>30</span><small>%</small><em>success</em></p><p class="ttime"><span>5.9 min</span><em>time</em></p></div>
     <p class="tbar" style="--p:30%"><i></i></p>
     <ol class="subs" aria-label="Subgoal success"><li class=""><span>Pick up the hair dryer</span><i style="--p:40%"></i><b>40%</b></li><li class=""><span>Pick up the plane</span><i style="--p:70%"></i><b>70%</b></li><li class="hard"><span>Blow the plane into flight</span><i style="--p:30%"></i><b>30%</b></li></ol>
   </div>
@@ -1593,8 +1740,9 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
 <article class="task sync">
   <div class="tmeta">
     
+    <p class="tno">09<i>/ 10</i></p>
     <h3>Fold a paper plane</h3>
-    <p class="tsucc"><span>30</span><small>%</small></p>
+    <div class="tnum"><p class="tsucc"><span>30</span><small>%</small><em>success</em></p><p class="ttime"><span>10.3 min</span><em>time</em></p></div>
     <p class="tbar" style="--p:30%"><i></i></p>
     <ol class="subs" aria-label="Subgoal success"><li class=""><span>First fold</span><i style="--p:60%"></i><b>60%</b></li><li class="hard"><span>Second fold</span><i style="--p:30%"></i><b>30%</b></li><li class="hard"><span>Third fold</span><i style="--p:30%"></i><b>30%</b></li></ol>
   </div>
@@ -1607,8 +1755,9 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
 <article class="task sync">
   <div class="tmeta">
     
+    <p class="tno">10<i>/ 10</i></p>
     <h3>Tie the shoelace</h3>
-    <p class="tsucc"><span>25</span><small>%</small></p>
+    <div class="tnum"><p class="tsucc"><span>25</span><small>%</small><em>success</em></p><p class="ttime"><span>15.8 min</span><em>time</em></p></div>
     <p class="tbar" style="--p:25%"><i></i></p>
     <ol class="subs" aria-label="Subgoal success"><li class=""><span>Hold loops with both hands</span><i style="--p:35%"></i><b>35%</b></li><li class=""><span>First grasp</span><i style="--p:35%"></i><b>35%</b></li><li class=""><span>Second grasp</span><i style="--p:30%"></i><b>30%</b></li><li class="hard"><span>Final pull</span><i style="--p:25%"></i><b>25%</b></li></ol>
   </div>
@@ -1629,7 +1778,7 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
           <div class="scroll"><table class="lb lb2">
             <thead><tr><th scope="col">Agent</th><th scope="col" class="tk">Knot the rope</th><th scope="col" class="tk">Tie the shoelace</th><th scope="col" class="tk">Fold the T-shirt</th><th scope="col" class="tk">Shuffle the cards</th><th scope="col" class="tk">Fold a paper plane</th><th scope="col" class="tk">Fold a paper box</th><th scope="col" class="tk">Use the pipette</th><th scope="col" class="tk">Cut and serve the bread</th><th scope="col" class="tk">Make a snowball</th><th scope="col" class="tk">Fly a plane by hair dryer</th></tr></thead>
             <tbody>
-              <tr class="us" style="--c:#D6282C"><th scope="row"><span class="ag"><i></i><span><b>STRING</b><small>Codex + STRING harness</small></span></span></th><td class="tk"><span class="v" style="--v:65">65</span></td><td class="tk"><span class="v" style="--v:25">25</span></td><td class="tk"><span class="v" style="--v:60">60</span></td><td class="tk"><span class="v" style="--v:80">80</span></td><td class="tk"><span class="v" style="--v:30">30</span></td><td class="tk"><span class="v" style="--v:40">40</span></td><td class="tk"><span class="v" style="--v:40">40</span></td><td class="tk"><span class="v" style="--v:65">65</span></td><td class="tk"><span class="v" style="--v:65">65</span></td><td class="tk"><span class="v" style="--v:30">30</span></td></tr>
+              <tr class="us" style="--c:#F26A1B"><th scope="row"><span class="ag"><i></i><span><b>STRING</b><small>Codex + STRING harness</small></span></span></th><td class="tk"><span class="v" style="--v:65">65</span></td><td class="tk"><span class="v" style="--v:25">25</span></td><td class="tk"><span class="v" style="--v:60">60</span></td><td class="tk"><span class="v" style="--v:80">80</span></td><td class="tk"><span class="v" style="--v:30">30</span></td><td class="tk"><span class="v" style="--v:40">40</span></td><td class="tk"><span class="v" style="--v:40">40</span></td><td class="tk"><span class="v" style="--v:65">65</span></td><td class="tk"><span class="v" style="--v:65">65</span></td><td class="tk"><span class="v" style="--v:30">30</span></td></tr>
               <tr style="--c:#257DE0"><th scope="row"><span class="ag"><i></i><span><b>GPT-6 Astra <span class="eff">[Max]</span></b><small>Codex</small></span></span></th><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk"><span class="v" style="--v:10">10</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk"><span class="v" style="--v:5">5</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk"><span class="v" style="--v:10">10</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td></tr>
               <tr style="--c:#00A383"><th scope="row"><span class="ag"><i></i><span><b>Claude Opus 5.5 <span class="eff">[High]</span></b><small>Claude Code</small></span></span></th><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk"><span class="v" style="--v:15">15</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk"><span class="v" style="--v:5">5</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td></tr>
               <tr style="--c:#6A4CE2"><th scope="row"><span class="ag"><i></i><span><b>Claude Fable 5.1 <span class="eff">[High]</span></b><small>Claude Code</small></span></span></th><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk"><span class="v" style="--v:10">10</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td></tr>
@@ -1637,10 +1786,10 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
           </table></div>
         <figure class="chart agents">
           <figcaption>Success rate per task (%)</figcaption>
-          <ul class="ckey"><li><i style="--c:#257DE0"></i><span>GPT-6 Astra [Max]</span></li><li><i style="--c:#00A383"></i><span>Claude Opus 5.5 [High]</span></li><li><i style="--c:#6A4CE2"></i><span>Claude Fable 5.1 [High]</span></li><li><i style="--c:#D6282C"></i><span>STRING</span></li></ul>
+          <ul class="ckey"><li><i style="--c:#257DE0"></i><span>GPT-6 Astra [Max]</span></li><li><i style="--c:#00A383"></i><span>Claude Opus 5.5 [High]</span></li><li><i style="--c:#6A4CE2"></i><span>Claude Fable 5.1 [High]</span></li><li><i style="--c:#F26A1B"></i><span>STRING</span></li></ul>
           <div class="scroll"><div class="plot" style="--n:10" aria-hidden="true">
             <div class="yax"><span style="--y:0">0</span><span style="--y:20">20</span><span style="--y:40">40</span><span style="--y:60">60</span><span style="--y:80">80</span><span style="--y:100">100</span></div>
-            <div class="cols"><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:65;--c:#D6282C" data-v="65" data-tip="STRING 65%"><b>65</b></i></div><span class="xl">Knot the rope</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:25;--c:#D6282C" data-v="25" data-tip="STRING 25%"><b>25</b></i></div><span class="xl">Tie the shoelace</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:10;--c:#257DE0" data-v="10" data-tip="GPT-6 Astra [Max] 10%"><b>10</b></i><i class="b" style="--v:15;--c:#00A383" data-v="15" data-tip="Claude Opus 5.5 [High] 15%"><b>15</b></i><i class="b" style="--v:10;--c:#6A4CE2" data-v="10" data-tip="Claude Fable 5.1 [High] 10%"><b>10</b></i><i class="b us" style="--v:60;--c:#D6282C" data-v="60" data-tip="STRING 60%"><b>60</b></i></div><span class="xl">Fold the T-shirt</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:80;--c:#D6282C" data-v="80" data-tip="STRING 80%"><b>80</b></i></div><span class="xl">Shuffle the cards</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:30;--c:#D6282C" data-v="30" data-tip="STRING 30%"><b>30</b></i></div><span class="xl">Fold a paper plane</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:40;--c:#D6282C" data-v="40" data-tip="STRING 40%"><b>40</b></i></div><span class="xl">Fold a paper box</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:5;--c:#257DE0" data-v="5" data-tip="GPT-6 Astra [Max] 5%"><b>5</b></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:40;--c:#D6282C" data-v="40" data-tip="STRING 40%"><b>40</b></i></div><span class="xl">Use the pipette</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:65;--c:#D6282C" data-v="65" data-tip="STRING 65%"><b>65</b></i></div><span class="xl">Cut and serve the bread</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:10;--c:#257DE0" data-v="10" data-tip="GPT-6 Astra [Max] 10%"><b>10</b></i><i class="b" style="--v:5;--c:#00A383" data-v="5" data-tip="Claude Opus 5.5 [High] 5%"><b>5</b></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:65;--c:#D6282C" data-v="65" data-tip="STRING 65%"><b>65</b></i></div><span class="xl">Make a snowball</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:30;--c:#D6282C" data-v="30" data-tip="STRING 30%"><b>30</b></i></div><span class="xl">Fly a plane by hair dryer</span></div></div>
+            <div class="cols"><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:65;--c:#F26A1B" data-v="65" data-tip="STRING 65%"><b>65</b></i></div><span class="xl">Knot the rope</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:25;--c:#F26A1B" data-v="25" data-tip="STRING 25%"><b>25</b></i></div><span class="xl">Tie the shoelace</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:10;--c:#257DE0" data-v="10" data-tip="GPT-6 Astra [Max] 10%"><b>10</b></i><i class="b" style="--v:15;--c:#00A383" data-v="15" data-tip="Claude Opus 5.5 [High] 15%"><b>15</b></i><i class="b" style="--v:10;--c:#6A4CE2" data-v="10" data-tip="Claude Fable 5.1 [High] 10%"><b>10</b></i><i class="b us" style="--v:60;--c:#F26A1B" data-v="60" data-tip="STRING 60%"><b>60</b></i></div><span class="xl">Fold the T-shirt</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:80;--c:#F26A1B" data-v="80" data-tip="STRING 80%"><b>80</b></i></div><span class="xl">Shuffle the cards</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:30;--c:#F26A1B" data-v="30" data-tip="STRING 30%"><b>30</b></i></div><span class="xl">Fold a paper plane</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:40;--c:#F26A1B" data-v="40" data-tip="STRING 40%"><b>40</b></i></div><span class="xl">Fold a paper box</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:5;--c:#257DE0" data-v="5" data-tip="GPT-6 Astra [Max] 5%"><b>5</b></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:40;--c:#F26A1B" data-v="40" data-tip="STRING 40%"><b>40</b></i></div><span class="xl">Use the pipette</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:65;--c:#F26A1B" data-v="65" data-tip="STRING 65%"><b>65</b></i></div><span class="xl">Cut and serve the bread</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:10;--c:#257DE0" data-v="10" data-tip="GPT-6 Astra [Max] 10%"><b>10</b></i><i class="b" style="--v:5;--c:#00A383" data-v="5" data-tip="Claude Opus 5.5 [High] 5%"><b>5</b></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:65;--c:#F26A1B" data-v="65" data-tip="STRING 65%"><b>65</b></i></div><span class="xl">Make a snowball</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:30;--c:#F26A1B" data-v="30" data-tip="STRING 30%"><b>30</b></i></div><span class="xl">Fly a plane by hair dryer</span></div></div>
           </div></div>
           <div class="vh"><table class="tbl real">
               <caption><b>Comparison with agents, success rate (%)</b></caption>
@@ -1654,10 +1803,10 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
           <div class="hx"><h4>Comparison with learned policies</h4><p class="st">The four hardest tasks. The policies are fine-tuned per task on 10 teleoperated and 90 human demonstrations; STRING uses one human demonstration.</p></div>
         <figure class="chart few">
           <figcaption>Success rate on the four hardest tasks (%)</figcaption>
-          <ul class="ckey"><li><i style="--c:#D9468F"></i><span>FACT</span></li><li><i style="--c:#2F8FDD"></i><span>T-Rex</span></li><li><i style="--c:#00A383"></i><span>&pi;<sub>0.5</sub></span></li><li><i style="--c:#D6282C"></i><span>STRING</span></li></ul>
+          <ul class="ckey"><li><i style="--c:#D9468F"></i><span>FACT</span></li><li><i style="--c:#2F8FDD"></i><span>T-Rex</span></li><li><i style="--c:#00A383"></i><span>&pi;<sub>0.5</sub></span></li><li><i style="--c:#F26A1B"></i><span>STRING</span></li></ul>
           <div class="scroll"><div class="plot" style="--n:4" aria-hidden="true">
             <div class="yax"><span style="--y:0">0</span><span style="--y:20">20</span><span style="--y:40">40</span><span style="--y:60">60</span><span style="--y:80">80</span><span style="--y:100">100</span></div>
-            <div class="cols"><div class="cgrp"><div class="bars"><i class="b" style="--v:20;--c:#D9468F" data-v="20" data-tip="FACT 20%"><b>20</b></i><i class="b" style="--v:0;--c:#2F8FDD" data-v="0" data-tip="T-Rex 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="π0.5 0%"></i><i class="b us" style="--v:25;--c:#D6282C" data-v="25" data-tip="STRING 25%"><b>25</b></i></div><span class="xl">Tie the shoelace</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:40;--c:#D9468F" data-v="40" data-tip="FACT 40%"><b>40</b></i><i class="b" style="--v:0;--c:#2F8FDD" data-v="0" data-tip="T-Rex 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="π0.5 0%"></i><i class="b us" style="--v:40;--c:#D6282C" data-v="40" data-tip="STRING 40%"><b>40</b></i></div><span class="xl">Use the pipette</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:30;--c:#D9468F" data-v="30" data-tip="FACT 30%"><b>30</b></i><i class="b" style="--v:10;--c:#2F8FDD" data-v="10" data-tip="T-Rex 10%"><b>10</b></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="π0.5 0%"></i><i class="b us" style="--v:80;--c:#D6282C" data-v="80" data-tip="STRING 80%"><b>80</b></i></div><span class="xl">Shuffle the cards</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:20;--c:#D9468F" data-v="20" data-tip="FACT 20%"><b>20</b></i><i class="b" style="--v:10;--c:#2F8FDD" data-v="10" data-tip="T-Rex 10%"><b>10</b></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="π0.5 0%"></i><i class="b us" style="--v:30;--c:#D6282C" data-v="30" data-tip="STRING 30%"><b>30</b></i></div><span class="xl">Fly a plane by hair dryer</span></div></div>
+            <div class="cols"><div class="cgrp"><div class="bars"><i class="b" style="--v:20;--c:#D9468F" data-v="20" data-tip="FACT 20%"><b>20</b></i><i class="b" style="--v:0;--c:#2F8FDD" data-v="0" data-tip="T-Rex 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="π0.5 0%"></i><i class="b us" style="--v:25;--c:#F26A1B" data-v="25" data-tip="STRING 25%"><b>25</b></i></div><span class="xl">Tie the shoelace</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:40;--c:#D9468F" data-v="40" data-tip="FACT 40%"><b>40</b></i><i class="b" style="--v:0;--c:#2F8FDD" data-v="0" data-tip="T-Rex 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="π0.5 0%"></i><i class="b us" style="--v:40;--c:#F26A1B" data-v="40" data-tip="STRING 40%"><b>40</b></i></div><span class="xl">Use the pipette</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:30;--c:#D9468F" data-v="30" data-tip="FACT 30%"><b>30</b></i><i class="b" style="--v:10;--c:#2F8FDD" data-v="10" data-tip="T-Rex 10%"><b>10</b></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="π0.5 0%"></i><i class="b us" style="--v:80;--c:#F26A1B" data-v="80" data-tip="STRING 80%"><b>80</b></i></div><span class="xl">Shuffle the cards</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:20;--c:#D9468F" data-v="20" data-tip="FACT 20%"><b>20</b></i><i class="b" style="--v:10;--c:#2F8FDD" data-v="10" data-tip="T-Rex 10%"><b>10</b></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="π0.5 0%"></i><i class="b us" style="--v:30;--c:#F26A1B" data-v="30" data-tip="STRING 30%"><b>30</b></i></div><span class="xl">Fly a plane by hair dryer</span></div></div>
           </div></div>
           <div class="vh"><table class="tbl pol">
               <caption><b>Comparison with learned policies on the four hardest tasks, success rate (%)</b></caption>
@@ -1670,8 +1819,8 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
     </div>
 
     <div class="sub" id="robustness" data-nav="Robustness">
-      <div class="hx"><h3>Robustness</h3><p class="st">The rope-knotting policy, started on the real robot from two arm and rope configurations.</p></div>
-      <figure class="rfig abl"><div class="shot"><video data-src="media/v12/15_poses_1201.mp4" poster="media/v12/15_poses_1201.jpg" aria-label="Two real-robot runs of the rope task from different initial poses, time-lapse" muted loop playsinline preload="none" autoplay></video></div></figure>
+      <div class="hx"><h3>Robustness</h3><p class="st">A different start, the same schema: the rope task from two arm and rope configurations on the real robot.</p></div>
+      <figure class="rfig abl"><div class="shot"><video data-src="media/v13/poses_clean.mp4" poster="media/v13/poses_clean.jpg" aria-label="Two real-robot runs of the rope task from different initial poses, time-lapse" muted loop playsinline preload="none" autoplay></video></div></figure>
     </div>
   </div>
 </section>
@@ -2022,14 +2171,14 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
   }
 
   /* ---------- plane: screen px, y down; th = nose angle, counter-clockwise positive on screen ---------- */
-  var plane = { x: 0, y: 0, vx: 0, vy: 0, th: 0, om: 0, roll: .3, rest: 0, wet: false, init: false, trail: [], tips: null };
+  var plane = { x: 0, y: 0, vx: 0, vy: 0, th: 0, om: 0, roll: .3, rest: 0, wet: false, init: false, trail: [], tips: null }, SPK = [];
   var G = 400, V0 = 250, A0 = .075, KL = G / (V0 * V0 * Math.sin(2 * A0)), CD0 = .009, KM = .0011, CW = .034;
   function launch(first) {
     plane.x = first ? W * .14 : -30; plane.y = H * (first ? .40 : .30 + Math.random() * .22);
     plane.vx = V0 * 1.08; plane.vy = -20; plane.th = .12; plane.om = 0; plane.rest = 0; plane.wet = false; plane.init = true; plane.trail = [];
   }
   function fly(dt) {
-    var wx = sample(u, plane.x, plane.y), wy = sample(v, plane.x, plane.y), floor = surf(plane.x) - 4;
+    var wx = sample(u, plane.x, plane.y), wy = sample(v, plane.x, plane.y), floor = surf(plane.x) - 4 - planeL() * .07;
     if (plane.wet) {                              /* afloat: it rides the surface until the air lifts it or it is thrown again */
       plane.vx += (wx * .5 - plane.vx) * Math.min(1, 1.6 * dt); plane.x += plane.vx * dt; plane.y += (floor - plane.y) * Math.min(1, 14 * dt);
       if (frameNo % 3 === 0) ring(plane.x - 10, 1, -(18 + Math.abs(plane.vx) * .5), 12);       /* afloat, it leaves a wake */
@@ -2052,7 +2201,10 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
     if (plane.x > W + 40) { plane.x -= W + 80; plane.trail = []; } else if (plane.x < -40) { plane.x += W + 80; plane.trail = []; }
     var tr = -plane.om * .55 + .3 + .32 * Math.sin(clock * .9) + (plane.wet ? .5 : 0);
     plane.roll += (Math.max(-.9, Math.min(1.1, tr)) - plane.roll) * Math.min(1, 5 * dt);
-    if (!plane.wet) { plane.trail.push(plane.x, plane.y); if (plane.trail.length > 130) plane.trail.splice(0, 2); } else if (plane.trail.length) plane.trail.splice(0, 2);
+    if (!plane.wet) { plane.trail.push(plane.x, plane.y); if (plane.trail.length > 240) plane.trail.splice(0, 2); } else if (plane.trail.length) plane.trail.splice(0, 2);
+    /* v157: glints shed by the wing tips; they drift with the air and fade */
+    if (!plane.wet && plane.tips && frameNo % 2 === 0 && SPK.length < 90) { var q = (frameNo / 2) % 2 * 2; SPK.push({ x: plane.tips[q], y: plane.tips[q + 1], vx: plane.vx * .12 + (Math.random() - .5) * 40, vy: plane.vy * .12 + (Math.random() - .5) * 40, t: 0, l: .9 + Math.random() * .9, r: 1.6 + Math.random() * 2.6, k: Math.random() }); }
+    for (var si = SPK.length - 1; si >= 0; si--) { var sp = SPK[si]; sp.t += dt; if (sp.t > sp.l) { SPK.splice(si, 1); continue; } sp.vx += (sample(u, sp.x, sp.y) * .6 - sp.vx) * Math.min(1, 2.2 * dt); sp.vy += (sample(v, sp.x, sp.y) * .6 + 26 - sp.vy) * Math.min(1, 2.2 * dt); sp.x += sp.vx * dt; sp.y += sp.vy * dt; }
   }
 
   /* ---------- nozzle: the pointer, or (when nobody is pointing) a dryer that keeps the plane up by itself ---------- */
@@ -2115,7 +2267,8 @@ table.lb2 tbody td:nth-child(8){--k:6}table.lb2 tbody td:nth-child(9){--k:7}tabl
       ink(bx, by, 13, 30 * dt * noz.a * (1 + noz.burst), 0); ink(bx + noz.dx * 26, by + noz.dy * 26, 17, 13 * dt * noz.a, 0);
     }
   }
-  function dryerScale() { return W < 700 ? 1.5 : Math.max(1.9, Math.min(2.4, W / 690)); }
+  function dryerScale() { return W < 700 ? 1.7 : Math.max(2.7, Math.min(3.4, W / 440)); }   /* v157: the dryer and the plane about 1.5x larger */
+  function planeL() { return W < 700 ? Math.max(44, W / 8) : Math.max(84, Math.min(128, W / 11.5)); }
   var frameNo = 0;
   function step(dt) {
     clock += dt; frameNo++; aim(dt); swirl(dt);
@@ -2358,7 +2511,7 @@ void main(){ vec2 q=gl_PointCoord*2.-1.; float r2=dot(q,q); if(r2>1.) discard; f
   var OB = null;
   function obSetup(host) {
     try {
-      var S = 320, od = Math.min(window.devicePixelRatio || 1, 2), c = document.createElement('canvas'); c.width = c.height = Math.round(S * od);
+      var S = 520, od = Math.min(window.devicePixelRatio || 1, 2), c = document.createElement('canvas'); c.width = c.height = Math.round(S * od);
       c.style.cssText = 'position:absolute;left:' + (-S / 2) + 'px;top:' + (-S / 2) + 'px;width:' + S + 'px;height:' + S + 'px';
       var g = c.getContext('webgl2', { alpha: true, antialias: true, depth: true, premultipliedAlpha: true }); if (!g) return;
       var VS = `#version 300 es
@@ -2541,12 +2694,22 @@ void main(){
     }
     /* the plane's path */
     var tr = plane.trail, n = tr.length / 2;
-    for (i = 1; i < n; i++) {
-      if (!(i % 3)) continue; ctx.strokeStyle = 'rgba(22,30,56,' + (.4 * i / n).toFixed(3) + ')'; ctx.lineWidth = 1.2; ctx.beginPath();
+    /* v157: a ribbon in the word mark's colours (red at the plane, violet, then water blue), wide and soft under a bright core */
+    var Lr = planeL(); ctx.lineCap = 'round';
+    for (var rp_ = 0; rp_ < 2; rp_++) for (i = 1; i < n; i++) {
+      var tf = i / n, tcr, tcg, tcb; if (tf > .5) { var tm1 = (tf - .5) * 2; tcr = 138 + 76 * tm1; tcg = 92 - 52 * tm1; tcb = 230 - 186 * tm1; } else { var tm2 = tf * 2; tcr = 47 + 91 * tm2; tcg = 155 - 63 * tm2; tcb = 219 + 11 * tm2; }
+      ctx.strokeStyle = 'rgba(' + (tcr | 0) + ',' + (tcg | 0) + ',' + (tcb | 0) + ',' + ((rp_ ? .62 : .13) * tf * tf).toFixed(3) + ')';
+      ctx.lineWidth = (rp_ ? .035 : .17) * Lr * (.25 + .75 * tf); ctx.beginPath();
       ctx.moveTo(tr[2 * i - 2], tr[2 * i - 1]); ctx.lineTo(tr[2 * i], tr[2 * i + 1]); ctx.stroke();
     }
+    for (i = 0; i < SPK.length; i++) {                     /* the glints: four-point stars */
+      var spk = SPK[i], sfa = 1 - spk.t / spk.l, srr = spk.r * (.6 + .8 * sfa) * (1 + .35 * Math.sin(clock * 9 + spk.k * 20));
+      ctx.fillStyle = spk.k < .34 ? 'rgba(214,60,90,' + (.75 * sfa).toFixed(3) + ')' : spk.k < .67 ? 'rgba(138,92,230,' + (.75 * sfa).toFixed(3) + ')' : 'rgba(47,140,225,' + (.75 * sfa).toFixed(3) + ')';
+      ctx.beginPath(); ctx.moveTo(spk.x, spk.y - srr * 2.4); ctx.quadraticCurveTo(spk.x, spk.y, spk.x + srr * 2.4, spk.y); ctx.quadraticCurveTo(spk.x, spk.y, spk.x, spk.y + srr * 2.4); ctx.quadraticCurveTo(spk.x, spk.y, spk.x - srr * 2.4, spk.y); ctx.quadraticCurveTo(spk.x, spk.y, spk.x, spk.y - srr * 2.4); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,' + (.9 * sfa).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(spk.x, spk.y, srr * .45, 0, 6.2832); ctx.fill();
+    }
     /* water */
-    var Lp = Math.max(36, Math.min(72, W / 20)), ps = surf(plane.x), gap = ps - plane.y;
+    var Lp = planeL(), ps = surf(plane.x), gap = ps - plane.y;
     /* a clear blue body with light falling through it, a bright rim, a few bubbles */
     var soft = !(gl && GL.sea && !GL.lost);
     if (soft) { ctx.fillStyle = 'rgba(150,196,250,.22)'; waterPath(-7, .55); ctx.fill(); }
@@ -2758,6 +2921,44 @@ void main(){
   if (!t || !('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   t.classList.add('pre');
   new IntersectionObserver(function (es, io) { if (!es[0].isIntersecting) return; io.disconnect(); t.classList.remove('pre'); }, { threshold: .3 }).observe(t);
+})();
+</script>
+<script>
+/* Qualitative: a click (or Enter) brings one task forward at almost the window's width over the blurred page;
+   a second click, a click on the veil, the close button or Esc puts it back. Phones keep the plain rows. */
+(function () {
+  var box = document.querySelector('#qualitative .tasks'); if (!box) return;
+  var rows = Array.prototype.slice.call(box.querySelectorAll('.task')), cur = null, ph = null, veil = document.createElement('div');
+  var small = window.matchMedia('(max-width:860px)'), calm = window.matchMedia('(prefers-reduced-motion:reduce)');
+  veil.className = 'spot-veil'; document.body.appendChild(veil);
+  function rect(el) { var r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }
+  function fly(el, a, b, back) {
+    if (calm.matches || !el.animate) return null;
+    var k = [{ transform: 'translate(' + (a.x + a.w / 2 - b.x - b.w / 2) + 'px,' + (a.y + a.h / 2 - b.y - b.h / 2) + 'px) scale(' + (a.w / b.w) + ')', opacity: back ? 1 : .6 }, { transform: 'none', opacity: 1 }];
+    if (back) k.reverse();
+    return el.animate(k, { duration: back ? 300 : 520, easing: 'cubic-bezier(.2,.75,.2,1)' });
+  }
+  function open(row) {
+    if (cur || small.matches) return;
+    var a = rect(row); ph = document.createElement('div'); ph.className = 'task-ph'; ph.style.height = row.offsetHeight + 'px';
+    row.parentNode.insertBefore(ph, row); row.classList.add('spot'); box.classList.add('has-spot'); veil.classList.add('on'); cur = row;
+    row.setAttribute('aria-expanded', 'true'); fly(row, a, rect(row), false);
+  }
+  function close() {
+    if (!cur) return; var row = cur, p = ph; cur = null; ph = null; veil.classList.remove('on');
+    var an = p ? fly(row, rect(p), rect(row), true) : null;
+    function done() { row.classList.remove('spot'); box.classList.remove('has-spot'); row.setAttribute('aria-expanded', 'false'); if (p && p.parentNode) p.parentNode.removeChild(p); }
+    if (an) an.onfinish = done; else done();
+  }
+  rows.forEach(function (row) {
+    row.tabIndex = 0; row.setAttribute('role', 'button'); row.setAttribute('aria-expanded', 'false');
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'spot-x'; x.setAttribute('aria-label', 'Close'); x.textContent = '×'; row.appendChild(x);
+    row.addEventListener('click', function (e) { if (e.target.closest('a')) return; if (String(window.getSelection())) return; if (cur === row) close(); else if (!cur) open(row); });
+    row.addEventListener('keydown', function (e) { if (e.target === row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (cur === row) close(); else open(row); } });
+  });
+  veil.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  window.addEventListener('resize', function () { if (cur && small.matches) close(); });
 })();
 </script>
 </body></html>
