@@ -1698,6 +1698,22 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
   .tri[data-on="3"]{--a:13%;--b:26%}
 }
 @media (prefers-reduced-motion:reduce){.tri video{transition:none}}
+
+/* v164, as revised by v166: narrower blocks, type not scaled ---------------------------------------------------- */
+@media (min-width:1200px){
+  #film .in,#agent .in,#results .in,#cite .in{max-width:calc(.9 * min(1435px,calc(91.3 * var(--vw))) + 32px)}
+  .sec.abs .in{max-width:calc(.85 * min(1435px,calc(91.3 * var(--vw))) + 32px)}
+}
+/* the table at its full type needs 918 px on screen, which .9 of the column gives from a 1215 px window up */
+@media (min-width:1240px){#comparison{width:90%;justify-self:center}}
+/* v166: the sizes that still differed from FACT's (on screen: abstract 17.5 -> 16.4 px, row labels 11.5 -> 14.4,
+   BibTeX entry 15.2 -> 13.2, its button 12.8 -> 12.5) */
+@media (min-width:700px){
+  .abs p{font-size:var(--fs)}
+  #results .tsucc em,#results .ttime em,#results .tno{font-size:var(--fss)}
+  .bib pre{font-size:14.35px}
+  .bib .btn{font-size:13.59px}
+}
 </style>
 </head>
 <body>
@@ -1816,8 +1832,8 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
     <div class="rhead sync">
       <div class="shead">
         <h2><img src="media/brand/string-logo.svg" alt="">STRING Agent</h2>
-        <p class="st">A harness built on a new kind of skill: the physical schema.</p>
-        <p class="lead">Robot agents built on language models usually collect skills, and each skill overfits to the task it was found on. STRING keeps physical schemas instead: roles, relations, phases and force ranges, written as predicates over what STRING World computes. It learns them by rehearsing a task in simulation, from one human demonstration.</p>
+        <p class="st">An agent that outputs 56-DoF actions directly, with no policy in the loop.</p>
+        <p class="lead">STRING Agent acts as the policy itself. It outputs actions directly for all 56 degrees of freedom of two arms and two five-finger hands, with no policy network between it and the robot. It finds them by rehearsing the task in STRING World from one human demonstration, and keeps what it learns as physical schemas.</p>
       </div>
       <div class="tri" id="tri">
         <figure tabindex="0"><video class="" data-src="media/refresh/calibrated_bread_human.mp4" poster="media/refresh/calibrated_bread_human.jpg" aria-label="Cut and serve the bread: human demonstration" muted loop playsinline preload="none" autoplay></video><figcaption><b>Watch</b><span>Human demonstration</span></figcaption></figure>
