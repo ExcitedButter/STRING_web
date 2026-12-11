@@ -1480,60 +1480,7 @@ table.t1 .mk2,.legend.t1l .mk2,table.t1 tr.ours .mk2,table.t1 tr.ours .mk2.y{wid
 table.t1 .mk2 svg,.legend.t1l .mk2 svg,.legend.t1l .mk2.y svg,table.t1 .mk2.y svg,table.t1 tr.ours .mk2 svg,table.t1 tr.ours .mk2.y svg{width:27px;height:27px}
 .legend.t1l{font-size:19px}
 @media (min-width:1101px){table.t1{min-width:1000px}}
-/* Qualitative: the task header runs across the row; the three clips take the whole width under it */
-#qualitative .colhead{display:none}
-.task{grid-template-columns:minmax(0,1fr);align-items:start}
-.tmeta{grid-template-columns:minmax(0,1fr) auto;column-gap:36px;row-gap:12px;align-items:end;align-content:start}
-.tmeta .tno{grid-column:1;grid-row:1;margin:0;font-size:15.7px}
-.tmeta h3{grid-column:1;grid-row:2}
-.tmeta .tnum{grid-column:2;grid-row:1 / span 2;align-self:end;justify-content:flex-end;align-items:flex-end;gap:36px}
-.tsucc{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:baseline;column-gap:3px;row-gap:7px}
-.tsucc em{grid-column:1 / -1;margin:0;padding:0;align-self:auto}
-.ttime{display:grid;justify-items:start;gap:7px;padding:0}
-.ttime em{order:2}
-.tsucc em,.ttime em{font:500 15.7px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.01em;color:var(--sub)}
-.tmeta .tbar{grid-column:1 / -1;height:6px;margin-top:2px}
-.tmeta .subs{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:8px 36px;margin:2px 0 0}
-.subs li{display:flex;align-items:center;gap:10px;font-size:16.3px!important}
-.subs li i{flex:none;width:56px;height:4px}
-.subs li b{text-align:left}
-.tclips figcaption{display:block;text-align:center;padding-bottom:2px;font-size:16.3px!important;color:var(--tk)}
-.tclips video{border-radius:16px}
-@media (min-width:861px){
-  .task{gap:22px;padding:30px 32px 32px 36px}
-  .task::before{top:30px;bottom:32px}
-  .task h3{font-size:31px;line-height:1.12}
-  .tsucc span{font-size:58px}
-  .tsucc small{font-size:26px}
-  .ttime span{font-size:40px}
-  .tclips{gap:36px}
-  .tclips figure+figure::before{left:-29px;top:calc(50% + 14px)}
-  .task.spot{grid-template-columns:minmax(0,1fr);gap:26px;width:min(calc(calc(96 * var(--vw)) / .92),2500px);padding:40px 46px 46px 52px}
-  .task.spot::before{top:40px;bottom:46px}
-  .task.spot h3{font-size:38px}
-  .task.spot .tsucc span{font-size:74px}
-  .task.spot .tsucc small{font-size:33px}
-  .task.spot .ttime span{font-size:52px}
-  .task.spot .tsucc em,.task.spot .ttime em{font-size:17px}
-  .task.spot .subs li{font-size:18.5px!important}
-  .task.spot .subs{gap:10px 44px}
-  .task.spot .tclips{gap:46px}
-  .task.spot .tclips figcaption{font-size:18.5px!important}
-  .task.spot .tclips figure+figure::before{left:-36px;top:calc(50% + 16px)}
-}
-@media (max-width:860px){
-  .task{gap:16px}
-  .tmeta{column-gap:18px}
-  .tmeta .tnum{gap:22px}
-  .ttime span{font-size:30px}
-  .subs li i{width:44px}
-}
-@media (max-width:560px){
-  .tmeta{grid-template-columns:minmax(0,1fr)}
-  .tmeta .tno,.tmeta h3,.tmeta .tnum,.tmeta .tbar,.tmeta .subs{grid-column:1;grid-row:auto}
-  .tmeta .tnum{justify-content:flex-start}
-  .tmeta .subs{gap:8px 22px}
-}
+/* (v159 also ran the task header across each Qualitative row, over full-width clips; withdrawn in v162, see there) */
 /* Quantitative, after the FACT page's result charts: the table and the charts fill the column, with type to match */
 .qb{gap:26px}
 .qb .scroll:has(table.lb2){padding:10px 22px 14px;border-radius:26px}
@@ -1724,6 +1671,33 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
 @media (min-width:5061px) and (min-height:2460px){html{zoom:2.6941;--k:2.9284}}
 @media (min-width:5111px) and (min-height:2485px){html{zoom:2.7211;--k:2.9577}}
 @media (min-width:5163px) and (min-height:2510px){html{zoom:2.7483;--k:2.9873}}
+
+/* v163 ------------------------------------------------------------------------------------------------------------ */
+@media (min-width:900px){.abs p{font-size:19px}}
+/* Agent figure: each clip at the figure's height, centred on its slice; the open slice takes 80% */
+.tri video{inset:auto;top:0;left:50%;width:auto;height:100%;aspect-ratio:624/350;transform:translateX(-50%);transition:left var(--e),filter .4s}
+.tri figure:nth-child(1) video{left:calc(var(--a) / 2)}
+.tri figure:nth-child(2) video{left:calc((var(--a) + var(--b)) / 2)}
+.tri figure:nth-child(3) video{left:calc((var(--b) + 100%) / 2)}
+.tri[data-on="1"]{--a:80%;--b:90%}
+.tri[data-on="2"]{--a:10%;--b:90%}
+.tri[data-on="3"]{--a:10%;--b:20%}
+@media (min-width:700px){.tri video{transform:translateX(-50%) skewX(var(--k7)) scale(1.04)}}
+/* narrower windows: the closed slices a little wider, so "Rehearse" is not cut by its own slice */
+@media (min-width:700px) and (max-width:1199px){
+  .tri[data-on="1"]{--a:76%;--b:88%}
+  .tri[data-on="2"]{--a:12%;--b:88%}
+  .tri[data-on="3"]{--a:12%;--b:24%}
+}
+/* 700 to 799 px: "Watch Human demonstration" is wider than a third of the figure there (it was before, too) */
+@media (min-width:700px) and (max-width:799px){.tri figcaption span{display:none}}
+@media (max-width:699px){
+  .tri{aspect-ratio:16/10}
+  .tri[data-on="1"]{--a:74%;--b:87%}
+  .tri[data-on="2"]{--a:13%;--b:87%}
+  .tri[data-on="3"]{--a:13%;--b:26%}
+}
+@media (prefers-reduced-motion:reduce){.tri video{transition:none}}
 </style>
 </head>
 <body>
@@ -1768,7 +1742,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
 <section class="sec abs" id="abstract">
   <div class="in">
     <h2>Abstract</h2>
-    <p>Dexterous robots usually learn deformable, contact-rich tasks from teleoperated demonstrations, and the resulting policy works only where the data reached. Robot agents built on large language models need no such data, but they accumulate skills that overfit to the task they were found on. We argue that an agent is all you need for dexterous manipulation if it learns as people do, by abstracting physical schemas from embodied experience instead of collecting skills. We present STRING, a system in which a schema-based robot agent gains this experience in STRING World, a multiphysics engine we built from scratch. STRING World gives each class of material its own solver, from elastic solids and thin shells to fracturing, granular and liquid matter, strings with audio, and air, and simulates them together with the robot in one scene, covering more kinds of matter than simulators such as MuJoCo and Isaac Sim. It returns the physical quantities it computes, such as contact reactions and solver state, to the agent as <em>observables</em>. From one human demonstration, the agent rehearses the task in STRING World and abstracts <em>physical schemas</em>, whose roles, relations, phases and force ranges are predicates over the observables. The schemas and their subgoals carry from simulation to reality, where the robot reproduces the task from a 3D reconstruction of the scene, with no teleoperation data or policy network. On a bimanual dexterous robot, STRING reaches 50.0% average success over ten tasks, from knotting a rope to flying a paper plane with a hair dryer, against 2.5% for the best general-purpose agent given the same demonstration and STRING World. On the four hardest tasks it reaches 43.8%, against 27.5% for the best fine-tuned policy.</p>
+    <p>Dexterous robots usually learn deformable, contact-rich tasks from teleoperated demonstrations, and the resulting policy works only where the data reached. Robot agents built on large language models need no such data, but they accumulate skills that overfit to the task they were found on. We argue that an agent is all you need for dexterous manipulation if it learns as people do, by abstracting physical schemas from embodied experience. We present STRING, in which a schema-based robot agent gains this experience in STRING World, a multiphysics engine we built from scratch. STRING World gives each class of material its own solver, from elastic solids and thin shells to fracturing, granular and liquid matter, strings with audio, and air, simulates them together with the robot in one scene, and returns the physical quantities it computes to the agent as <em>observables</em>. From one human demonstration, the agent rehearses the task in STRING World and abstracts <em>physical schemas</em>, whose roles, relations, phases and force ranges are predicates over the observables. The schemas carry from simulation to reality, with no teleoperation data or policy network. On a bimanual dexterous robot, STRING reaches 50.0% average success over ten tasks, against 2.5% for the best general-purpose agent given the same demonstration and STRING World, and 43.8% on the four hardest tasks, against 27.5% for the best fine-tuned policy.</p>
   </div>
 </section>
 
@@ -1786,6 +1760,16 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
       <div class="hx"><h3>Simulations</h3><p class="st">Six kinds of matter in one engine, none with a task-specific solver. Step times are averages on one NVIDIA RTX 5090.</p></div>
       <div class="chapters">
 <figure class="chap">
+  <div class="shot"><video data-src="media/v12/08_air_1203.mp4" poster="media/v12/08_air_1203.jpg" aria-label="Air on a grid + thin-shell FEM: Air" muted loop playsinline preload="none" autoplay></video></div>
+  <figcaption>Air<span class="mat">Air on a grid + thin-shell FEM &middot; 1.10M air DOF &middot; 2,963 shell vertices &middot; 102.7 ms per coupled step</span></figcaption>
+  <p class="how">The sheet moves the air, the air moves the sheet. Red is tracer dye in the air.</p>
+</figure>
+<figure class="chap">
+  <div class="shot"><video data-src="media/v12/06_liquid_1203.mp4" poster="media/v12/06_liquid_1203.jpg" aria-label="Weakly compressible MPM: Liquid" muted loop playsinline preload="none" autoplay></video></div>
+  <figcaption>Liquid<span class="mat">Weakly compressible MPM &middot; 161k particles &middot; 1.25 ms per step</span></figcaption>
+  <p class="how">Squeeze it and pressure pushes back: the liquid barely compresses.</p>
+</figure>
+<figure class="chap">
   <div class="shot"><video data-src="media/v12/03_cards_1203.mp4" poster="media/v12/03_cards_1203.jpg" aria-label="Thin-shell FEM: Solids and shells" muted loop playsinline preload="none" autoplay></video></div>
   <figcaption>Solids and shells<span class="mat">Thin-shell FEM &middot; 54 cards &middot; 5,670 vertices &middot; 355 ms per step</span></figcaption>
   <p class="how">Least inertia plus elastic energy, and no card passes through another. The shot switches from the studio render to the contact force on every card in the same run.</p>
@@ -1801,19 +1785,9 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
   <p class="how">Squeezed past a limit, snow stays squeezed, and hardens. The field view shows how tightly the snow is packed, from the same run.</p>
 </figure>
 <figure class="chap">
-  <div class="shot"><video data-src="media/v12/06_liquid_1203.mp4" poster="media/v12/06_liquid_1203.jpg" aria-label="Weakly compressible MPM: Liquid" muted loop playsinline preload="none" autoplay></video></div>
-  <figcaption>Liquid<span class="mat">Weakly compressible MPM &middot; 161k particles &middot; 1.25 ms per step</span></figcaption>
-  <p class="how">Squeeze it and pressure pushes back: the liquid barely compresses.</p>
-</figure>
-<figure class="chap">
   <div class="shot"><video data-src="media/v12/07_harp_1203.mp4" poster="media/v12/07_harp_1203.jpg" aria-label="Prestressed strings: Strings with audio" muted loop playsinline preload="none" autoplay></video></div>
   <figcaption>Strings with audio<span class="mat">Prestressed strings &middot; 7,401 string nodes &middot; 38.5 ms per step</span></figcaption>
   <p class="how">Each string pulls on the soundboard; the board moves the air. The clip here is silent; the film plays the simulated sound. Wavefronts are slowed for display.</p>
-</figure>
-<figure class="chap">
-  <div class="shot"><video data-src="media/v12/08_air_1203.mp4" poster="media/v12/08_air_1203.jpg" aria-label="Air on a grid + thin-shell FEM: Air" muted loop playsinline preload="none" autoplay></video></div>
-  <figcaption>Air<span class="mat">Air on a grid + thin-shell FEM &middot; 1.10M air DOF &middot; 2,963 shell vertices &middot; 102.7 ms per coupled step</span></figcaption>
-  <p class="how">The sheet moves the air, the air moves the sheet. Red is tracer dye in the air.</p>
 </figure>
       </div>
     </div>
@@ -1869,7 +1843,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
     <div class="shead"><h2>Results</h2><p class="st">Ten real-robot tasks, each from one human demonstration, with no teleoperation data or policy network.</p></div>
 
     <div class="sub" id="qualitative" data-nav="Qualitative">
-      <div class="hx"><h3>Qualitative</h3><p class="st">Each row is one task, from the human demonstration through simulation to the real world, with its success rate over 20 trials and its average execution time.</p></div>
+      <div class="hx"><h3>Qualitative</h3><p class="st">Each row is one task, from the human demonstration through simulation to the real world.</p></div>
       <div>
       <div class="colhead" aria-hidden="true"><span>Task, success over 20 trials, time</span><div><span>Human demonstration</span><span>Simulation</span><span>Real world</span></div></div>
       <div class="tasks">
@@ -2048,7 +2022,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
             <div class="yax"><span style="--y:0">0</span><span style="--y:20">20</span><span style="--y:40">40</span><span style="--y:60">60</span><span style="--y:80">80</span><span style="--y:100">100</span></div>
             <div class="cols"><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:65;--c:#F26A1B" data-v="65" data-tip="STRING 65%"><b>65</b></i></div><span class="xl">Knot the rope</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:25;--c:#F26A1B" data-v="25" data-tip="STRING 25%"><b>25</b></i></div><span class="xl">Tie the shoelace</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:10;--c:#257DE0" data-v="10" data-tip="GPT-6 Astra [Max] 10%"><b>10</b></i><i class="b" style="--v:15;--c:#00A383" data-v="15" data-tip="Claude Opus 5.5 [High] 15%"><b>15</b></i><i class="b" style="--v:10;--c:#6A4CE2" data-v="10" data-tip="Claude Fable 5.1 [High] 10%"><b>10</b></i><i class="b us" style="--v:60;--c:#F26A1B" data-v="60" data-tip="STRING 60%"><b>60</b></i></div><span class="xl">Fold the T-shirt</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:80;--c:#F26A1B" data-v="80" data-tip="STRING 80%"><b>80</b></i></div><span class="xl">Shuffle the cards</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:30;--c:#F26A1B" data-v="30" data-tip="STRING 30%"><b>30</b></i></div><span class="xl">Fold a paper plane</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:40;--c:#F26A1B" data-v="40" data-tip="STRING 40%"><b>40</b></i></div><span class="xl">Fold a paper box</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:5;--c:#257DE0" data-v="5" data-tip="GPT-6 Astra [Max] 5%"><b>5</b></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:40;--c:#F26A1B" data-v="40" data-tip="STRING 40%"><b>40</b></i></div><span class="xl">Use the pipette</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:65;--c:#F26A1B" data-v="65" data-tip="STRING 65%"><b>65</b></i></div><span class="xl">Cut and serve the bread</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:10;--c:#257DE0" data-v="10" data-tip="GPT-6 Astra [Max] 10%"><b>10</b></i><i class="b" style="--v:5;--c:#00A383" data-v="5" data-tip="Claude Opus 5.5 [High] 5%"><b>5</b></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:65;--c:#F26A1B" data-v="65" data-tip="STRING 65%"><b>65</b></i></div><span class="xl">Make a snowball</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:30;--c:#F26A1B" data-v="30" data-tip="STRING 30%"><b>30</b></i></div><span class="xl">Fly a plane by hair dryer</span></div></div>
           </div></div>
-          <div class="csum"><p><span>Average success rate &middot; ten tasks</span><span class="vals"><b class="us"><i>STRING</i>50.0<small>%</small></b><em>vs</em><b style="--c:#257DE0"><i>GPT-6 Astra [Max]</i>2.5<small>%</small></b></span></p><p><span>Average execution time &middot; ten tasks</span><span class="vals"><b class="us"><i>STRING</i>7.5<small> min</small></b></span></p></div>
+          <div class="csum"><p><span>Average success rate &middot; ten tasks</span><span class="vals"><b class="us"><i>STRING</i>50.0<small>%</small></b><em>vs</em><b style="--c:#257DE0"><i>GPT-6 Astra [Max]</i>2.5<small>%</small></b></span></p></div>
           <div class="vh"><table class="tbl real">
               <caption><b>Comparison with agents, success rate (%)</b></caption>
               <thead><tr><th></th><th scope="col">GPT-6 Astra [Max]</th><th scope="col">Claude Opus 5.5 [High]</th><th scope="col">Claude Fable 5.1 [High]</th><th scope="col" class="us">STRING</th><th scope="col">STRING time</th></tr></thead>
