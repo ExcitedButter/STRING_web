@@ -1438,6 +1438,178 @@ table.lb2 .v{width:52px}
 /* Robustness: the re-cut clip */
 .rfig.abl .shot{aspect-ratio:1280/568;height:auto;border-radius:22px;overflow:hidden;background:#0A0A0A;box-shadow:0 50px 90px -50px rgba(15,20,36,.55)}
 .rfig.abl .shot video{display:block;width:100%;height:auto;aspect-ratio:1280/568;background:#0A0A0A}
+
+/* v159 ------------------------------------------------------------------------------------------------------------ */
+/* sub-headings a step larger */
+.sub .hx h3{font-size:clamp(27px,2.45vw,36px)!important}
+.sub .hx h4{font-size:clamp(22px,1.8vw,27px)}
+/* Simulations: the Last Exam page's tile (a frame, then a centred caption) at the FACT page's size */
+#simulator .chapters .chap:nth-child(n){position:relative;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-content:start;justify-items:center;
+  padding:0;border:0!important;border-radius:22px;background:none;box-shadow:none!important;color:var(--ink);text-align:center;cursor:pointer}
+#simulator .chapters .chap::after{content:none}
+#simulator .chap .shot{position:relative;width:100%;aspect-ratio:16/9;border:0;border-radius:20px;overflow:hidden;background:#000;
+  box-shadow:0 0 0 1px rgba(15,20,36,.1),0 24px 44px -30px rgba(15,20,36,.45);transition:box-shadow .45s ease}
+#simulator .chap .shot::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:3px;pointer-events:none;opacity:0;
+  background:linear-gradient(120deg,rgba(214,40,44,.9),rgba(138,92,230,.7) 34%,rgba(47,155,219,.9) 67%,rgba(214,40,44,.9)) 0 0/300% 100%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  transition:opacity .45s ease}
+#simulator .chap.is-hover .shot::after,#simulator .chap.is-front .shot::after{opacity:1;animation:chap-ring 7s linear infinite}
+#simulator .chapters .chap:nth-child(n).is-hover .shot,#simulator .chapters .chap:nth-child(n).is-front .shot{box-shadow:0 0 0 1px rgba(15,20,36,.1),0 60px 120px -40px rgba(91,108,240,.55),0 30px 70px -30px rgba(15,20,36,.38)}
+#simulator .chap figcaption{margin-top:20px;font:700 24px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+#simulator .chap .mat{display:block;margin-top:6px;font:400 var(--fs)/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:0;color:var(--sub);font-variant-numeric:tabular-nums;text-wrap:balance}
+#simulator .chap .how{margin:8px 0 0;max-width:60ch;font:400 var(--fs)/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--sub);text-wrap:pretty}
+@media (min-width:861px){#simulator .chapters{grid-template-columns:repeat(2,minmax(0,1fr));gap:50px 26px;margin-top:8px}}
+@media (max-width:860px){
+  #simulator .chapters{gap:36px}
+  #simulator .chapters .chap:nth-child(n){padding:0;border-radius:18px}
+  #simulator .chap .shot{border-radius:16px}
+  #simulator .chap figcaption{margin-top:14px;font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){#simulator .chap .shot,#simulator .chap .shot::after{transition:none;animation:none!important}}
+/* Comparison of simulators: a step larger */
+table.t1 th,table.t1 td,table.t1 thead tr.grp th,table.t1 thead tr.hd th{font-size:19.5px!important}
+table.t1 tbody th,table.t1 tbody tr.ours>th{font-size:21px!important}
+table.t1 thead tr.grp th:first-child{width:216px}
+table.t1 tbody tr>*,table.t1 tbody tr.ours>*{padding-top:19px;padding-bottom:19px}
+table.t1 thead tr.ic .ichip{height:50px}
+table.t1 thead tr.ic .ichip .gl{height:42px}
+table.t1 thead tr.ic .gl.g-arrows{height:22px}
+table.t1 thead tr.ic .gl.g-wind{height:37px}
+table.t1 thead tr.ic .ichip::before{width:80px;height:80px;margin:-40px 0 0 -40px}
+table.t1 .mk2,.legend.t1l .mk2,table.t1 tr.ours .mk2,table.t1 tr.ours .mk2.y{width:27px;height:27px}
+table.t1 .mk2 svg,.legend.t1l .mk2 svg,.legend.t1l .mk2.y svg,table.t1 .mk2.y svg,table.t1 tr.ours .mk2 svg,table.t1 tr.ours .mk2.y svg{width:27px;height:27px}
+.legend.t1l{font-size:19px}
+@media (min-width:1101px){table.t1{min-width:1000px}}
+/* Qualitative: the task header runs across the row; the three clips take the whole width under it */
+#qualitative .colhead{display:none}
+.task{grid-template-columns:minmax(0,1fr);align-items:start}
+.tmeta{grid-template-columns:minmax(0,1fr) auto;column-gap:36px;row-gap:12px;align-items:end;align-content:start}
+.tmeta .tno{grid-column:1;grid-row:1;margin:0;font-size:15.7px}
+.tmeta h3{grid-column:1;grid-row:2}
+.tmeta .tnum{grid-column:2;grid-row:1 / span 2;align-self:end;justify-content:flex-end;align-items:flex-end;gap:36px}
+.tsucc{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:baseline;column-gap:3px;row-gap:7px}
+.tsucc em{grid-column:1 / -1;margin:0;padding:0;align-self:auto}
+.ttime{display:grid;justify-items:start;gap:7px;padding:0}
+.ttime em{order:2}
+.tsucc em,.ttime em{font:500 15.7px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.01em;color:var(--sub)}
+.tmeta .tbar{grid-column:1 / -1;height:6px;margin-top:2px}
+.tmeta .subs{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:8px 36px;margin:2px 0 0}
+.subs li{display:flex;align-items:center;gap:10px;font-size:16.3px!important}
+.subs li i{flex:none;width:56px;height:4px}
+.subs li b{text-align:left}
+.tclips figcaption{display:block;text-align:center;padding-bottom:2px;font-size:16.3px!important;color:var(--tk)}
+.tclips video{border-radius:16px}
+@media (min-width:861px){
+  .task{gap:22px;padding:30px 32px 32px 36px}
+  .task::before{top:30px;bottom:32px}
+  .task h3{font-size:31px;line-height:1.12}
+  .tsucc span{font-size:58px}
+  .tsucc small{font-size:26px}
+  .ttime span{font-size:40px}
+  .tclips{gap:36px}
+  .tclips figure+figure::before{left:-29px;top:calc(50% + 14px)}
+  .task.spot{grid-template-columns:minmax(0,1fr);gap:26px;width:min(calc(96vw / .92),2500px);padding:40px 46px 46px 52px}
+  .task.spot::before{top:40px;bottom:46px}
+  .task.spot h3{font-size:38px}
+  .task.spot .tsucc span{font-size:74px}
+  .task.spot .tsucc small{font-size:33px}
+  .task.spot .ttime span{font-size:52px}
+  .task.spot .tsucc em,.task.spot .ttime em{font-size:17px}
+  .task.spot .subs li{font-size:18.5px!important}
+  .task.spot .subs{gap:10px 44px}
+  .task.spot .tclips{gap:46px}
+  .task.spot .tclips figcaption{font-size:18.5px!important}
+  .task.spot .tclips figure+figure::before{left:-36px;top:calc(50% + 16px)}
+}
+@media (max-width:860px){
+  .task{gap:16px}
+  .tmeta{column-gap:18px}
+  .tmeta .tnum{gap:22px}
+  .ttime span{font-size:30px}
+  .subs li i{width:44px}
+}
+@media (max-width:560px){
+  .tmeta{grid-template-columns:minmax(0,1fr)}
+  .tmeta .tno,.tmeta h3,.tmeta .tnum,.tmeta .tbar,.tmeta .subs{grid-column:1;grid-row:auto}
+  .tmeta .tnum{justify-content:flex-start}
+  .tmeta .subs{gap:8px 22px}
+}
+/* Quantitative, after the FACT page's result charts: the table and the charts fill the column, with type to match */
+.qb{gap:26px}
+.qb .scroll:has(table.lb2){padding:10px 22px 14px;border-radius:26px}
+table.lb.lb2{min-width:940px}
+table.lb2 thead th{padding:20px 4px 15px;font-size:16.3px;font-weight:600;line-height:1.25}
+table.lb2 thead th:first-child{width:304px;padding-left:20px}
+table.lb2 tbody tr>*{padding-block:20px}
+table.lb2 tbody th{padding-left:20px}
+table.lb2 .ag{grid-template-columns:13px minmax(0,1fr);gap:14px}
+table.lb2 .ag i{width:13px;height:13px}
+table.lb2 .ag b{font-size:21.5px;letter-spacing:-.015em}
+table.lb2 .ag small{margin-top:4px;font-size:15.5px}
+table.lb2 .v{width:68px;gap:8px;font-size:22px}
+table.lb2 tr.us .v{font-size:28px;letter-spacing:-.02em}
+table.lb2 .v::after{height:5px;border-radius:3px}
+table.lb2 tbody tr.us:not(.tm)>*{padding-bottom:6px;border-bottom:0}
+table.lb2 tbody tr.us:not(.tm)>:first-child{border-radius:14px 0 0 0}
+table.lb2 tbody tr.us:not(.tm)>:last-child{border-radius:0 14px 0 0}
+table.lb2 tbody tr.us.tm>*{padding-block:4px 20px;font:600 17px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--tk);text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.lb2 tbody tr.us.tm>:first-child{border-radius:0 0 0 14px;padding-left:47px;text-align:left;font-weight:500;color:var(--sub)}
+table.lb2 tbody tr.us.tm>:last-child{border-radius:0 0 14px 0}
+@media (max-width:1100px){
+  .qb .scroll:has(table.lb2){padding:6px 12px 10px;border-radius:20px}
+  table.lb2 thead th:first-child{width:236px}
+  table.lb2 thead th{font-size:15px}
+  table.lb2 tbody tr.us.tm>*{font-size:15.5px}
+  table.lb2 tbody tr.us.tm>:first-child{padding-left:47px}
+}
+@media (max-width:900px){.qb .scroll:has(table.lb2){padding-left:0}}
+@media (max-width:700px){
+  table.lb.lb2{min-width:860px}
+  table.lb2 thead th:first-child{width:178px;padding-left:14px}
+  table.lb2 tbody th{padding-left:14px}
+  table.lb2 .ag{grid-template-columns:10px minmax(0,1fr);gap:9px}
+  table.lb2 .ag i{width:10px;height:10px}
+  table.lb2 .ag b{font-size:17px;white-space:normal}
+  table.lb2 .ag small{font-size:13px;white-space:normal}
+  table.lb2 .v{width:54px;font-size:19px}
+  table.lb2 tr.us .v{font-size:23px}
+  table.lb2 tbody tr.us.tm>*{font-size:14.5px}
+  table.lb2 tbody tr.us.tm>:first-child{padding-left:33px;white-space:normal}
+}
+.chart{padding:44px 46px 40px;border-radius:26px;gap:24px}
+.chart figcaption{font-size:clamp(25px,2.3vw,35px)!important;line-height:1.15;letter-spacing:-.03em!important}
+.ckey{gap:10px 36px;font-size:18.5px}
+.ckey i{width:14px;height:14px;border-radius:4px}
+.plot,.few .plot{--h:340px;--bw:clamp(12px,1.35vw,21px);grid-template-columns:52px minmax(0,1fr);width:100%;max-width:none;min-width:calc(var(--n)*72px + 52px);padding-top:40px}
+.few .plot{--bw:clamp(22px,2.7vw,44px);min-width:calc(var(--n)*130px + 52px)}
+.bars{gap:4px}
+.few .bars{gap:6px}
+.b{border-radius:5px 5px 0 0}
+.cgrp{gap:14px}
+.yax span{right:14px;font-size:15.5px}
+.b b{padding-bottom:7px;font-size:15.5px}
+.b.us b{font-size:20px}
+.xl{padding:0 6px;font-size:17px;line-height:1.3;color:var(--ink)}
+.csum{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:26px 110px;margin:4px 0 0;padding-top:28px;border-top:1px solid var(--rule)}
+.csum p{margin:0;display:grid;justify-items:center;gap:12px;text-align:center}
+.csum p>span:first-child{font:500 18.5px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.005em;color:var(--ink)}
+.csum .vals{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px 18px}
+.csum b{display:inline-flex;align-items:baseline;gap:12px;font:700 48px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.035em;color:var(--tk);font-variant-numeric:tabular-nums;white-space:nowrap}
+.csum b i{font:600 19.5px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;font-style:normal;letter-spacing:0;color:var(--c,var(--sub))}
+.csum b small{margin-left:-9px;font-size:.52em;font-weight:700;letter-spacing:0;white-space:pre}
+.csum b.us,.csum b.us i{color:var(--o)}
+.csum em{font:400 17px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;font-style:normal;color:var(--sub)}
+@media (max-width:860px){
+  .chart{padding:26px 18px 24px;border-radius:20px;gap:18px}
+  .plot,.few .plot{--h:260px;grid-template-columns:40px minmax(0,1fr);padding-top:30px}
+  .ckey{font-size:15.5px;gap:8px 20px}
+  .xl{font-size:14.5px}
+  .b b{font-size:13.5px}.b.us b{font-size:16px}
+  .yax span{font-size:13px;right:9px}
+  .csum{gap:22px 40px;padding-top:22px}
+  .csum b{font-size:38px}
+  .csum p>span:first-child{font-size:16.5px}
+}
 </style>
 </head>
 <body>
@@ -1497,68 +1669,38 @@ table.lb2 .v{width:52px}
     </div>
 
     <div class="sub" id="simulations" data-nav="Simulations">
-      <div class="hx"><h3>Simulations</h3><p class="st">Six kinds of matter in one engine, none with a task-specific solver.</p></div>
+      <div class="hx"><h3>Simulations</h3><p class="st">Six kinds of matter in one engine, none with a task-specific solver. Step times are averages on one NVIDIA RTX 5090.</p></div>
       <div class="chapters">
-<article class="chap">
+<figure class="chap">
   <div class="shot"><video data-src="media/v12/03_cards_1203.mp4" poster="media/v12/03_cards_1203.jpg" aria-label="Thin-shell FEM: Solids and shells" muted loop playsinline preload="none" autoplay></video></div>
-  <div class="ctext">
-    
-    <h4>Solids and shells</h4>
-    
-    <p class="how">Least inertia plus elastic energy, and no card passes through another. The shot switches from the studio render to the contact force on every card in the same run.</p>
-    <dl class="stats"><div><dt>cards</dt><dd>54</dd></div><div><dt>vertices</dt><dd>5,670</dd></div><div class="ms"><dt>per step</dt><dd>355<small>ms</small></dd></div></dl>
-  </div>
-</article>
-<article class="chap">
+  <figcaption>Solids and shells<span class="mat">Thin-shell FEM &middot; 54 cards &middot; 5,670 vertices &middot; 355 ms per step</span></figcaption>
+  <p class="how">Least inertia plus elastic energy, and no card passes through another. The shot switches from the studio render to the contact force on every card in the same run.</p>
+</figure>
+<figure class="chap">
   <div class="shot"><video data-src="media/v12/04_bread_single.mp4" poster="media/v12/04_bread_single.jpg" aria-label="Damage MPM: Fracturing solids" muted loop playsinline preload="none" autoplay></video></div>
-  <div class="ctext">
-    
-    <h4>Fracturing solids</h4>
-    
-    <p class="how">Stress fades where neighbours have come apart.</p>
-    <dl class="stats"><div><dt>particles</dt><dd>903k</dd></div><div class="ms"><dt>per step</dt><dd>7.61<small>ms</small></dd></div></dl>
-  </div>
-</article>
-<article class="chap">
+  <figcaption>Fracturing solids<span class="mat">Damage MPM &middot; 903k particles &middot; 7.61 ms per step</span></figcaption>
+  <p class="how">Stress fades where neighbours have come apart.</p>
+</figure>
+<figure class="chap">
   <div class="shot"><video data-src="media/v12/05_snow_1201.mp4" poster="media/v12/05_snow_1201.jpg" aria-label="Granular MPM: Granular" muted loop playsinline preload="none" autoplay></video></div>
-  <div class="ctext">
-    
-    <h4>Granular</h4>
-    
-    <p class="how">Squeezed past a limit, snow stays squeezed, and hardens. The field view shows how tightly the snow is packed, from the same run.</p>
-    <dl class="stats"><div><dt>particles</dt><dd>570k</dd></div><div class="ms"><dt>per step</dt><dd>1.53<small>ms</small></dd></div></dl>
-  </div>
-</article>
-<article class="chap">
+  <figcaption>Granular<span class="mat">Granular MPM &middot; 570k particles &middot; 1.53 ms per step</span></figcaption>
+  <p class="how">Squeezed past a limit, snow stays squeezed, and hardens. The field view shows how tightly the snow is packed, from the same run.</p>
+</figure>
+<figure class="chap">
   <div class="shot"><video data-src="media/v12/06_liquid_1203.mp4" poster="media/v12/06_liquid_1203.jpg" aria-label="Weakly compressible MPM: Liquid" muted loop playsinline preload="none" autoplay></video></div>
-  <div class="ctext">
-    
-    <h4>Liquid</h4>
-    
-    <p class="how">Squeeze it and pressure pushes back: the liquid barely compresses.</p>
-    <dl class="stats"><div><dt>particles</dt><dd>161k</dd></div><div class="ms"><dt>per step</dt><dd>1.25<small>ms</small></dd></div></dl>
-  </div>
-</article>
-<article class="chap">
+  <figcaption>Liquid<span class="mat">Weakly compressible MPM &middot; 161k particles &middot; 1.25 ms per step</span></figcaption>
+  <p class="how">Squeeze it and pressure pushes back: the liquid barely compresses.</p>
+</figure>
+<figure class="chap">
   <div class="shot"><video data-src="media/v12/07_harp_1203.mp4" poster="media/v12/07_harp_1203.jpg" aria-label="Prestressed strings: Strings with audio" muted loop playsinline preload="none" autoplay></video></div>
-  <div class="ctext">
-    
-    <h4>Strings with audio</h4>
-    
-    <p class="how">Each string pulls on the soundboard; the board moves the air. The clip here is silent; the film plays the simulated sound. Wavefronts are slowed for display.</p>
-    <dl class="stats"><div><dt>string nodes</dt><dd>7,401</dd></div><div class="ms"><dt>per step</dt><dd>38.5<small>ms</small></dd></div></dl>
-  </div>
-</article>
-<article class="chap">
+  <figcaption>Strings with audio<span class="mat">Prestressed strings &middot; 7,401 string nodes &middot; 38.5 ms per step</span></figcaption>
+  <p class="how">Each string pulls on the soundboard; the board moves the air. The clip here is silent; the film plays the simulated sound. Wavefronts are slowed for display.</p>
+</figure>
+<figure class="chap">
   <div class="shot"><video data-src="media/v12/08_air_1203.mp4" poster="media/v12/08_air_1203.jpg" aria-label="Air on a grid + thin-shell FEM: Air" muted loop playsinline preload="none" autoplay></video></div>
-  <div class="ctext">
-    
-    <h4>Air</h4>
-    
-    <p class="how">The sheet moves the air, the air moves the sheet. Red is tracer dye in the air.</p>
-    <dl class="stats"><div><dt>air DOF</dt><dd>1.10M</dd></div><div><dt>shell vertices</dt><dd>2,963</dd></div><div class="ms"><dt>per coupled step</dt><dd>102.7<small>ms</small></dd></div></dl>
-  </div>
-</article>
+  <figcaption>Air<span class="mat">Air on a grid + thin-shell FEM &middot; 1.10M air DOF &middot; 2,963 shell vertices &middot; 102.7 ms per coupled step</span></figcaption>
+  <p class="how">The sheet moves the air, the air moves the sheet. Red is tracer dye in the air.</p>
+</figure>
       </div>
     </div>
 
@@ -1613,7 +1755,7 @@ table.lb2 .v{width:52px}
     <div class="shead"><h2>Results</h2><p class="st">Ten real-robot tasks, each from one human demonstration, with no teleoperation data or policy network.</p></div>
 
     <div class="sub" id="qualitative" data-nav="Qualitative">
-      <div class="hx"><h3>Qualitative</h3><p class="st">Each row is one task, from the human demonstration through simulation to the real world.</p></div>
+      <div class="hx"><h3>Qualitative</h3><p class="st">Each row is one task, from the human demonstration through simulation to the real world, with its success rate over 20 trials and its average execution time.</p></div>
       <div>
       <div class="colhead" aria-hidden="true"><span>Task, success over 20 trials, time</span><div><span>Human demonstration</span><span>Simulation</span><span>Real world</span></div></div>
       <div class="tasks">
@@ -1622,7 +1764,7 @@ table.lb2 .v{width:52px}
     
     <p class="tno">01<i>/ 10</i></p>
     <h3>Shuffle the cards</h3>
-    <div class="tnum"><p class="tsucc"><span>80</span><small>%</small><em>success</em></p><p class="ttime"><span>52 s</span><em>time</em></p></div>
+    <div class="tnum"><p class="tsucc"><span>80</span><small>%</small><em>success</em></p><p class="ttime"><span>52 s</span><em>avg time</em></p></div>
     <p class="tbar" style="--p:80%"><i></i></p>
     <ol class="subs" aria-label="Subgoal success"><li class="hard"><span>Riffle and release</span><i style="--p:80%"></i><b>80%</b></li><li class=""><span>Settle cards and withdraw</span><i style="--p:100%"></i><b>100%</b></li></ol>
   </div>
@@ -1637,7 +1779,7 @@ table.lb2 .v{width:52px}
     
     <p class="tno">02<i>/ 10</i></p>
     <h3>Knot the rope</h3>
-    <div class="tnum"><p class="tsucc"><span>65</span><small>%</small><em>success</em></p><p class="ttime"><span>13.6 min</span><em>time</em></p></div>
+    <div class="tnum"><p class="tsucc"><span>65</span><small>%</small><em>success</em></p><p class="ttime"><span>13.6 min</span><em>avg time</em></p></div>
     <p class="tbar" style="--p:65%"><i></i></p>
     <ol class="subs" aria-label="Subgoal success"><li class=""><span>Grasp, cross, grasp both strands</span><i style="--p:70%"></i><b>70%</b></li><li class="hard"><span>Thread the loop</span><i style="--p:65%"></i><b>65%</b></li><li class=""><span>Grasp the rope end</span><i style="--p:70%"></i><b>70%</b></li></ol>
   </div>
@@ -1652,7 +1794,7 @@ table.lb2 .v{width:52px}
     
     <p class="tno">03<i>/ 10</i></p>
     <h3>Cut and serve the bread</h3>
-    <div class="tnum"><p class="tsucc"><span>65</span><small>%</small><em>success</em></p><p class="ttime"><span>4.0 min</span><em>time</em></p></div>
+    <div class="tnum"><p class="tsucc"><span>65</span><small>%</small><em>success</em></p><p class="ttime"><span>4.0 min</span><em>avg time</em></p></div>
     <p class="tbar" style="--p:65%"><i></i></p>
     <ol class="subs" aria-label="Subgoal success"><li class=""><span>Grasp the knife</span><i style="--p:80%"></i><b>80%</b></li><li class=""><span>Cut the bread</span><i style="--p:80%"></i><b>80%</b></li><li class="hard"><span>Place halves on plates</span><i style="--p:65%"></i><b>65%</b></li></ol>
   </div>
@@ -1667,7 +1809,7 @@ table.lb2 .v{width:52px}
     
     <p class="tno">04<i>/ 10</i></p>
     <h3>Make a snowball</h3>
-    <div class="tnum"><p class="tsucc"><span>65</span><small>%</small><em>success</em></p><p class="ttime"><span>3.2 min</span><em>time</em></p></div>
+    <div class="tnum"><p class="tsucc"><span>65</span><small>%</small><em>success</em></p><p class="ttime"><span>3.2 min</span><em>avg time</em></p></div>
     <p class="tbar" style="--p:65%"><i></i></p>
     <ol class="subs" aria-label="Subgoal success"><li class=""><span>Gather the snow</span><i style="--p:80%"></i><b>80%</b></li><li class=""><span>Compress with both hands</span><i style="--p:70%"></i><b>70%</b></li><li class="hard"><span>Set down the snowball</span><i style="--p:65%"></i><b>65%</b></li></ol>
   </div>
@@ -1682,7 +1824,7 @@ table.lb2 .v{width:52px}
     
     <p class="tno">05<i>/ 10</i></p>
     <h3>Fold the T-shirt</h3>
-    <div class="tnum"><p class="tsucc"><span>60</span><small>%</small><em>success</em></p><p class="ttime"><span>9.1 min</span><em>time</em></p></div>
+    <div class="tnum"><p class="tsucc"><span>60</span><small>%</small><em>success</em></p><p class="ttime"><span>9.1 min</span><em>avg time</em></p></div>
     <p class="tbar" style="--p:60%"><i></i></p>
     <ol class="subs" aria-label="Subgoal success"><li class="hard"><span>Grasp one corner</span><i style="--p:60%"></i><b>60%</b></li><li class=""><span>Right-hand grasp</span><i style="--p:70%"></i><b>70%</b></li><li class="hard"><span>Fold sleeves, fold in half</span><i style="--p:60%"></i><b>60%</b></li></ol>
   </div>
@@ -1697,7 +1839,7 @@ table.lb2 .v{width:52px}
     
     <p class="tno">06<i>/ 10</i></p>
     <h3>Use the pipette</h3>
-    <div class="tnum"><p class="tsucc"><span>40</span><small>%</small><em>success</em></p><p class="ttime"><span>8.1 min</span><em>time</em></p></div>
+    <div class="tnum"><p class="tsucc"><span>40</span><small>%</small><em>success</em></p><p class="ttime"><span>8.1 min</span><em>avg time</em></p></div>
     <p class="tbar" style="--p:40%"><i></i></p>
     <ol class="subs" aria-label="Subgoal success"><li class=""><span>Grasp</span><i style="--p:75%"></i><b>75%</b></li><li class=""><span>Attach tip</span><i style="--p:50%"></i><b>50%</b></li><li class="hard"><span>Aspirate</span><i style="--p:40%"></i><b>40%</b></li><li class=""><span>Transfer</span><i style="--p:55%"></i><b>55%</b></li><li class=""><span>Eject tip</span><i style="--p:50%"></i><b>50%</b></li></ol>
   </div>
@@ -1712,7 +1854,7 @@ table.lb2 .v{width:52px}
     
     <p class="tno">07<i>/ 10</i></p>
     <h3>Fold a paper box</h3>
-    <div class="tnum"><p class="tsucc"><span>40</span><small>%</small><em>success</em></p><p class="ttime"><span>3.7 min</span><em>time</em></p></div>
+    <div class="tnum"><p class="tsucc"><span>40</span><small>%</small><em>success</em></p><p class="ttime"><span>3.7 min</span><em>avg time</em></p></div>
     <p class="tbar" style="--p:40%"><i></i></p>
     <ol class="subs" aria-label="Subgoal success"><li class=""><span>Lift and stand the box</span><i style="--p:70%"></i><b>70%</b></li><li class="hard"><span>Fold side flaps inward</span><i style="--p:40%"></i><b>40%</b></li><li class="hard"><span>Press closed</span><i style="--p:40%"></i><b>40%</b></li></ol>
   </div>
@@ -1727,7 +1869,7 @@ table.lb2 .v{width:52px}
     
     <p class="tno">08<i>/ 10</i></p>
     <h3>Fly a plane by hair dryer</h3>
-    <div class="tnum"><p class="tsucc"><span>30</span><small>%</small><em>success</em></p><p class="ttime"><span>5.9 min</span><em>time</em></p></div>
+    <div class="tnum"><p class="tsucc"><span>30</span><small>%</small><em>success</em></p><p class="ttime"><span>5.9 min</span><em>avg time</em></p></div>
     <p class="tbar" style="--p:30%"><i></i></p>
     <ol class="subs" aria-label="Subgoal success"><li class=""><span>Pick up the hair dryer</span><i style="--p:40%"></i><b>40%</b></li><li class=""><span>Pick up the plane</span><i style="--p:70%"></i><b>70%</b></li><li class="hard"><span>Blow the plane into flight</span><i style="--p:30%"></i><b>30%</b></li></ol>
   </div>
@@ -1742,7 +1884,7 @@ table.lb2 .v{width:52px}
     
     <p class="tno">09<i>/ 10</i></p>
     <h3>Fold a paper plane</h3>
-    <div class="tnum"><p class="tsucc"><span>30</span><small>%</small><em>success</em></p><p class="ttime"><span>10.3 min</span><em>time</em></p></div>
+    <div class="tnum"><p class="tsucc"><span>30</span><small>%</small><em>success</em></p><p class="ttime"><span>10.3 min</span><em>avg time</em></p></div>
     <p class="tbar" style="--p:30%"><i></i></p>
     <ol class="subs" aria-label="Subgoal success"><li class=""><span>First fold</span><i style="--p:60%"></i><b>60%</b></li><li class="hard"><span>Second fold</span><i style="--p:30%"></i><b>30%</b></li><li class="hard"><span>Third fold</span><i style="--p:30%"></i><b>30%</b></li></ol>
   </div>
@@ -1757,7 +1899,7 @@ table.lb2 .v{width:52px}
     
     <p class="tno">10<i>/ 10</i></p>
     <h3>Tie the shoelace</h3>
-    <div class="tnum"><p class="tsucc"><span>25</span><small>%</small><em>success</em></p><p class="ttime"><span>15.8 min</span><em>time</em></p></div>
+    <div class="tnum"><p class="tsucc"><span>25</span><small>%</small><em>success</em></p><p class="ttime"><span>15.8 min</span><em>avg time</em></p></div>
     <p class="tbar" style="--p:25%"><i></i></p>
     <ol class="subs" aria-label="Subgoal success"><li class=""><span>Hold loops with both hands</span><i style="--p:35%"></i><b>35%</b></li><li class=""><span>First grasp</span><i style="--p:35%"></i><b>35%</b></li><li class=""><span>Second grasp</span><i style="--p:30%"></i><b>30%</b></li><li class="hard"><span>Final pull</span><i style="--p:25%"></i><b>25%</b></li></ol>
   </div>
@@ -1771,7 +1913,7 @@ table.lb2 .v{width:52px}
     </div>
 
     <div class="sub" id="quantitative" data-nav="Quantitative">
-      <div class="hx"><h3>Quantitative</h3><p class="st">Real-robot success rate over 20 trials per task.</p></div>
+      <div class="hx"><h3>Quantitative</h3><p class="st">Real-robot success rate over 20 trials per task, and the average execution time of STRING.</p></div>
       <div class="charts">
         <div class="qb">
           <div class="hx"><h4>Comparison with agents</h4><p class="st">Every agent is given one human demonstration per task and no teleoperation data; its reasoning effort is in brackets.</p></div>
@@ -1779,6 +1921,7 @@ table.lb2 .v{width:52px}
             <thead><tr><th scope="col">Agent</th><th scope="col" class="tk">Knot the rope</th><th scope="col" class="tk">Tie the shoelace</th><th scope="col" class="tk">Fold the T-shirt</th><th scope="col" class="tk">Shuffle the cards</th><th scope="col" class="tk">Fold a paper plane</th><th scope="col" class="tk">Fold a paper box</th><th scope="col" class="tk">Use the pipette</th><th scope="col" class="tk">Cut and serve the bread</th><th scope="col" class="tk">Make a snowball</th><th scope="col" class="tk">Fly a plane by hair dryer</th></tr></thead>
             <tbody>
               <tr class="us" style="--c:#F26A1B"><th scope="row"><span class="ag"><i></i><span><b>STRING</b><small>Codex + STRING harness</small></span></span></th><td class="tk"><span class="v" style="--v:65">65</span></td><td class="tk"><span class="v" style="--v:25">25</span></td><td class="tk"><span class="v" style="--v:60">60</span></td><td class="tk"><span class="v" style="--v:80">80</span></td><td class="tk"><span class="v" style="--v:30">30</span></td><td class="tk"><span class="v" style="--v:40">40</span></td><td class="tk"><span class="v" style="--v:40">40</span></td><td class="tk"><span class="v" style="--v:65">65</span></td><td class="tk"><span class="v" style="--v:65">65</span></td><td class="tk"><span class="v" style="--v:30">30</span></td></tr>
+              <tr class="us tm"><th scope="row">Average execution time</th><td class="tk">13.6 min</td><td class="tk">15.8 min</td><td class="tk">9.1 min</td><td class="tk">52 s</td><td class="tk">10.3 min</td><td class="tk">3.7 min</td><td class="tk">8.1 min</td><td class="tk">4.0 min</td><td class="tk">3.2 min</td><td class="tk">5.9 min</td></tr>
               <tr style="--c:#257DE0"><th scope="row"><span class="ag"><i></i><span><b>GPT-6 Astra <span class="eff">[Max]</span></b><small>Codex</small></span></span></th><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk"><span class="v" style="--v:10">10</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk"><span class="v" style="--v:5">5</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk"><span class="v" style="--v:10">10</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td></tr>
               <tr style="--c:#00A383"><th scope="row"><span class="ag"><i></i><span><b>Claude Opus 5.5 <span class="eff">[High]</span></b><small>Claude Code</small></span></span></th><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk"><span class="v" style="--v:15">15</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk"><span class="v" style="--v:5">5</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td></tr>
               <tr style="--c:#6A4CE2"><th scope="row"><span class="ag"><i></i><span><b>Claude Fable 5.1 <span class="eff">[High]</span></b><small>Claude Code</small></span></span></th><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk"><span class="v" style="--v:10">10</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td><td class="tk z"><span class="v" style="--v:0">0</span></td></tr>
@@ -1791,6 +1934,7 @@ table.lb2 .v{width:52px}
             <div class="yax"><span style="--y:0">0</span><span style="--y:20">20</span><span style="--y:40">40</span><span style="--y:60">60</span><span style="--y:80">80</span><span style="--y:100">100</span></div>
             <div class="cols"><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:65;--c:#F26A1B" data-v="65" data-tip="STRING 65%"><b>65</b></i></div><span class="xl">Knot the rope</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:25;--c:#F26A1B" data-v="25" data-tip="STRING 25%"><b>25</b></i></div><span class="xl">Tie the shoelace</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:10;--c:#257DE0" data-v="10" data-tip="GPT-6 Astra [Max] 10%"><b>10</b></i><i class="b" style="--v:15;--c:#00A383" data-v="15" data-tip="Claude Opus 5.5 [High] 15%"><b>15</b></i><i class="b" style="--v:10;--c:#6A4CE2" data-v="10" data-tip="Claude Fable 5.1 [High] 10%"><b>10</b></i><i class="b us" style="--v:60;--c:#F26A1B" data-v="60" data-tip="STRING 60%"><b>60</b></i></div><span class="xl">Fold the T-shirt</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:80;--c:#F26A1B" data-v="80" data-tip="STRING 80%"><b>80</b></i></div><span class="xl">Shuffle the cards</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:30;--c:#F26A1B" data-v="30" data-tip="STRING 30%"><b>30</b></i></div><span class="xl">Fold a paper plane</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:40;--c:#F26A1B" data-v="40" data-tip="STRING 40%"><b>40</b></i></div><span class="xl">Fold a paper box</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:5;--c:#257DE0" data-v="5" data-tip="GPT-6 Astra [Max] 5%"><b>5</b></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:40;--c:#F26A1B" data-v="40" data-tip="STRING 40%"><b>40</b></i></div><span class="xl">Use the pipette</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:65;--c:#F26A1B" data-v="65" data-tip="STRING 65%"><b>65</b></i></div><span class="xl">Cut and serve the bread</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:10;--c:#257DE0" data-v="10" data-tip="GPT-6 Astra [Max] 10%"><b>10</b></i><i class="b" style="--v:5;--c:#00A383" data-v="5" data-tip="Claude Opus 5.5 [High] 5%"><b>5</b></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:65;--c:#F26A1B" data-v="65" data-tip="STRING 65%"><b>65</b></i></div><span class="xl">Make a snowball</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:0;--c:#257DE0" data-v="0" data-tip="GPT-6 Astra [Max] 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="Claude Opus 5.5 [High] 0%"></i><i class="b" style="--v:0;--c:#6A4CE2" data-v="0" data-tip="Claude Fable 5.1 [High] 0%"></i><i class="b us" style="--v:30;--c:#F26A1B" data-v="30" data-tip="STRING 30%"><b>30</b></i></div><span class="xl">Fly a plane by hair dryer</span></div></div>
           </div></div>
+          <div class="csum"><p><span>Average success rate &middot; ten tasks</span><span class="vals"><b class="us"><i>STRING</i>50.0<small>%</small></b><em>vs</em><b style="--c:#257DE0"><i>GPT-6 Astra [Max]</i>2.5<small>%</small></b></span></p><p><span>Average execution time &middot; ten tasks</span><span class="vals"><b class="us"><i>STRING</i>7.5<small> min</small></b></span></p></div>
           <div class="vh"><table class="tbl real">
               <caption><b>Comparison with agents, success rate (%)</b></caption>
               <thead><tr><th></th><th scope="col">GPT-6 Astra [Max]</th><th scope="col">Claude Opus 5.5 [High]</th><th scope="col">Claude Fable 5.1 [High]</th><th scope="col" class="us">STRING</th><th scope="col">STRING time</th></tr></thead>
@@ -1808,6 +1952,7 @@ table.lb2 .v{width:52px}
             <div class="yax"><span style="--y:0">0</span><span style="--y:20">20</span><span style="--y:40">40</span><span style="--y:60">60</span><span style="--y:80">80</span><span style="--y:100">100</span></div>
             <div class="cols"><div class="cgrp"><div class="bars"><i class="b" style="--v:20;--c:#D9468F" data-v="20" data-tip="FACT 20%"><b>20</b></i><i class="b" style="--v:0;--c:#2F8FDD" data-v="0" data-tip="T-Rex 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="π0.5 0%"></i><i class="b us" style="--v:25;--c:#F26A1B" data-v="25" data-tip="STRING 25%"><b>25</b></i></div><span class="xl">Tie the shoelace</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:40;--c:#D9468F" data-v="40" data-tip="FACT 40%"><b>40</b></i><i class="b" style="--v:0;--c:#2F8FDD" data-v="0" data-tip="T-Rex 0%"></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="π0.5 0%"></i><i class="b us" style="--v:40;--c:#F26A1B" data-v="40" data-tip="STRING 40%"><b>40</b></i></div><span class="xl">Use the pipette</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:30;--c:#D9468F" data-v="30" data-tip="FACT 30%"><b>30</b></i><i class="b" style="--v:10;--c:#2F8FDD" data-v="10" data-tip="T-Rex 10%"><b>10</b></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="π0.5 0%"></i><i class="b us" style="--v:80;--c:#F26A1B" data-v="80" data-tip="STRING 80%"><b>80</b></i></div><span class="xl">Shuffle the cards</span></div><div class="cgrp"><div class="bars"><i class="b" style="--v:20;--c:#D9468F" data-v="20" data-tip="FACT 20%"><b>20</b></i><i class="b" style="--v:10;--c:#2F8FDD" data-v="10" data-tip="T-Rex 10%"><b>10</b></i><i class="b" style="--v:0;--c:#00A383" data-v="0" data-tip="π0.5 0%"></i><i class="b us" style="--v:30;--c:#F26A1B" data-v="30" data-tip="STRING 30%"><b>30</b></i></div><span class="xl">Fly a plane by hair dryer</span></div></div>
           </div></div>
+          <div class="csum"><p><span>Average success rate &middot; four hardest tasks</span><span class="vals"><b class="us"><i>STRING</i>43.8<small>%</small></b><em>vs</em><b style="--c:#D9468F"><i>FACT</i>27.5<small>%</small></b></span></p></div>
           <div class="vh"><table class="tbl pol">
               <caption><b>Comparison with learned policies on the four hardest tasks, success rate (%)</b></caption>
               <thead><tr><th></th><th scope="col">FACT</th><th scope="col">T-Rex</th><th scope="col">&pi;<sub>0.5</sub></th><th scope="col" class="us">STRING</th></tr></thead>
