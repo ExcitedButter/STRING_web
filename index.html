@@ -1911,6 +1911,95 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
   .agt .atm .c{font-size:14.5px} .agt .atm .c:first-child{padding-left:33px;white-space:normal}
   .agt .ah .c:first-child{padding-left:14px}
 }
+
+/* v169 */
+/* the line under a heading: the text colour, regular weight, the size it had */
+:root .st{color:var(--ink)}
+
+/* Simulations tiles: the parameter line runs the width of the tile before it breaks, and sits closer. The tracking is
+   what lets the longest one (Air, 97 characters) stay on one line from a 1536 px window up; the size is unchanged */
+#simulator .chap figcaption{justify-self:stretch}
+#simulator .chap .mat{margin-top:4px;line-height:1.3;letter-spacing:-.04em;word-spacing:-.02em;text-wrap:pretty}
+
+/* Qualitative: the column heads a little larger, where the columns are wide enough to keep each on one line */
+@media (min-width:1300px){.colhead span{font-size:19px!important}}
+@media (min-width:1500px){.colhead span{font-size:20px!important}}
+
+/* Quantitative: one caption line under a table or chart, in place of a second heading */
+.capline{margin:-8px 0 0;text-align:center;font:400 var(--fs)/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:0;color:var(--ink);text-wrap:pretty}
+.qb .scroll+.capline{margin-bottom:10px}
+
+/* v171 */
+/* The same bar and title block as FACT, value for value. From 700 px up this page is zoomed .92: each length is FACT's
+   divided by .92. Below 700 px there is no zoom: the values are FACT's own. */
+
+/* the name row: FACT's logo is .98 em tall and its row 1.06 em */
+:root .hero .hlogo{height:.98em}
+:root .hero h1 .nm{padding-block:.03em .05em}
+
+/* section headings: FACT's clamp(31px, 3.65vw, 44px) */
+:root .sec .in h2,:root #results h2,:root .abs h2,:root .cite h2{font-size:clamp(31px,calc(3.65 * var(--vw)),44px)}
+
+/* leading: 1.7 under a heading, 1.9 in the abstract */
+:root .st{line-height:1.7}
+:root .abs p{line-height:1.9}
+
+@media (max-width:699px){
+:root{--fs:16.4px}
+/* bar: 8 px between logo and name, links 13 px and 22 px apart; two rows are 80 px high. The side padding stays the
+   page column's own, so the bar lines up with the text under it */
+:root .top .in{padding-block:9.5px;column-gap:24px;row-gap:8px}
+:root .brand{gap:8px}
+:root .brand img{height:29px}
+:root .mark{font-size:17.5px}
+:root .nav{gap:22px;padding-bottom:3px}
+:root .nav a{font-size:13px;line-height:1.55;padding-block:0}
+/* title block */
+:root .hero .in{gap:13px}
+:root .hero h1{gap:11px}
+:root .hero h1 .nm{font-size:clamp(48px,calc(7.1 * var(--vw)),calc(64px + calc(1.45 * var(--vw))))}
+:root .hero h1 .tl{font-size:clamp(19px,calc(2.4 * var(--vw)),calc(24px + calc(.62 * var(--vw))))}
+:root .alist{margin-top:4px;gap:5px 22px;max-width:64rem}
+:root .aff{font-size:14.5px;gap:2px 18px;max-width:64rem}
+:root .contrib{font-size:13px;gap:18px}
+:root .hero .links{gap:9px}
+:root .hero .btn{font-size:14.5px;padding:10.5px 21px}
+:root .abs p{font-size:16.4px}
+:root .bib pre{font-size:13.2px}
+}
+@media (max-width:540px){
+:root .hero .links{gap:7px}
+:root .hero .btn{font-size:13px;padding:9.5px 14px}
+:root .bib pre{font-size:11px}
+}
+
+@media (min-width:700px){
+:root{--fs:17.826px}
+:root .sec .in h2,:root #results h2,:root .abs h2,:root .cite h2{font-size:clamp(33.696px,calc(3.967 * var(--vw)),47.826px)}
+/* bar: 1120 px of content, 28 px at the sides when the window is narrower, 51 px high, links 26 px apart */
+:root .top .in{max-width:1278.26px;padding-block:10.37px;padding-left:max(30.43px,env(safe-area-inset-left,0px));padding-right:max(30.43px,env(safe-area-inset-right,0px));gap:26.09px}
+:root .brand{gap:8.7px}
+:root .mark{font-size:20.435px}
+:root .nav{gap:28.26px}
+:root .nav a{font-size:16.304px}
+/* title block: centred between 30 px under the bar and clamp(200px, 27vh, 300px) above the foot, as FACT's; rows 13 px
+   apart, 17 px where a row carries its 4 px margin */
+:root .hero .in{padding-block:32.61px clamp(217.39px,calc(29.35 * var(--vh)),326.09px);gap:14.13px}
+:root .hero h1{gap:11.96px}
+:root .alist{margin-top:4.35px;max-width:1217.39px;gap:5.43px 26.09px}
+:root .aff{max-width:1217.39px;gap:2.17px 19.57px}
+:root .hero .logos{margin-top:4.35px;gap:16.3px 36.96px}
+:root .contrib{gap:19.57px}
+:root .hero .links{margin-top:4.35px;gap:9.78px}
+:root .hero .btn{font-size:16.957px;padding:12.283px 24.565px}
+:root .abs p{font-size:17.826px}
+}
+@media (min-width:1700px){
+:root .brand img{height:36.413px}
+:root .mark{font-size:22.283px}
+:root .nav a{font-size:17.609px}
+:root .hero .btn{font-size:18.152px;padding:13.478px 26.957px}
+}
 </style>
 </head>
 <body>
@@ -1972,37 +2061,31 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
     </div>
 
     <div class="sub" id="simulations" data-nav="Simulations">
-      <div class="hx"><h3>Simulations</h3><p class="st">Six kinds of matter in one engine, none with a task-specific solver. Step times are averages on one NVIDIA RTX 5090.</p></div>
+      <div class="hx"><h3>Simulations</h3><p class="st">Six kinds of matter in one engine. Step times are averages on one NVIDIA RTX 5090.</p></div>
       <div class="chapters">
 <figure class="chap">
   <div class="shot"><video data-src="media/v12/08_air_1203.mp4" poster="media/v12/08_air_1203.jpg" aria-label="Air on a grid + thin-shell FEM: Air" muted loop playsinline preload="none" autoplay></video></div>
   <figcaption>Air<span class="mat">Air on a grid + thin-shell FEM &middot; 1.10M air DOF &middot; 2,963 shell vertices &middot; 102.7 ms per coupled step</span></figcaption>
-  <p class="how">The sheet moves the air, the air moves the sheet. Red is tracer dye in the air.</p>
 </figure>
 <figure class="chap">
   <div class="shot"><video data-src="media/w2/liquid.mp4" poster="media/w2/liquid.jpg" aria-label="Weakly compressible MPM: Liquid" muted loop playsinline preload="none" autoplay></video></div>
   <figcaption>Liquid<span class="mat">Weakly compressible MPM &middot; 161k particles &middot; 1.25 ms per step</span></figcaption>
-  <p class="how">Squeeze it and pressure pushes back: the liquid barely compresses.</p>
 </figure>
 <figure class="chap">
   <div class="shot"><video data-src="media/w2/cards.mp4" poster="media/w2/cards.jpg" aria-label="Thin-shell FEM: Solids and shells" muted loop playsinline preload="none" autoplay></video></div>
   <figcaption>Solids and shells<span class="mat">Thin-shell FEM &middot; 54 cards &middot; 5,670 vertices &middot; 355 ms per step</span></figcaption>
-  <p class="how">Least inertia plus elastic energy, and no card passes through another. The slower replay shows the contact force on every card in the same run.</p>
 </figure>
 <figure class="chap">
   <div class="shot"><video data-src="media/w2/bread.mp4" poster="media/w2/bread.jpg" aria-label="Damage MPM: Fracturing solids" muted loop playsinline preload="none" autoplay></video></div>
   <figcaption>Fracturing solids<span class="mat">Damage MPM &middot; 903k particles &middot; 7.61 ms per step</span></figcaption>
-  <p class="how">Stress fades where neighbours have come apart. While the blade saws, colours along the cut show the share of neighbours each particle has lost.</p>
 </figure>
 <figure class="chap">
   <div class="shot"><video data-src="media/w2/snow.mp4" poster="media/w2/snow.jpg" aria-label="Granular MPM: Granular" muted loop playsinline preload="none" autoplay></video></div>
   <figcaption>Granular<span class="mat">Granular MPM &middot; 570k particles &middot; 1.53 ms per step</span></figcaption>
-  <p class="how">Squeezed past a limit, snow stays squeezed, and hardens. The field view shows how tightly the snow is packed, from the same run.</p>
 </figure>
 <figure class="chap">
   <div class="shot"><video data-src="media/w2/harp.mp4" poster="media/w2/harp.jpg" aria-label="Prestressed strings: Strings with audio" muted loop playsinline preload="none" autoplay></video></div>
   <figcaption>Strings with audio<span class="mat">Prestressed strings &middot; 7,401 string nodes &middot; 38.5 ms per step</span></figcaption>
-  <p class="how">Each string pulls on the soundboard; the board moves the air. The clip here is silent; the film plays the simulated sound. Colour shows how far each string stands from rest.</p>
 </figure>
       </div>
     </div>
@@ -2033,8 +2116,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
     <div class="rhead sync">
       <div class="shead">
         <h2><img src="media/brand/string-logo.svg" alt="">STRING Agent</h2>
-        <p class="st">An agent that outputs 56-DoF actions directly, with no policy in the loop.</p>
-        <p class="lead">STRING Agent acts as the policy itself. It outputs actions directly for all 56 degrees of freedom of two arms and two five-finger hands, with no policy network between it and the robot. It finds them by rehearsing the task in STRING World from one human demonstration, and keeps what it learns as physical schemas.</p>
+        <p class="st">An agent that outputs 56-DoF actions directly, with no policy network in between.</p>
       </div>
       <div class="tri" id="tri">
         <figure tabindex="0"><video class="" data-src="media/refresh/calibrated_bread_human.mp4" poster="media/refresh/calibrated_bread_human.jpg" aria-label="Cut and serve the bread: human demonstration" muted loop playsinline preload="none" autoplay></video><figcaption><b>Watch</b><span>Human demonstration</span></figcaption></figure>
@@ -2046,7 +2128,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
     </div>
 
     <div class="sub" id="schema">
-      <div class="hx"><h3>Physical schema</h3><p class="st">A new kind of skill. A schema records roles, relations, phases and force ranges instead of a motion, so one formed on a task can be recalled on the next.</p></div>
+      <div class="hx"><h3>Physical schema</h3><p class="st">A new kind of skill: roles, relations, phases and force ranges instead of a motion, recalled on the next task.</p></div>
       <figure class="schemafig"><video data-src="media/v13/schema_bread.mp4" poster="media/v13/schema_bread.jpg" aria-label="Animated schema figure: quantities such as force, position and damage feed nine events; on the bread task the events form five physical schemas, each marked candidate; the record of one schema, Force Source Separation, is written line by line" muted loop playsinline preload="none" autoplay></video>
       <figcaption>Quantities such as force, position and damage give nine events. On the bread the events form five schemas, each marked candidate; the record of one, Force Source Separation, is written out.</figcaption></figure>
     </div>
@@ -2057,12 +2139,12 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
 <section class="sec" id="results">
   <div class="in">
     
-    <div class="shead"><h2>Results</h2><p class="st">Ten real-robot tasks, each from one human demonstration, with no teleoperation data or policy network.</p></div>
+    <div class="shead"><h2>Results</h2><p class="st">Ten real-robot tasks, each tested 20 times, reporting success rate and execution time.</p></div>
 
     <div class="sub" id="qualitative" data-nav="Qualitative">
       <div class="hx"><h3>Qualitative</h3><p class="st">Each row is one task, from the human demonstration through simulation to the real world.</p></div>
       <div>
-      <div class="colhead" aria-hidden="true"><span>Task, success over 20 trials, time</span><div><span>Human demonstration</span><span>Simulation</span><span>Real world</span></div></div>
+      <div class="colhead" aria-hidden="true"><span>Task, success rate, time</span><div><span>Human demonstration</span><span>Simulation</span><span>Real world</span></div></div>
       <div class="tasks">
 <article class="task sync">
   <div class="tmeta">
@@ -2218,10 +2300,9 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
     </div>
 
     <div class="sub" id="quantitative" data-nav="Quantitative">
-      <div class="hx"><h3>Quantitative</h3><p class="st">Real-robot success rate over 20 trials per task, and the average execution time of STRING.</p></div>
+      <div class="hx"><h3>Quantitative</h3><p class="st">Success rate over 20 trials per task, against other agents and against learned policies.</p></div>
       <div class="charts">
         <div class="qb">
-          <div class="hx"><h4>Comparison with agents</h4><p class="st">Every agent is given one human demonstration per task and no teleoperation data; its reasoning effort is in brackets.</p></div>
           <div class="scroll agtc">
 <div class="agt" role="table" aria-label="Success rate per task for each agent, in percent, with the average execution time of STRING">
 <div class="r ah" role="row"><span class="c" role="columnheader">Agent</span><span class="c" role="columnheader">Knot the rope</span><span class="c" role="columnheader">Tie the shoelace</span><span class="c" role="columnheader">Fold the T-shirt</span><span class="c" role="columnheader">Shuffle the cards</span><span class="c" role="columnheader">Fold a paper plane</span><span class="c" role="columnheader">Fold a paper box</span><span class="c" role="columnheader">Use the pipette</span><span class="c" role="columnheader">Cut and serve the bread</span><span class="c" role="columnheader">Make a snowball</span><span class="c" role="columnheader">Fly a plane by hair dryer</span></div>
@@ -2234,6 +2315,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
 <div class="r o" role="row" style="--c:#DD7A2B"><span class="c who" role="rowheader"><i></i><span><b>Claude Fable 5.1 <span>[High]</span></b><small>Claude Code</small></span></span><span class="c az" role="cell"><span class="av" style="--v:0;--q:0.28s">0</span></span><span class="c az" role="cell"><span class="av" style="--v:0;--q:0.32s">0</span></span><span class="c" role="cell"><span class="av" style="--v:10;--q:0.36s">10</span></span><span class="c az" role="cell"><span class="av" style="--v:0;--q:0.40s">0</span></span><span class="c az" role="cell"><span class="av" style="--v:0;--q:0.44s">0</span></span><span class="c az" role="cell"><span class="av" style="--v:0;--q:0.48s">0</span></span><span class="c az" role="cell"><span class="av" style="--v:0;--q:0.52s">0</span></span><span class="c az" role="cell"><span class="av" style="--v:0;--q:0.56s">0</span></span><span class="c az" role="cell"><span class="av" style="--v:0;--q:0.60s">0</span></span><span class="c az" role="cell"><span class="av" style="--v:0;--q:0.64s">0</span></span></div>
 </div>
 </div>
+        <p class="capline">Comparison with different agents: each is given one human demonstration per task and no teleoperation data; reasoning effort is in brackets.</p>
         <figure class="chart agents">
           <figcaption>Success rate per task (%)</figcaption>
           <ul class="ckey"><li><i style="--c:#3A8FE0"></i><span>GPT-6 Astra [Max]</span></li><li><i style="--c:#0E9F84"></i><span>Claude Opus 5.5 [High]</span></li><li><i style="--c:#DD7A2B"></i><span>Claude Fable 5.1 [High]</span></li><li><i style="--c:var(--us)"></i><span>STRING</span></li></ul>
@@ -2251,7 +2333,6 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
         </figure>
         </div>
         <div class="qb">
-          <div class="hx"><h4>Comparison with learned policies</h4><p class="st">The four hardest tasks. The policies are fine-tuned per task on 10 teleoperated and 90 human demonstrations; STRING uses one human demonstration.</p></div>
         <figure class="chart few">
           <figcaption>Success rate on the four hardest tasks (%)</figcaption>
           <ul class="ckey"><li><i style="--c:#0E9F84"></i><span>FACT</span></li><li><i style="--c:#3A8FE0"></i><span>T-Rex</span></li><li><i style="--c:#DD7A2B"></i><span>&pi;<sub>0.5</sub></span></li><li><i style="--c:var(--us)"></i><span>STRING</span></li></ul>
@@ -2266,6 +2347,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
               <tbody><tr><th scope="row">Tie the shoelace</th><td>20</td><td>0</td><td>0</td><td class="us">25</td></tr><tr><th scope="row">Use the pipette</th><td>40</td><td>0</td><td>0</td><td class="us">40</td></tr><tr><th scope="row">Shuffle the cards</th><td>30</td><td>10</td><td>0</td><td class="us">80</td></tr><tr><th scope="row">Fly a plane by hair dryer</th><td>20</td><td>10</td><td>0</td><td class="us">30</td></tr></tbody>
             </table></div>
         </figure>
+        <p class="capline">Comparison with learned policies: each is fine-tuned per task on 10 teleoperated and 90 human demonstrations; STRING uses one human demonstration.</p>
         </div>
       </div>
     </div>
@@ -2759,7 +2841,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
      Fresnel between the water's own blue and the sky it mirrors, sun glints, the red gas mirrored in the near water */
   var FS_RIP = `#version 300 es
 precision highp float; in vec2 vUv; out vec4 o;
-uniform sampler2D uH,uWf; uniform vec2 uTx,uCell,uDom; uniform float uDt,uC2,uW,uXoff,uZc,uSig,uImp; uniform vec4 uI[12];
+uniform sampler2D uH,uWf; uniform vec2 uTx,uCell,uDom; uniform float uDt,uC2,uW,uXoff,uZc,uSig,uImp,uEdge; uniform vec4 uI[12];
 void main(){
   vec2 hv=texture(uH,vUv).xy;
   float l=texture(uH,vUv-vec2(uTx.x,0.)).x, r=texture(uH,vUv+vec2(uTx.x,0.)).x, d=texture(uH,vUv-vec2(0.,uTx.y)).x, u=texture(uH,vUv+vec2(0.,uTx.y)).x;
@@ -2769,7 +2851,8 @@ void main(){
   float v=hv.y+f*uDt;
   if(uImp>0.) for(int i=0;i<12;i++){ vec2 q=p-uI[i].xy; v+=uI[i].w*exp(-dot(q,q)/(uI[i].z*uI[i].z)); }
   float h=hv.x+v*uDt;
-  float e=min(min(vUv.x,1.-vUv.x),min(vUv.y,1.-vUv.y)), k=mix(.9,1.,smoothstep(0.,.05,e));
+  float e=min(min(vUv.x,1.-vUv.x),min(vUv.y,1.-vUv.y)), k=mix(uEdge,1.,smoothstep(0.,.05,e));
+  if(!(abs(h)<1e4)||!(abs(v)<1e6)){h=0.;v=0.;}                 // nothing that is not a number stays in the field
   o=vec4(clamp(h*k,-80.,80.),clamp(v*k,-4000.,4000.),0.,1.); }`;
   var FS_SEA = `#version 300 es
 precision highp float; in vec2 vUv; out vec4 o;
@@ -2882,7 +2965,7 @@ void main(){ vec2 q=gl_PointCoord*2.-1.; float r2=dot(q,q); if(r2>1.) discard; f
     GL.S = new Float32Array(32); GL.C = new Float32Array(32);
     if (GL.sea) {
       if (GL.rt) { GL.rt.forEach(function (t) { gl.deleteTexture(t); }); GL.rf.forEach(function (f) { gl.deleteFramebuffer(f); }); gl.deleteTexture(GL.wft); }
-      SX = Math.max(128, Math.min(512, Math.round(W / 2.8 / 32) * 32)); SZ = 256; GL.rt = []; GL.rf = []; GL.rc = 0; GL.sim = !!(GL.half && GL.rip);
+      SX = Math.max(128, Math.min(512, Math.round(W / 2.8 / 32) * 32)); SZ = 256; GL.rt = []; GL.rf = []; GL.rc = 0; GL.acc = 0; GL.sim = !!(GL.half && GL.rip);
       for (i = 0; i < 2 && GL.sim; i++) {
         t = tex(SX, SZ, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, gl.CLAMP_TO_EDGE); f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
         if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) GL.sim = false; else { gl.viewport(0, 0, SX, SZ); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); }
@@ -2895,14 +2978,21 @@ void main(){ vec2 q=gl_PointCoord*2.-1.; float r2=dot(q,q); if(r2>1.) discard; f
   var SX = 512, SZ = 256;
   function glRipple(dt) {                         /* step the surface: the air's push along the picture plane, and this frame's impulses */
     var U = GL.rip.u, XD = 2 * W, zmin = FOC * (Y0 - Yh) / BAND, ZD = FOC * 3.5 - zmin, cx = XD / SX, cz = ZD / SZ, c = 230, i, k;
-    var n = Math.max(1, Math.min(6, Math.ceil(dt * c * Math.sqrt(1 / (cx * cx) + 1 / (cz * cz)) / .7))), ni = Math.min(12, RI.length);
-    for (i = 0; i < NW; i++) surfBuf[i] = wf[i];
+    /* One fixed step, whatever the frame took: a wave equation is stable for any one step under its limit, but a repeating
+       mix of unequal steps makes its shortest waves grow into a hard lattice. 1/240 s goes a whole number of times into a
+       60 or 120 Hz frame; `sub` only exceeds 1 on a canvas a few dozen pixels wide. */
+    var TAU = 1 / 240, sub = Math.max(1, Math.ceil(TAU * c * Math.sqrt(1 / (cx * cx) + 1 / (cz * cz)) / .7)), n, ni;
+    GL.acc = Math.min(.05, (GL.acc || 0) + dt); n = Math.round(GL.acc / TAU);
+    if (n > 8) { n = 8; GL.acc = 0; } else GL.acc -= n * TAU;
+    if (n < 1) return;                             /* a frame shorter than half a step: this frame's impulses wait in RI */
+    n *= sub; ni = Math.min(12, RI.length);
+    for (i = 0; i < NW; i++) surfBuf[i] = wf[i] === wf[i] ? wf[i] : 0;
     gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, GL.wft); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, NW, 1, gl.RED, gl.FLOAT, surfBuf);
     GL.I.fill(0); for (i = 0; i < 12; i++) GL.I[4 * i + 2] = 1;
     for (i = 0; i < ni; i++) { k = RI[i]; GL.I[4 * i] = k[0] + W / 2; GL.I[4 * i + 1] = k[1] - zmin; GL.I[4 * i + 2] = k[2]; GL.I[4 * i + 3] = k[3] * 1.6; }
     RI.splice(0, ni);
     gl.useProgram(GL.rip.p); gl.uniform1i(U.uH, 2); gl.uniform1i(U.uWf, 3); gl.uniform2f(U.uTx, 1 / SX, 1 / SZ); gl.uniform2f(U.uCell, cx, cz); gl.uniform2f(U.uDom, XD, ZD);
-    gl.uniform1f(U.uDt, dt / n); gl.uniform1f(U.uC2, c * c); gl.uniform1f(U.uW, W); gl.uniform1f(U.uXoff, W / 2); gl.uniform1f(U.uZc, FOC - zmin); gl.uniform1f(U.uSig, 30); gl.uniform4fv(U.uI, GL.I);
+    gl.uniform1f(U.uDt, TAU / sub); gl.uniform1f(U.uEdge, Math.pow(.9, 120 * TAU / sub)); gl.uniform1f(U.uC2, c * c); gl.uniform1f(U.uW, W); gl.uniform1f(U.uXoff, W / 2); gl.uniform1f(U.uZc, FOC - zmin); gl.uniform1f(U.uSig, 30); gl.uniform4fv(U.uI, GL.I);
     gl.viewport(0, 0, SX, SZ); gl.activeTexture(gl.TEXTURE2);
     for (i = 0; i < n; i++) { gl.uniform1f(U.uImp, i ? 0 : 1); gl.bindTexture(gl.TEXTURE_2D, GL.rt[GL.rc]); gl.bindFramebuffer(gl.FRAMEBUFFER, GL.rf[1 - GL.rc]); gl.drawArrays(gl.TRIANGLES, 0, 3); GL.rc = 1 - GL.rc; }
     gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0);
@@ -3216,13 +3306,22 @@ void main(){
   }
 
   /* ---------- run ---------- */
-  var running = false, raf = 0, last = 0, seen = true;
+  /* v170 */
+  /* One loop, ever. A hidden tab keeps its last requested frame pending, so starting again on return used to leave two
+     loops running (three after the next visit, and so on); the extra ones stepped the water again within the same frame.
+     Every request now carries a ticket and only the newest ticket may run; stopping cancels the request. */
+  var running = false, raf = 0, last = 0, seen = true, ticket = 0;
+  function nextFrame() { var k = ++ticket; if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(function (t) { if (k === ticket) frame(t); }); }
   function frame(t) {
     raf = 0; if (!running) return;
     var dt = Math.min(.033, Math.max(.001, (t - last) / 1000)); last = t;
-    step(dt); if (gl) glStep(dt); spl.length = 0; draw(dt); raf = requestAnimationFrame(frame);
+    step(dt); if (gl) glStep(dt); spl.length = 0; draw(dt); nextFrame();
   }
-  function go() { var want = seen && !document.hidden && !reduce; if (want && !running) { running = true; last = performance.now(); raf = requestAnimationFrame(frame); } else if (!want) running = false; }
+  function go() {
+    var want = seen && !document.hidden && !reduce;
+    if (want && !running) { running = true; last = performance.now(); nextFrame(); }
+    else if (!want) { running = false; ticket++; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  }
   var dryer = document.createElement('div'); dryer.className = 'dryer'; dryer.setAttribute('aria-hidden', 'true');
   dryer.innerHTML = '<svg width="90" height="90" viewBox="-45 -45 90 90"><g fill="#fff" stroke="#161E38" stroke-width="1.4" stroke-linejoin="round">' +
     '<path d="M-17 7L-3 9L-7 37Q-8 42 -13 41.3L-19 40.4Q-23.5 39.6 -22.6 35Z"/><rect x="-16.4" y="20" width="6" height="9" rx="2.4" transform="rotate(8 -13 24)" fill="#DDE2EC" stroke="none"/>' +
@@ -3235,8 +3334,21 @@ void main(){
   var rt = 0, lw = window.innerWidth, lh = window.innerHeight; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (Math.abs(window.innerWidth - lw) < 2 && Math.abs(window.innerHeight - lh) < 120) return; lw = window.innerWidth; lh = window.innerHeight; plane.init = false; fit(); }, 140); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; go(); }).observe(hero);
   document.addEventListener('visibilitychange', go);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { last = performance.now(); go(); } });   /* back from the back-forward cache */
   if (reduce) { for (var w = 0; w < 120; w++) { step(1 / 60); if (gl) glStep(1 / 60); spl.length = 0; } draw(1 / 60); } else go();
-  window.__air = { plane: plane, step: step, bench: function (n) { var t = performance.now(); for (var i = 0; i < n; i++) { step(1 / 60); if (gl) glStep(1 / 60); spl.length = 0; draw(1 / 60); } if (gl) gl.finish(); return (performance.now() - t) / n; }, state: function () { return { W: W, H: H, N: N, M: M, gl: !!gl, half: GL.half, drops: D.length, DW: DW, DH: DH, sea: !!GL.sea, sim: !!GL.sim, Yh: Yh, Y0: Y0, err: gl ? gl.getError() : -1 }; } };
+  window.__air = { plane: plane, step: step, bench: function (n) { var t = performance.now(); for (var i = 0; i < n; i++) { step(1 / 60); if (gl) glStep(1 / 60); spl.length = 0; draw(1 / 60); } if (gl) gl.finish(); return (performance.now() - t) / n; }, state: function () { return { W: W, H: H, N: N, M: M, gl: !!gl, half: GL.half, drops: D.length, DW: DW, DH: DH, sea: !!GL.sea, sim: !!GL.sim, Yh: Yh, Y0: Y0, err: gl ? gl.getError() : -1, frames: frameNo, running: running }; },
+    /* the ripple field as numbers: its largest height, and `grid`, the largest difference between a cell and the mean of
+       its four neighbours (smooth water: a few px at most; the lattice: tens) */
+    ripple: function () {
+      if (!gl || !GL.sim || GL.lost) return null;
+      var b = new Float32Array(SX * SZ * 4), x, z, i, a, g, hmax = 0, grid = 0, sum = 0;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, GL.rf[GL.rc]); gl.readPixels(0, 0, SX, SZ, gl.RGBA, gl.FLOAT, b); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      for (z = 1; z < SZ - 1; z++) for (x = 1; x < SX - 1; x++) {
+        i = (x + z * SX) * 4; a = Math.abs(b[i]); if (a > hmax) hmax = a; sum += a;
+        g = Math.abs(b[i] - .25 * (b[i - 4] + b[i + 4] + b[i - 4 * SX] + b[i + 4 * SX])); if (g > grid) grid = g;
+      }
+      return { SX: SX, SZ: SZ, hmax: hmax, grid: grid, mean: sum / ((SX - 2) * (SZ - 2)) };
+    } };
 })();
 </script>
 <script>
