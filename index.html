@@ -1748,7 +1748,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
 :root .navi{height:2.5px;background:var(--sig)}
 :root .subnav{background:rgba(255,255,255,.8);box-shadow:0 0 0 1px rgba(169,139,240,.3),0 16px 34px -18px rgba(112,84,214,.5)}
 
-/* film: a ring in the page's colours, the two rope runs as its cover */
+/* film: a ring in the page's colours, the pour shot as its cover */
 :root .film{position:relative;display:block;padding:10px;border:1px solid transparent;border-radius:34px;background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)) padding-box,var(--rim) border-box;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 70px 120px -64px rgba(112,84,214,.6),0 26px 54px -36px rgba(15,20,36,.24)}
 :root .screen{border:0;border-radius:25px;background:#0B0E16;isolation:isolate}
@@ -1757,8 +1757,8 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
 .cover .cv{position:absolute;top:0;bottom:0;width:54%;overflow:hidden}
 .cover .cv.lf{left:0;clip-path:polygon(0 0,98.57% 0,85.8% 100%,0 100%)}
 .cover .cv.rt{right:0;clip-path:polygon(14.2% 0,100% 0,100% 100%,1.43% 100%)}
-:root .screen .cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:none;border-radius:0;transform:scale(1.02);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-:root .screen:hover .cover video{transform:scale(1.06)}
+:root .screen .cover video,:root .screen .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:none;border-radius:0;transform:scale(1.02);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+:root .screen:hover .cover video,:root .screen:hover .cover img{transform:scale(1.06)}
 .cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(58% 64% at 50% 50%,rgba(11,14,22,.2),rgba(11,14,22,0) 70%),linear-gradient(rgba(11,14,22,0) 62%,rgba(11,14,22,.16))}
 :root .play{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);flex-direction:column;gap:18px;z-index:2;color:var(--ink);font-weight:600}
 :root .play b{position:relative;width:96px;height:96px;border-radius:50%;background:rgba(15,20,36,.44);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
@@ -1775,7 +1775,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
 @media (max-width:560px){:root .film{padding:6px;border-radius:22px} :root .screen{border-radius:17px}
   :root .play{left:50%;bottom:auto;gap:12px} :root .play b{width:64px;height:64px} :root .play b::before{border-left-width:17px;border-top-width:11px;border-bottom-width:11px;margin-left:5px}
   :root .play b::after{inset:-6px;padding:2px} :root .play span{padding:8px 13px;font-size:13px}}
-@media (prefers-reduced-motion:reduce){:root .play b::after{animation:none} :root .screen .cover video{transition:none}}
+@media (prefers-reduced-motion:reduce){:root .play b::after{animation:none} :root .screen .cover video,:root .screen .cover img{transition:none}}
 
 /* cards: white glass with a pink-to-mint hairline */
 :root .task,:root .chart,:root .bib{border:1px solid transparent;background:var(--glass) padding-box,var(--rim) border-box;box-shadow:var(--lift)}
@@ -2036,7 +2036,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
   <div class="in">
     <figure class="film">
       <div class="screen" id="screen" data-src="media/film/string-pr-1201b.mp4">
-        <div class="cover sync" id="filmPoster" role="img" aria-label="A real robot ties a knot in a red rope, from two different starting poses."><span class="cv lf"><video data-src="media/cover/pose1.mp4" poster="media/cover/pose1.jpg" muted loop playsinline preload="none" autoplay aria-hidden="true"></video></span><span class="cv rt"><video data-src="media/cover/pose2.mp4" poster="media/cover/pose2.jpg" muted loop playsinline preload="none" autoplay aria-hidden="true"></video></span></div>
+        <div class="cover" id="filmPoster" role="img" aria-label="A robot hand pours water from a test tube into a beaker."><img src="media/cover/pour.jpg" alt="" aria-hidden="true" decoding="async"></div>
         <button class="play" id="filmPlay" type="button"><b aria-hidden="true"></b><span id="filmLabel">Play the film · sound on</span></button>
       </div>
     </figure>
@@ -2459,7 +2459,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
       var v = document.createElement('video');
       v.controls = true; v.playsInline = true; v.src = URL.createObjectURL(b);
       v.setAttribute('aria-label', 'The STRING film');
-      screen.innerHTML = ''; screen.appendChild(v);
+      screen.innerHTML = ''; screen.appendChild(v); v.poster = 'media/cover/pour.jpg'; v.addEventListener('ended', function () { v.load(); });
       var p = v.play(); if (p && p.catch) p.catch(function () {});
     }).catch(placeholder);
   });
@@ -2745,11 +2745,15 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
   var noz = { x: 0, y: 0, dx: 1, dy: 0, on: false, auto: true, a: 0, burst: 0 }, ptr = { x: 0, y: 0, vx: 0, vy: 0, t: -1e9, in: false };
   /* near Paper / Code / BibTeX the dryer steps aside: it fades, stops blowing and the ordinary cursor is back, so the
      three buttons can be read and clicked (user, 2026-12-06) */
-  var calm = false, calmA = 0, links = hero.querySelector('.links');
+  /* the same over the authors' names (user, 2026-12-14: "点到人名的时候，这个吹风机也要消失"), with a small margin */
+  var calm = false, calmA = 0, links = hero.querySelector('.links'), names = hero.querySelector('.alist');
+  function near(el, e, mx, my) {
+    var b = el.getBoundingClientRect(), z = el.currentCSSZoom || 1;
+    return e.clientX > b.left - mx * z && e.clientX < b.right + mx * z && e.clientY > b.top - my * z && e.clientY < b.bottom + my * z;
+  }
   function quiet(e) {
-    if (!links || e.pointerType === 'touch') return false;
-    var b = links.getBoundingClientRect(), z = links.currentCSSZoom || 1, mx = 96 * z, my = 64 * z;
-    return e.clientX > b.left - mx && e.clientX < b.right + mx && e.clientY > b.top - my && e.clientY < b.bottom + my;
+    if (e.pointerType === 'touch') return false;
+    return !!((links && near(links, e, 96, 64)) || (names && near(names, e, 24, 14)));
   }
   function at(e) {
     var q = quiet(e);
