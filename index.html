@@ -2000,6 +2000,32 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
 :root .nav a{font-size:17.609px}
 :root .hero .btn{font-size:18.152px;padding:13.478px 26.957px}
 }
+/* r9a: Agent figure as the film's hub */
+.rhead>.tri,.tri{--s:4.17%}
+.tri figcaption{top:0;bottom:auto;display:block;padding:14px 10px 44px 12px;background:linear-gradient(rgba(8,10,20,.5),rgba(8,10,20,.16) 52%,rgba(8,10,20,0));color:#fff;text-align:left;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.42)}
+.tri figcaption b{display:block;font:700 17px/1.08 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;color:#fff;transform-origin:0 0;transition:transform var(--e)}
+.tri figcaption span{display:none}
+.tri figure:nth-child(1) figcaption{left:0;width:calc(var(--a) + var(--s))}
+.tri figure:nth-child(2) figcaption{left:calc(var(--a) + var(--s));width:calc(var(--b) - var(--a))}
+.tri figure:nth-child(3) figcaption{left:calc(var(--b) + var(--s));width:calc(100% - var(--b) - var(--s))}
+.cut.c1{clip-path:polygon(calc(var(--a) + var(--s) - 3px) 0,calc(var(--a) + var(--s) + 3px) 0,calc(var(--a) - var(--s) + 3px) 100%,calc(var(--a) - var(--s) - 3px) 100%)}
+.cut.c2{clip-path:polygon(calc(var(--b) + var(--s) - 3px) 0,calc(var(--b) + var(--s) + 3px) 0,calc(var(--b) - var(--s) + 3px) 100%,calc(var(--b) - var(--s) - 3px) 100%)}
+@media (min-width:700px){
+  .rhead>.tri,.tri{--s:2.75%;transform:none;width:100%}
+  .tri video{transform:translateX(-50%)}
+  .tri figcaption b,.tri figcaption span{transform:none}
+  .tri figcaption{padding:30px 24px 70px 34px}
+  .tri figcaption b{font-size:44px}
+  .tri figcaption span{display:block;margin-top:7px;font:500 18px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.005em;color:rgba(255,255,255,.9)}
+  .tri[data-on="1"]{--a:76%;--b:88%}
+  .tri[data-on="2"]{--a:12%;--b:88%}
+  .tri[data-on="3"]{--a:12%;--b:24%}
+  .tri[data-on] figure:not(.on) figcaption{padding-left:16px}
+  .tri[data-on] figure:not(.on) figcaption b{transform:scale(.44)}
+  .tri[data-on] figure:not(.on) figcaption span{display:none}
+}
+@media (min-width:700px) and (max-width:1199px){.tri figcaption b{font-size:34px}.tri figcaption span{font-size:16px}.tri[data-on] figure:not(.on) figcaption{padding-left:12px}.tri[data-on] figure:not(.on) figcaption b{transform:scale(.42)}}
+@media (min-width:700px) and (max-width:799px){.tri figcaption span{display:none}}
 </style>
 </head>
 <body>
@@ -2119,9 +2145,9 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
         <p class="st">An agent that outputs 56-DoF actions directly, with no policy network in between.</p>
       </div>
       <div class="tri" id="tri">
-        <figure tabindex="0"><video class="" data-src="media/refresh/calibrated_bread_human.mp4" poster="media/refresh/calibrated_bread_human.jpg" aria-label="Cut and serve the bread: human demonstration" muted loop playsinline preload="none" autoplay></video><figcaption><b>Watch</b><span>Human demonstration</span></figcaption></figure>
-        <figure tabindex="0"><video class="" data-src="media/refresh/calibrated_bread_sim_rigfix_20261119_cloth_edge.mp4" poster="media/refresh/calibrated_bread_sim_rigfix_20261119_cloth_edge.jpg" aria-label="Cut and serve the bread: rehearsal in STRING World" muted loop playsinline preload="none" autoplay></video><figcaption><b>Rehearse</b><span>STRING World</span></figcaption></figure>
-        <figure tabindex="0"><video class="" data-src="media/refresh/calibrated_bread_real.mp4" poster="media/refresh/calibrated_bread_real.jpg" aria-label="Cut and serve the bread: real robot" muted loop playsinline preload="none" autoplay></video><figcaption><b>Perform</b><span>Real robot</span></figcaption></figure>
+        <figure tabindex="0"><video class="" data-src="media/refresh/calibrated_bread_human.mp4" poster="media/refresh/calibrated_bread_human.jpg" aria-label="Cut and serve the bread: human demonstration" muted loop playsinline preload="none" autoplay></video><figcaption><b>Watch.</b><span>Human demonstration</span></figcaption></figure>
+        <figure tabindex="0"><video class="" data-src="media/refresh/calibrated_bread_sim_rigfix_20261119_cloth_edge.mp4" poster="media/refresh/calibrated_bread_sim_rigfix_20261119_cloth_edge.jpg" aria-label="Cut and serve the bread: rehearsal in STRING World" muted loop playsinline preload="none" autoplay></video><figcaption><b>Rehearse.</b><span>STRING World</span></figcaption></figure>
+        <figure tabindex="0"><video class="" data-src="media/refresh/calibrated_bread_real.mp4" poster="media/refresh/calibrated_bread_real.jpg" aria-label="Cut and serve the bread: real robot" muted loop playsinline preload="none" autoplay></video><figcaption><b>Perform.</b><span>Real robot</span></figcaption></figure>
         <i class="cut c1"></i><i class="cut c2"></i>
       </div>
       <p class="trinote">Cut and serve the bread: watch one human demonstration, rehearse in STRING World, perform on the real robot.</p>
