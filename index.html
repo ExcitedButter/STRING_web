@@ -1817,7 +1817,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
 .cmp .o{position:relative;border-radius:16px;transition:background-color .3s ease,box-shadow .3s ease}
 .cmp .o::before,.agt .o+.o::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:rgba(15,20,36,.08);transition:opacity .3s ease}
 .cmp .o .c{min-height:66px}
-.cmp .o .h{justify-items:start;padding-left:18px;text-align:left;font:700 21px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.cmp .o .h{justify-items:start;padding-left:18px;text-align:left;font:600 19.5px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.005em;white-space:nowrap}     /* row names in the column names' type */
 .cmp .o:last-child .c{border-radius:0 0 16px 16px}
 .cmp .mrk,.cmpkey .mrk{display:inline-grid;place-items:center;width:28px;height:28px;vertical-align:middle;transition:scale .4s cubic-bezier(.3,1.6,.4,1)}
 .cmp .mrk svg,.cmpkey .mrk svg{display:block;width:28px;height:28px;fill:none;stroke:var(--c);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
@@ -1880,7 +1880,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
 /* narrow windows: the tables scroll sideways and keep their first column; type follows the tables they replace */
 @media (max-width:1160px){:root #comparison .scroll.cmpc{padding:8px 14px 10px;border-radius:20px}
   .cmp{--cols:minmax(176px,1.5fr) repeat(7,minmax(96px,1fr)) minmax(110px,1.12fr);min-width:960px}
-  .cmp .cg .g span,.cmp .cn .c{font-size:17.5px}}
+  .cmp .cg .g span,.cmp .cn .c,.cmp .o .h{font-size:17.5px}}
 @media (max-width:1290px){.agt .ah .c{font-size:15px} .agt .atm .c{font-size:15.5px}}     /* ten task columns under 72 px: the times would touch */
 @media (max-width:1100px){:root .qb .scroll.agtc{padding:6px 12px 12px;border-radius:20px}
   .agt{--cols:minmax(236px,2.6fr) repeat(10,minmax(66px,1fr))}}
@@ -1890,7 +1890,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
   .cmp .o{border-radius:0}
   .cmp .o .h{padding-left:16px}
   .cmp{--cols:176px repeat(7,112px) 122px;min-width:1082px}
-  .cmp .cg .g span,.cmp .cn .c{font-size:19.5px}
+  .cmp .cg .g span,.cmp .cn .c,.cmp .o .h{font-size:19.5px}
 }
 @media (max-width:1057px){
   :root .qb .scroll.agtc{padding-left:0;background:linear-gradient(#fff,#fff) padding-box,var(--rim) border-box}
