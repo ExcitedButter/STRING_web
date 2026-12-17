@@ -1848,7 +1848,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
   .cmp .gl.g-stethoscope{animation:g-beat 2.6s ease-in-out infinite}
 }
 @media (prefers-reduced-motion:reduce){.cmp .mrk svg>*,.cmp .ci .gl,.cmp .mrk{transition:none!important;animation:none!important}}
-.cmpkey{--c:var(--c4);list-style:none;display:flex;flex-wrap:wrap;gap:10px 30px;margin:16px 0 0;padding:0;font-size:19px;line-height:1.3;color:var(--sub)}
+.cmpkey{--c:var(--c4);list-style:none;display:flex;flex-wrap:wrap;gap:10px 30px;margin:16px 0 0;padding:0;font-size:19.5px;line-height:1.3;color:var(--sub)}
 .cmpkey li{display:flex;align-items:center;gap:9px}
 .cmpkey .mrk,.cmpkey .mrk svg{width:22px;height:22px}
 
@@ -1878,19 +1878,18 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
 @media (prefers-reduced-motion:reduce){.agt .av::after{transition:none}}
 
 /* narrow windows: the tables scroll sideways and keep their first column; type follows the tables they replace */
-@media (max-width:1160px){:root #comparison .scroll.cmpc{padding:8px 14px 10px;border-radius:20px}
-  .cmp{--cols:minmax(176px,1.5fr) repeat(7,minmax(96px,1fr)) minmax(110px,1.12fr);min-width:960px}
-  .cmp .cg .g span,.cmp .cn .c,.cmp .o .h{font-size:17.5px}}
+/* Comparison keeps one type size, 19.5px, in every window (user, 2026-12-17: "字体确保一直大小"): between 1085 and 1160 px the card is a little wider than the column instead of the type smaller */
+@media (max-width:1160px){:root #comparison .scroll.cmpc{padding:8px 14px 10px;border-radius:20px;margin-inline:-34px;width:calc(100% + 68px);max-width:none}
+  .cmp{--cols:minmax(154px,1.4fr) repeat(7,minmax(105px,1fr)) minmax(117px,1.1fr);min-width:1006px}}
 @media (max-width:1290px){.agt .ah .c{font-size:15px} .agt .atm .c{font-size:15.5px}}     /* ten task columns under 72 px: the times would touch */
 @media (max-width:1100px){:root .qb .scroll.agtc{padding:6px 12px 12px;border-radius:20px}
   .agt{--cols:minmax(236px,2.6fr) repeat(10,minmax(66px,1fr))}}
 @media (max-width:1084px){
-  :root #comparison .scroll.cmpc{padding-left:0;background:linear-gradient(#fff,#fff) padding-box,var(--rim) border-box}
+  :root #comparison .scroll.cmpc{padding-left:0;margin-inline:0;width:auto;max-width:100%;background:linear-gradient(#fff,#fff) padding-box,var(--rim) border-box}
   .cmp .r>.c:first-child{position:sticky;left:0;z-index:2;background:#fff}
   .cmp .o{border-radius:0}
   .cmp .o .h{padding-left:16px}
   .cmp{--cols:176px repeat(7,112px) 122px;min-width:1082px}
-  .cmp .cg .g span,.cmp .cn .c,.cmp .o .h{font-size:19.5px}
 }
 @media (max-width:1057px){
   :root .qb .scroll.agtc{padding-left:0;background:linear-gradient(#fff,#fff) padding-box,var(--rim) border-box}
@@ -2068,6 +2067,22 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
 @media (max-width:699px){.tp{padding:8px 8px 10px;border-radius:20px}.tp-shot{border-radius:12px}.tp-bar{gap:10px;padding:10px 2px 2px}.tp-pp{width:40px;height:40px}
   .tp-t{min-width:34px;font-size:12.5px}.tp-cap{padding:6px 4px 0}.tp-cap b{font-size:16px}.tp-cap span{display:none}.tp-x{top:-14px;right:-6px;width:36px;height:36px;font-size:21px}}
 @media (prefers-reduced-motion:reduce){.tp-veil{transition:none}}
+/* v172 */
+:root .sub .hx,:root #simulator .sub .hx,:root #agent .sub .hx{justify-items:center;text-align:center;gap:0;width:100%;max-width:none;margin-inline:auto}
+:root .sub .hx h3{font-size:clamp(29.5px,calc(3.77 * var(--vw)),45.4px)!important;line-height:1.14;letter-spacing:-.032em;font-weight:700;position:relative;width:max-content;max-width:100%;margin:0 0 7px;padding:0 .06em 33px;
+  background:linear-gradient(100deg,#D6282C 4%,#B5317F 48%,#4457D8 96%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+:root .sub .hx .st{max-width:100%;margin:0;text-align:center;text-wrap:balance}
+.hstr{position:absolute;left:-28px;bottom:0;width:calc(100% + 56px);height:30px;overflow:visible}     /* as long as the heading, and 28 px more at each end */
+.hstr path{fill:none;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+@media (forced-colors:active){:root .sub .hx h3{background:none;-webkit-text-fill-color:currentColor;color:CanvasText}}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px 16px 18px;border-radius:26px;border:1px solid transparent;background:var(--glass) padding-box,var(--rim) border-box;box-shadow:var(--lift)}
+.duo figure{margin:0;min-width:0}
+.duo .clip{aspect-ratio:956/538;border-radius:16px;overflow:hidden;background:#0A0A0A}
+.duo video{display:block;width:100%;height:100%;object-fit:cover;background:#0A0A0A}
+.duo figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 8px 0;font:400 19.5px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.005em;color:var(--ink)}
+.duo figcaption b{font-weight:600}
+.duo .clk{font-variant-numeric:tabular-nums}
+@media (max-width:699px){.duo{grid-template-columns:minmax(0,1fr);gap:18px;padding:12px 12px 16px;border-radius:22px}.duo .clip{border-radius:13px}}
 </style>
 </head>
 <body>
@@ -2129,7 +2144,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
     </div>
 
     <div class="sub" id="simulations" data-nav="Simulations">
-      <div class="hx"><h3>Simulations</h3><p class="st">Six kinds of matter in one engine. Step times are averages on one NVIDIA RTX 5090.</p></div>
+      <div class="hx"><h3>Simulations<svg class="hstr" viewBox="0 0 320 30" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hs1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" stop-color="#D6282C"/><stop offset=".5" stop-color="#B5317F"/><stop offset="1" stop-color="#4457D8"/></linearGradient></defs><path stroke="url(#hs1)" d="M2 15L318 15"/></svg></h3><p class="st">Six kinds of matter in one engine. Step times are averages on one NVIDIA RTX 5090.</p></div>
       <div class="chapters">
 <figure class="chap">
   <div class="shot"><video data-src="media/w2/air.mp4" poster="media/w2/air.jpg" aria-label="Air on a grid + thin-shell FEM: Air" muted loop playsinline preload="none" autoplay></video></div>
@@ -2159,7 +2174,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
     </div>
 
     <div class="sub" id="comparison" data-nav="Comparison">
-      <div class="hx"><h3>Comparison</h3><p class="st">STRING World and four general-purpose simulators, by the kinds of matter each simulates with its own solver.</p></div>
+      <div class="hx"><h3>Comparison<svg class="hstr" viewBox="0 0 320 30" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hs2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" stop-color="#D6282C"/><stop offset=".5" stop-color="#B5317F"/><stop offset="1" stop-color="#4457D8"/></linearGradient></defs><path stroke="url(#hs2)" d="M2 15L318 15"/></svg></h3><p class="st">STRING World and four general-purpose simulators, by the kinds of matter each simulates with its own solver.</p></div>
       <div class="scroll cmpc">
 <div class="cmp" role="table" aria-label="Kinds of matter each simulator handles with its own solver">
 <div class="r cg" role="row"><span class="c" role="columnheader"></span><span class="c g" role="columnheader" aria-colspan="6" style="--s:6;--a:var(--c1);--b:var(--c6)"><span>Matter, one solver each</span></span><span class="c g" role="columnheader" aria-colspan="2" style="--s:2;--a:var(--c7);--b:var(--c8)"><span>Coupling and observables</span></span></div>
@@ -2196,7 +2211,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
     </div>
 
     <div class="sub" id="schema">
-      <div class="hx"><h3>Physical schema</h3><p class="st">A new kind of skill: roles, relations, phases and force ranges instead of a motion, recalled on the next task.</p></div>
+      <div class="hx"><h3>Physical schema<svg class="hstr" viewBox="0 0 320 30" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hs3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" stop-color="#D6282C"/><stop offset=".5" stop-color="#B5317F"/><stop offset="1" stop-color="#4457D8"/></linearGradient></defs><path stroke="url(#hs3)" d="M2 15L318 15"/></svg></h3><p class="st">A new kind of skill: roles, relations, phases and force ranges instead of a motion, recalled on the next task.</p></div>
       <figure class="schemafig"><video data-src="media/v13/schema_bread.mp4" poster="media/v13/schema_bread.jpg" aria-label="Animated schema figure: quantities such as force, position and damage feed nine events; on the bread task the events form five physical schemas, each marked candidate; the record of one schema, Force Source Separation, is written line by line" muted loop playsinline preload="none" autoplay></video>
       <figcaption>Quantities such as force, position and damage give nine events. On the bread the events form five schemas, each marked candidate; the record of one, Force Source Separation, is written out.</figcaption></figure>
     </div>
@@ -2210,7 +2225,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
     <div class="shead"><h2>Results</h2><p class="st">Ten real-robot tasks, each tested 20 times, reporting success rate and execution time.</p></div>
 
     <div class="sub" id="qualitative" data-nav="Qualitative">
-      <div class="hx"><h3>Qualitative</h3><p class="st">Each row is one task, from the human demonstration through simulation to the real world.</p></div>
+      <div class="hx"><h3>Qualitative<svg class="hstr" viewBox="0 0 320 30" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hs4" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" stop-color="#D6282C"/><stop offset=".5" stop-color="#B5317F"/><stop offset="1" stop-color="#4457D8"/></linearGradient></defs><path stroke="url(#hs4)" d="M2 15L318 15"/></svg></h3><p class="st">Each row is one task, from the human demonstration through simulation to the real world.</p></div>
       <div>
       <div class="colhead" aria-hidden="true"><span>Task, success rate, time</span><div><span>Human demonstration</span><span>Simulation</span><span>Real world</span></div></div>
       <div class="tasks">
@@ -2368,7 +2383,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
     </div>
 
     <div class="sub" id="quantitative" data-nav="Quantitative">
-      <div class="hx"><h3>Quantitative</h3><p class="st">Success rate over 20 trials per task, against other agents and against learned policies.</p></div>
+      <div class="hx"><h3>Quantitative<svg class="hstr" viewBox="0 0 320 30" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hs5" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" stop-color="#D6282C"/><stop offset=".5" stop-color="#B5317F"/><stop offset="1" stop-color="#4457D8"/></linearGradient></defs><path stroke="url(#hs5)" d="M2 15L318 15"/></svg></h3><p class="st">Success rate over 20 trials per task, against other agents and against learned policies.</p></div>
       <div class="charts">
         <div class="qb">
           <div class="scroll agtc">
@@ -2421,8 +2436,8 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
     </div>
 
     <div class="sub" id="robustness" data-nav="Robustness">
-      <div class="hx"><h3>Robustness</h3><p class="st">A different start, the same schema: the rope task from two arm and rope configurations on the real robot.</p></div>
-      <figure class="rfig abl"><div class="shot"><video data-src="media/v13/poses_clean.mp4" poster="media/v13/poses_clean.jpg" aria-label="Two real-robot runs of the rope task from different initial poses, time-lapse" muted loop playsinline preload="none" autoplay></video></div></figure>
+      <div class="hx"><h3>Robustness<svg class="hstr" viewBox="0 0 320 30" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hs6" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" stop-color="#D6282C"/><stop offset=".5" stop-color="#B5317F"/><stop offset="1" stop-color="#4457D8"/></linearGradient></defs><path stroke="url(#hs6)" d="M2 15L318 15"/></svg></h3><p class="st">A different start, the same schema: the rope task from two arm and rope configurations on the real robot.</p></div>
+      <div class="duo sync"><figure><div class="clip"><video data-src="media/v14/pose1.mp4" poster="media/v14/pose1.jpg" aria-label="Real-robot run of the rope task from the first initial pose, time-lapse" muted loop playsinline preload="none" autoplay></video></div><figcaption><b>Pose 1</b><span class="clk" data-s="823">13 min 43 s</span></figcaption></figure><figure><div class="clip"><video data-src="media/v14/pose2.mp4" poster="media/v14/pose2.jpg" aria-label="Real-robot run of the rope task from the second initial pose, time-lapse" muted loop playsinline preload="none" autoplay></video></div><figcaption><b>Pose 2</b><span class="clk" data-s="827">13 min 47 s</span></figcaption></figure></div>
     </div>
   </div>
 </section>
@@ -3740,6 +3755,45 @@ void main(){
   veil.addEventListener('wheel', still, { passive: false }); box.addEventListener('wheel', still, { passive: false });
   veil.addEventListener('touchmove', still, { passive: false }); box.addEventListener('touchmove', still, { passive: false });
   window.addEventListener('resize', function () { if (cur) size(); });
+})();
+</script>
+<script>
+/* v172: the string under a sub-section heading; the clocks of the two rope runs */
+(function () {
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Array.prototype.forEach.call(document.querySelectorAll('.sub .hx'), function (hx) {
+    var svg = hx.querySelector('.hstr'); if (!svg || calm) return;
+    var p = svg.querySelector('path'), rest = p.getAttribute('d'), t0 = 0, x0 = .28, on = false, last = 0;
+    function step(now) {
+      var t = (now - t0) / 1000, d = '', k, n, x, y, a = [];
+      if (t > 2.6) { p.setAttribute('d', rest); on = false; return; }
+      for (n = 1; n < 6; n++) a.push(22 * Math.sin(n * Math.PI * x0) / (n * n * 9.87 * x0 * (1 - x0)) * Math.cos(26 * n * t) * Math.exp(-t * (1.35 + .55 * n)));
+      for (k = 0; k < 65; k++) {
+        x = k / 64; y = 0; for (n = 1; n < 6; n++) y += a[n - 1] * Math.sin(n * Math.PI * x);
+        d += (k ? 'L' : 'M') + (2 + 316 * x).toFixed(1) + ' ' + (15 + y).toFixed(2);
+      }
+      p.setAttribute('d', d); requestAnimationFrame(step);
+    }
+    function pluck(at) { x0 = Math.max(.1, Math.min(.9, at)); t0 = last = performance.now(); if (!on) { on = true; requestAnimationFrame(step); } }
+    hx.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse' || performance.now() - last < 350) return;
+      var r = svg.getBoundingClientRect(); pluck((e.clientX - r.left) / r.width);
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es, io) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(function () { pluck(.28); }, 180); } }, { threshold: .9 }).observe(hx);
+  });
+
+  var duo = document.querySelector('.duo'); if (!duo) return;
+  var vs = duo.querySelectorAll('video'), cs = duo.querySelectorAll('.clk'), seen = false, going = false;
+  function set() {
+    for (var i = 0; i < cs.length; i++) {
+      var v = vs[i]; if (!v.readyState) continue;
+      var s = Math.round(Math.max(0, Math.min(1, (v.currentTime - 1.7) / 6.9)) * +cs[i].getAttribute('data-s')), w = Math.floor(s / 60) + ' min ' + ('0' + s % 60).slice(-2) + ' s';
+      if (cs[i].textContent !== w) cs[i].textContent = w;
+    }
+  }
+  function loop() { if (!seen) { going = false; return; } set(); requestAnimationFrame(loop); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; if (seen && !going) { going = true; loop(); } }).observe(duo);
+  else Array.prototype.forEach.call(vs, function (v) { v.addEventListener('timeupdate', set); });
 })();
 </script>
 </body></html>
