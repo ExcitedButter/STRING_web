@@ -1,0 +1,6 @@
+# Older films remain available in Git. Omit only unlinked versions from the Pages build.
+baseurl: "/STRING_web"
+exclude:
+  - media/film/string-world-v17.mp4
+  - media/film/string-world-v19.mp4
+  - media/film/string-world-v21.mp4
