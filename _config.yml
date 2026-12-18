@@ -12,3 +12,8 @@ exclude:
   - media/abd/a10.mp4
   - media/v21/harp-phone.mp4
   - media/v21/harp-wide.mp4
+  - media/v20/science.mp4
+  - media/v20/daily.mp4
+  - media/v20/olympics.mp4
+  - media/v19/science.mp4
+  - media/v19/daily.mp4

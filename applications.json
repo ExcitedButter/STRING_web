@@ -46,20 +46,20 @@
         "细胞培养 · 机器人演示",
         "Cell culture"
       ],
-      "poster": "media/v22/tasks/cell-culture.jpg?v=2929497c016d",
+      "poster": "media/v22/tasks/cell-culture.jpg?v=2914b07d01a3",
       "options": [
         {
-          "src": "media/v22/tasks/cell-culture.mp4?v=5a530345842b",
+          "src": "media/v22/tasks/cell-culture.mp4?v=a039d2aacc1e",
           "label": [
             "",
             ""
           ],
-          "frames": 1205,
-          "fps": 25.0,
-          "w": 800,
-          "h": 450,
+          "frames": 986,
+          "fps": 50.0,
+          "w": 1920,
+          "h": 960,
           "rate": 1.0,
-          "seconds": 48.2
+          "seconds": 19.72
         }
       ]
     },
@@ -228,5 +228,5 @@
     }
   ],
   "feature": "media/film/string-world-v22.mp4?v=1110577ece5a",
-  "catalog": "a1e28453b663d7"
+  "catalog": "232029744d05e4"
 }
