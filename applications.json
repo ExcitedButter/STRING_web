@@ -171,18 +171,18 @@
         "系紧双环结",
         "Tying a shoelace"
       ],
-      "poster": "media/v22/tasks/shoelace.jpg?v=51ffa48de476",
+      "poster": "media/v22/tasks/shoelace.jpg?v=383e5192062e",
       "options": [
         {
-          "src": "media/v22/tasks/shoelace.mp4?v=f018048ea545",
+          "src": "media/v22/tasks/shoelace.mp4?v=e2cbf9f62d06",
           "label": [
             "短版",
             "Short"
           ],
           "frames": 1056,
           "fps": 30.0,
-          "w": 1280,
-          "h": 720,
+          "w": 1920,
+          "h": 1080,
           "rate": 1.0,
           "seconds": 35.2
         }
@@ -212,7 +212,7 @@
           "seconds": 14.0
         },
         {
-          "src": "media/edits/dressing-pace.mp4?v=d46bd8b3bc8a",
+          "src": "media/edits/dressing-pace.mp4?v=a9f711af0554",
           "label": [
             "实拍节奏",
             "Reference pace"
@@ -222,11 +222,12 @@
           "w": 1920,
           "h": 1080,
           "rate": 1.0,
-          "seconds": 5.8
+          "seconds": 5.8,
+          "poster": "media/edits/dressing-pace.jpg?v=425fc1bb6da2"
         }
       ]
     }
   ],
-  "feature": "media/film/string-world-v22.mp4?v=1110577ece5a",
-  "catalog": "dafc3abc5bf0a2"
+  "feature": "media/film/string-world-v22.mp4?v=1fc6e9c0f12a",
+  "catalog": "17ff648d5b1101"
 }

@@ -2219,7 +2219,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
 <section id="film" aria-label="Film">
   <div class="in">
     <figure class="film">
-      <div class="screen" id="screen" data-chapter-stills="{&quot;applications&quot;:&quot;media/v21/start-applications.jpg?v=98e33cdf90ea&quot;,&quot;self-evolution&quot;:&quot;media/v22/start-self-evolution.jpg?v=56f4761856aa&quot;,&quot;harp&quot;:&quot;media/v22/start-harp.jpg?v=ee9d80b25958&quot;,&quot;agent&quot;:&quot;media/v21/start-agent.jpg?v=d5a0bab21abe&quot;,&quot;policy&quot;:&quot;media/v21/start-agent.jpg?v=d5a0bab21abe&quot;}" data-src="media/film/string-world-v22.mp4?v=1110577ece5a">
+      <div class="screen" id="screen" data-chapter-stills="{&quot;applications&quot;:&quot;media/v21/start-applications.jpg?v=98e33cdf90ea&quot;,&quot;self-evolution&quot;:&quot;media/v22/start-self-evolution.jpg?v=56f4761856aa&quot;,&quot;harp&quot;:&quot;media/v22/start-harp.jpg?v=ee9d80b25958&quot;,&quot;agent&quot;:&quot;media/v21/start-agent.jpg?v=d5a0bab21abe&quot;,&quot;policy&quot;:&quot;media/v21/start-agent.jpg?v=d5a0bab21abe&quot;}" data-src="media/film/string-world-v22.mp4?v=1fc6e9c0f12a">
         <video id="fullFilm" playsinline controls preload="none" tabindex="-1" aria-label="STRING World film" poster="media/cover/pour.jpg"></video>
         <div class="cover" id="filmPoster" role="img" aria-label="A robot hand pours water from a test tube into a beaker."><img src="media/cover/pour.jpg" alt="" decoding="async"></div>
         <button class="play" id="filmPlay" type="button"><b aria-hidden="true"></b><span id="filmLabel">Play the film · 5:41</span></button>
@@ -2311,7 +2311,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
         <h4 id="reels-daily-title">Daily Life</h4>
         <div class="chapters" data-count="2">
           <figure id="reel-a9" class="chap" data-task="shoelace" aria-label="Play Tying a shoelace" data-ratio="1.777777778">
-            <div class="shot"><video data-clip="shoelace" data-src="media/v22/tasks/shoelace.mp4?v=f018048ea545" poster="media/v22/tasks/shoelace.jpg?v=51ffa48de476" aria-label="A simulated Unitree G1 forms two loops and pulls the laces taut. The bow stays in place when the fingers open." muted loop playsinline preload="none"></video></div>
+            <div class="shot"><video data-clip="shoelace" data-src="media/v22/tasks/shoelace.mp4?v=e2cbf9f62d06" poster="media/v22/tasks/shoelace.jpg?v=383e5192062e" aria-label="A simulated Unitree G1 forms two loops and pulls the laces taut. The bow stays in place when the fingers open." muted loop playsinline preload="none"></video></div>
             <figcaption>Tying a shoelace</figcaption>
           </figure>
           <figure id="reel-a10" class="chap" data-task="dressing" aria-label="Play Putting on a T-shirt" data-ratio="1.777777778">
@@ -3925,7 +3925,7 @@ void main(){
     if(window.stringV19Caption){window.stringV19Caption(v,shortCut?'pace':fullBow?'bow-extended':tv.dataset.clip);showCaptions()}
     box.querySelector('.tp-cap b').textContent = name; box.querySelector('.tp-cap span').textContent = mat ? mat.textContent : '';
     box.setAttribute('aria-label', name ? name + ': STRING World clip' : 'STRING World clip');
-    v.poster = tv.getAttribute('poster') || ''; box.classList.remove('paused'); show(0); tc.textContent = td.textContent = '0:00'; buf.style.width = '0';
+    v.poster = shortCut ? 'media/edits/dressing-pace.jpg?v=425fc1bb6da2' : tv.getAttribute('poster') || ''; box.classList.remove('paused'); show(0); tc.textContent = td.textContent = '0:00'; buf.style.width = '0';
     box.classList.add('on'); veil.classList.add('on'); size(); if(!swap)fly(c, false);
     if (!raf) raf = requestAnimationFrame(frame);
     pp.focus({ preventScroll: true });
@@ -3970,7 +3970,7 @@ void main(){
     open(n,true);(step===1?nextApp:prevApp).focus({preventScroll:true});
   }
 
-  const paceSrc='media/edits/dressing-pace.mp4?v=d46bd8b3bc8a';
+  const paceSrc='media/edits/dressing-pace.mp4?v=a9f711af0554';
   const paceBtn=addAction('pace','Play the short cut','M4 7h15m-4-4 4 4-4 4M20 17H5m4 4-4-4 4-4',()=>{
     if (!cur || cur.id!=='reel-a10')return;
     const same=cur;
@@ -3991,7 +3991,7 @@ void main(){
     paceBtn.setAttribute('aria-label',paceBtn.title);
   }
 
-  const bowLongSrc='media/abd/a9.mp4?v=cb7b1cc74973';
+  const bowLongSrc='media/abd/a9.mp4?v=efa43e5c0889';
   let fullBow=false,sourcePace=false;
   function filmSeconds(t){return t*(sourcePace?2.5:1)}
   function setFilmRate(){
@@ -4032,6 +4032,15 @@ void main(){
   }
   const prevApp=addAction('prev','Previous video','M15 5l-7 7 7 7',()=>changeApp(-1));
   const nextApp=addAction('next','Next video','M9 5l7 7-7 7',()=>changeApp(1));
+  const playlistApp=addAction('playlist','Open application playlist','M3 5h18M3 12h9M3 19h9M16 10l6 5-6 5z',()=>{
+    if(!cur||!cur.closest('#deployment'))return;
+    const url=new URL('applications.html',location.href);
+    if(!document.documentElement.lang.startsWith('zh'))url.searchParams.set('lang','en');
+    if((cur.id==='reel-a10'&&shortCut)||(cur.id==='reel-b12'&&!sourcePace))url.searchParams.set('cut','1');
+    url.hash=cur.id;
+    v.pause();
+    location.assign(url.href);
+  });
   const fullApp=addAction('full','Full screen','M4 9V4H9 M15 4H20V9 M20 15V20H15 M9 20H4V15',async()=>{
     try{
       if(v.requestFullscreen){v.controls=true;await v.requestFullscreen()}
@@ -4079,7 +4088,7 @@ void main(){
     if(document.fullscreenElement===v)return; var k = e.key, d = v.duration;
     if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
     if (k === 'Tab') {   /* focus stays in the player */
-      var f = [pp, tr, cc, cn, ...[paceBtn,studyBtn,prevApp,nextApp,fullApp].filter(b=>!actions.hidden&&!b.hidden), x], i = f.indexOf(document.activeElement);
+      var f = [pp, tr, cc, cn, ...[paceBtn,studyBtn,prevApp,nextApp,playlistApp,fullApp].filter(b=>!actions.hidden&&!b.hidden), x], i = f.indexOf(document.activeElement);
       e.preventDefault(); f[(i < 0 ? 0 : i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus({ preventScroll: true }); return;
     }
     if ((k === ' ' || k === 'k' || k === 'K') && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); toggle(); return; }
