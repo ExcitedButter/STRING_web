@@ -1,0 +1,12 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.133 line:6% position:50% size:86% align:center
+机器人在烧杯上方倾斜玻璃管。
+
+00:00:03.133 --> 00:00:07.067 line:6% position:50% size:86% align:center
+液体流入烧杯，模型用粒子追踪水流。
+
+00:00:07.067 --> 00:00:11.167 line:6% position:31% size:57% align:center
+表面张力使水柱收缩。按圆柱近似，
+水柱越细，毛细压差越大。
+

@@ -1,0 +1,15 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.733 line:6% position:50% size:86% align:center
+两只机械手分别压弯半副牌。
+
+00:00:02.733 --> 00:00:06.400 line:6% position:50% size:86% align:center
+纸牌回弹，交错叠在一起。
+
+00:00:06.400 --> 00:00:08.900 line:6% position:31% size:57% align:center
+每隔 20 毫秒找出距离最近的两张牌。
+
+00:00:08.900 --> 00:00:12.000 line:6% position:31% size:57% align:center
+各采样时刻的穿透深度均为零。
+最小间隙为 0.74 微米。
+
