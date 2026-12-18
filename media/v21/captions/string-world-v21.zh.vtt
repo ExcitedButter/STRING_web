@@ -1,0 +1,355 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.067 line:76% position:50% size:85% align:center
+[配乐] STRING
+
+00:00:01.067 --> 00:00:03.133 line:76% position:50% size:85% align:center
+以图式推理的机器人智能体
+
+00:00:03.133 --> 00:00:05.533 line:76% position:50% size:85% align:center
+在多物理场环境中通过具身经验学习
+
+00:00:05.567 --> 00:00:08.167 line:76% position:50% size:85% align:center
+六段仿真画面并列展示。
+
+00:00:08.167 --> 00:00:12.100 line:76% position:50% size:85% align:center
+STRING World
+从零构建的多物理场引擎
+
+00:00:12.167 --> 00:00:15.367 line:76% position:50% size:85% align:center
+液体、空气、扑克牌、面包、雪和竖琴。
+
+00:00:15.567 --> 00:00:17.767 line:6% position:50% size:86% align:center
+机器人倾斜玻璃管。
+
+00:00:17.767 --> 00:00:21.400 line:6% position:50% size:86% align:center
+液体流入烧杯，模型用粒子追踪水流。
+
+00:00:21.400 --> 00:00:25.500 line:6% position:31% size:57% align:center
+流入质量减去流出质量，
+等于区域内的质量变化量。
+
+00:00:25.533 --> 00:00:27.633 line:6% position:50% size:86% align:center
+纸飞机向左滑翔。
+
+00:00:27.633 --> 00:00:30.400 line:6% position:71% size:52% align:center
+红色标记显示纸飞机周围的气流。
+
+00:00:30.400 --> 00:00:33.100 line:6% position:71% size:52% align:center
+机械手托起纸飞机，再松手。
+
+00:00:33.100 --> 00:00:35.200 line:6% position:71% size:52% align:center
+气流持续喷出。
+
+00:00:35.200 --> 00:00:40.433 line:6% position:31% size:57% align:center
+模型规定，纸面处空气与纸的
+相对法向速度为零。
+
+00:00:40.533 --> 00:00:42.833 line:6% position:50% size:86% align:center
+两只机械手正在洗牌。
+
+00:00:42.833 --> 00:00:45.433 line:6% position:50% size:86% align:center
+两叠牌被压弯。
+
+00:00:45.433 --> 00:00:49.033 line:6% position:50% size:86% align:center
+纸牌回弹，交错叠在一起。
+
+00:00:49.033 --> 00:00:51.533 line:6% position:31% size:57% align:center
+每隔 20 毫秒测一次牌间距。
+
+00:00:51.533 --> 00:00:54.633 line:6% position:31% size:57% align:center
+采样时牌间距均为正，
+网格边应变低于 0.08%。
+
+00:00:54.667 --> 00:00:58.467 line:76% position:50% size:85% align:center
+特写中，刀刃切入面包。
+
+00:00:58.500 --> 00:01:02.267 line:6% position:50% size:86% align:center
+两条机械臂伸向刀具
+和两只盘子之间的面包。
+
+00:01:02.267 --> 00:01:04.667 line:6% position:50% size:86% align:center
+刀刃压入面包。
+
+00:01:04.667 --> 00:01:06.567 line:6% position:50% size:86% align:center
+切口张开。
+
+00:01:06.567 --> 00:01:10.200 line:6% position:31% size:57% align:center
+粒子一旦失去近邻，
+损伤记录就会保留。
+
+00:01:10.233 --> 00:01:13.767 line:76% position:50% size:85% align:center
+从上方看，两只机械手把雪拢在一起。
+
+00:01:13.767 --> 00:01:16.833 line:6% position:50% size:86% align:center
+双手将松雪压紧。
+
+00:01:16.833 --> 00:01:20.467 line:6% position:50% size:86% align:center
+雪团被托起，桌上还留着散雪。
+
+00:01:20.467 --> 00:01:24.767 line:6% position:31% size:57% align:center
+堆积指数的中位数
+始终高于松雪的参考值。
+
+00:01:24.833 --> 00:01:27.767 line:76% position:50% size:85% align:center
+机械手弹奏竖琴。
+
+00:01:27.767 --> 00:01:31.500 line:6% position:50% size:86% align:center
+镜头向琴弦推进。
+
+00:01:31.500 --> 00:01:34.867 line:6% position:50% size:86% align:center
+特写中，手指贴近绷紧的琴弦。
+
+00:01:34.867 --> 00:01:38.933 line:6% position:50% size:86% align:center
+手指依次拨动不同的琴弦。
+
+00:01:38.933 --> 00:01:41.933 line:6% position:31% size:57% align:center
+每根琴弦都在两个固定端之间振动。
+
+00:01:41.933 --> 00:01:45.867 line:6% position:31% size:57% align:center
+图中对比理论基频
+与合成音频的谱峰频率。
+
+00:01:47.267 --> 00:01:49.767 line:85% position:50% size:88% align:center
+仿真工作台上，两个夹具抓住橙色细绳。
+
+00:01:49.767 --> 00:01:51.133 line:85% position:50% size:88% align:center
+一侧夹具松开。
+
+00:01:51.133 --> 00:01:52.200 line:85% position:50% size:88% align:center
+另一套机械臂。
+
+00:01:52.200 --> 00:01:54.667 line:85% position:50% size:88% align:center
+机器人托起盛有红色水的玻璃皿。
+
+00:01:54.667 --> 00:01:57.400 line:85% position:50% size:88% align:center
+液滴拉长，随后脱落。
+
+00:01:57.400 --> 00:02:00.000 line:85% position:50% size:88% align:center
+液面下凹，波纹向外扩散。
+
+00:02:00.900 --> 00:02:03.200 line:85% position:50% size:88% align:center
+机器人把球投向篮筐。
+
+00:02:03.200 --> 00:02:05.867 line:85% position:50% size:88% align:center
+球弹回机器人身前。
+
+00:02:05.867 --> 00:02:07.167 line:85% position:50% size:88% align:center
+机器人开始运球。
+
+00:02:07.167 --> 00:02:10.667 line:85% position:50% size:88% align:center
+球在身前换手。
+
+00:02:10.667 --> 00:02:13.633 line:85% position:50% size:88% align:center
+球从双腿之间穿过。
+
+00:02:14.533 --> 00:02:15.867 line:85% position:50% size:88% align:center
+机器人提起杏色上衣。
+
+00:02:15.867 --> 00:02:17.533 line:85% position:50% size:88% align:center
+双手从袖口伸出。
+
+00:02:17.533 --> 00:02:20.700 line:85% position:50% size:88% align:center
+双手将衣摆拉到腰部后松开。
+
+00:02:20.700 --> 00:02:22.267 line:85% position:50% size:88% align:center
+机器人坐下，俯身去抓鞋带。
+
+00:02:22.267 --> 00:02:24.133 line:85% position:50% size:88% align:center
+鞋带在鞋舌上方交叉。
+
+00:02:24.133 --> 00:02:25.933 line:85% position:50% size:88% align:center
+手指留出带圈，穿过另一根鞋带。
+
+00:02:25.933 --> 00:02:28.200 line:85% position:50% size:88% align:center
+机器人拉紧鞋结。
+
+00:02:29.367 --> 00:02:32.267 line:85% position:50% size:88% align:center
+STRING 从弦论中借鉴三个概念。
+
+00:02:32.267 --> 00:02:35.167 line:85% position:50% size:88% align:center
+模空间。对同一次抓持，换两种阻尼重放。
+
+00:02:35.167 --> 00:02:38.267 line:85% position:50% size:88% align:center
+紧致化。把差异归纳为一条待检验的规则。
+
+00:02:38.267 --> 00:02:42.033 line:85% position:50% size:88% align:center
+全息对偶。把姿态和绳索受到的支撑力对照。
+
+00:02:42.033 --> 00:02:45.300 line:85% position:50% size:88% align:center
+支撑力不同。改变阻尼后，重新检查抓持。
+
+00:02:45.633 --> 00:02:48.467 line:85% position:46% size:34% align:center
+机械手拨响竖琴的 A4 弦。
+
+00:02:48.500 --> 00:02:50.833 line:62% position:31% size:60% align:center
+Agent 加入振动与声音模型。
+
+00:02:50.833 --> 00:02:53.500 line:9% position:17% size:31% align:center
+弦音衰减过快。
+
+00:02:53.500 --> 00:02:56.167 line:9% position:17% size:31% align:center
+能量损失仍过大。
+
+00:02:56.167 --> 00:02:58.833 line:9% position:17% size:31% align:center
+先更新速度。
+
+00:02:58.833 --> 00:03:01.500 line:9% position:17% size:31% align:center
+把步长减半。
+
+00:03:01.500 --> 00:03:03.433 line:9% position:17% size:31% align:center
+步长再次减半。
+
+00:03:03.433 --> 00:03:05.400 line:9% position:17% size:31% align:center
+均方根误差 0.70 微米。
+
+00:03:05.500 --> 00:03:09.400 line:81% position:65% size:60% align:center
+表格对比了 STRING World
+和另外四个仿真器。
+
+00:03:09.400 --> 00:03:13.800 line:81% position:65% size:60% align:center
+各项功能标为原生支持、
+部分支持或不支持。
+
+00:03:13.967 --> 00:03:17.467 line:76% position:50% size:85% align:center
+STRING Agent
+用于复杂灵巧操作的智能体策略
+
+00:03:17.500 --> 00:03:20.800 line:35% position:50% size:48% align:center
+观察、演练、执行
+切开面包并装盘。
+
+00:03:21.000 --> 00:03:23.700 line:4% position:50% size:88% align:center
+黄线标出手部关键点。
+
+00:03:23.700 --> 00:03:28.267 line:4% position:50% size:88% align:center
+三维画面将手部运动
+与真人示范对应起来。
+
+00:03:28.433 --> 00:03:30.633 line:76% position:50% size:85% align:center
+“观察”旁出现勾号。
+
+00:03:30.633 --> 00:03:33.433 line:76% position:50% size:85% align:center
+画面切换到不同的桌面场景。
+
+00:03:33.467 --> 00:03:35.633 line:76% position:50% size:85% align:center
+场景重建
+
+00:03:35.633 --> 00:03:39.067 line:76% position:50% size:85% align:center
+模型重建了两个盘子之间的面包。
+
+00:03:39.067 --> 00:03:41.467 line:76% position:50% size:85% align:center
+两条机械臂出现在画面中。
+
+00:03:41.467 --> 00:03:44.967 line:16% position:24% size:42% align:center
+仿真机械臂伸向刀和面包。
+
+00:03:44.967 --> 00:03:48.967 line:16% position:24% size:42% align:center
+图中将观测结果
+与物理图式关联起来。
+
+00:03:48.967 --> 00:03:52.633 line:16% position:24% size:42% align:center
+图中对比不同手指的载荷。
+
+00:03:52.633 --> 00:03:56.633 line:16% position:24% size:42% align:center
+双手伸向两半面包。
+
+00:03:56.633 --> 00:04:00.533 line:16% position:24% size:42% align:center
+图中记录了滑脱和双手抓持。
+
+00:04:00.533 --> 00:04:04.633 line:16% position:24% size:42% align:center
+双手把两半面包
+分别移向两个盘子。
+
+00:04:04.633 --> 00:04:08.233 line:16% position:24% size:42% align:center
+图中将五个候选图式
+与任务关联起来。
+
+00:04:08.300 --> 00:04:11.633 line:16% position:24% size:42% align:center
+新任务是团雪球。
+
+00:04:11.633 --> 00:04:14.733 line:16% position:24% size:42% align:center
+标为“复用”的图式被高亮。
+
+00:04:14.733 --> 00:04:17.767 line:76% position:50% size:85% align:center
+“演练”旁出现勾号。
+
+00:04:17.767 --> 00:04:21.100 line:76% position:50% size:85% align:center
+智能体直接控制 56 个自由度。
+
+00:04:21.100 --> 00:04:24.300 line:75% position:76% size:43% align:center
+实体机器人切开面包。
+
+00:04:24.300 --> 00:04:27.967 line:75% position:76% size:43% align:center
+两半面包分开，
+进度条变绿。
+
+00:04:27.967 --> 00:04:31.467 line:75% position:76% size:43% align:center
+机器人伸手抓取两块面包。
+
+00:04:31.467 --> 00:04:36.133 line:75% position:76% size:43% align:center
+双手拿起两块面包，
+每个盘子里各放一块。
+
+00:04:36.133 --> 00:04:38.233 line:75% position:76% size:43% align:center
+三个绿色勾号出现。
+
+00:04:38.867 --> 00:04:42.133 line:3% position:62% size:68% align:center
+图示成功率，每项测试 20 次
+
+00:04:42.133 --> 00:04:45.700 line:3% position:62% size:68% align:center
+洗牌 80%，打绳结 65%，切面包 65%。
+
+00:04:45.967 --> 00:04:49.300 line:3% position:62% size:68% align:center
+团雪球 65%，叠 T 恤 60%。
+
+00:04:49.300 --> 00:04:52.267 line:3% position:62% size:68% align:center
+移液器任务 40%。
+
+00:04:52.567 --> 00:04:55.833 line:3% position:62% size:68% align:center
+折纸盒 40%，放飞纸飞机 30%。
+
+00:04:55.833 --> 00:04:58.900 line:3% position:62% size:68% align:center
+折纸飞机 30%。
+
+00:04:59.300 --> 00:05:02.300 line:3% position:62% size:68% align:center
+系鞋带 25%。
+
+00:05:02.300 --> 00:05:05.267 line:3% position:62% size:68% align:center
+平均用时 15.8 分钟。
+
+00:05:05.433 --> 00:05:09.367 line:4% position:50% size:88% align:center
+机器人实拍画面铺成网格。
+
+00:05:09.367 --> 00:05:12.767 line:4% position:50% size:88% align:center
+实机成功率
+10 项任务，每项试验 20 次
+
+00:05:12.967 --> 00:05:16.533 line:35% position:50% size:48% align:center
+十个片段围绕着标题。
+
+00:05:16.700 --> 00:05:18.800 line:3% position:64% size:65% align:center
+图示各项任务的成功率
+
+00:05:18.800 --> 00:05:21.433 line:3% position:64% size:65% align:center
+STRING 50.0%，GPT-6 Astra 2.5%。
+
+00:05:21.467 --> 00:05:23.300 line:3% position:64% size:65% align:center
+难度最高的四项任务
+
+00:05:23.300 --> 00:05:25.667 line:3% position:64% size:65% align:center
+STRING 43.8%，FACT 27.5%。
+
+00:05:25.800 --> 00:05:29.800 line:5% position:67% size:60% align:center
+两段画面中，绳子的初始姿态不同。
+
+00:05:29.800 --> 00:05:33.633 line:5% position:67% size:60% align:center
+两段机器人打结的画面并排播放。
+
+00:05:33.633 --> 00:05:35.167 line:5% position:67% size:60% align:center
+13 分 43 秒和 13 分 47 秒
+
+00:05:35.167 --> 00:05:40.433 line:76% position:50% size:85% align:center
+STRING
+观察、演练、执行
+
