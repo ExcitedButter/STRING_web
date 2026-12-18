@@ -1,0 +1,409 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.067 line:76% position:50% size:85% align:center
+[Music] STRING
+
+00:00:01.067 --> 00:00:03.133 line:76% position:50% size:85% align:center
+A Schema-Thinking Robot Agent That Learns
+
+00:00:03.133 --> 00:00:05.533 line:76% position:50% size:85% align:center
+from Embodied Experience
+in a Multiphysics World
+
+00:00:05.567 --> 00:00:08.167 line:76% position:50% size:85% align:center
+Six simulations appear in a grid.
+
+00:00:08.167 --> 00:00:12.100 line:76% position:50% size:85% align:center
+STRING World
+A multiphysics engine built from scratch
+
+00:00:12.167 --> 00:00:15.367 line:76% position:50% size:85% align:center
+Liquid, air, cards, bread, snow and a harp.
+
+00:00:15.567 --> 00:00:17.767 line:6% position:50% size:86% align:center
+A robot tilts a glass tube.
+
+00:00:17.767 --> 00:00:21.400 line:6% position:50% size:86% align:center
+A stream pours in. The model tracks
+the liquid as particles.
+
+00:00:21.400 --> 00:00:25.500 line:6% position:31% size:57% align:center
+Mass entering minus mass leaving
+matches the change inside.
+
+00:00:25.533 --> 00:00:27.633 line:6% position:50% size:86% align:center
+A paper plane glides left.
+
+00:00:27.633 --> 00:00:30.400 line:6% position:71% size:52% align:center
+A red plume traces the air
+around the plane.
+
+00:00:30.400 --> 00:00:33.100 line:6% position:71% size:52% align:center
+The hand lifts and releases
+the plane.
+
+00:00:33.100 --> 00:00:35.200 line:6% position:71% size:52% align:center
+The air jet continues.
+
+00:00:35.200 --> 00:00:40.433 line:6% position:31% size:57% align:center
+Air and paper must have the same
+normal velocity at the surface.
+
+00:00:40.533 --> 00:00:42.833 line:6% position:50% size:86% align:center
+Two hands shuffle cards.
+
+00:00:42.833 --> 00:00:45.433 line:6% position:50% size:86% align:center
+The two halves of the deck bend.
+
+00:00:45.433 --> 00:00:49.033 line:6% position:50% size:86% align:center
+The cards spring free and interleave.
+
+00:00:49.033 --> 00:00:51.533 line:6% position:31% size:57% align:center
+Card gaps are sampled
+every 20 milliseconds.
+
+00:00:51.533 --> 00:00:54.633 line:6% position:31% size:57% align:center
+Sampled gaps stay positive.
+Edge strain is below 0.08%.
+
+00:00:54.667 --> 00:00:58.467 line:76% position:50% size:85% align:center
+A close-up shows a blade
+cutting into the loaf.
+
+00:00:58.500 --> 00:01:02.267 line:6% position:50% size:86% align:center
+Two arms reach for a knife
+and a loaf between two plates.
+
+00:01:02.267 --> 00:01:04.667 line:6% position:50% size:86% align:center
+The blade presses into the loaf.
+
+00:01:04.667 --> 00:01:06.567 line:6% position:50% size:86% align:center
+The cut opens.
+
+00:01:06.567 --> 00:01:10.200 line:6% position:31% size:57% align:center
+Each particle that loses neighbors
+stays in the damage history.
+
+00:01:10.233 --> 00:01:13.767 line:76% position:50% size:85% align:center
+From above, two hands gather snow.
+
+00:01:13.767 --> 00:01:16.833 line:6% position:50% size:86% align:center
+The hands press loose snow together.
+
+00:01:16.833 --> 00:01:20.467 line:6% position:50% size:86% align:center
+A clump lifts from the table.
+Loose snow remains below.
+
+00:01:20.467 --> 00:01:24.767 line:6% position:31% size:57% align:center
+The packing index stays above
+the loose-snow reference.
+
+00:01:24.833 --> 00:01:27.767 line:76% position:50% size:85% align:center
+A robotic hand plays a harp.
+
+00:01:27.767 --> 00:01:31.500 line:6% position:50% size:86% align:center
+The camera moves toward the strings.
+
+00:01:31.500 --> 00:01:34.867 line:6% position:50% size:86% align:center
+A close-up shows the fingers
+against the taut strings.
+
+00:01:34.867 --> 00:01:38.933 line:6% position:50% size:86% align:center
+The fingers pluck different strings.
+
+00:01:38.933 --> 00:01:41.933 line:6% position:31% size:57% align:center
+Each string vibrates between
+two fixed ends.
+
+00:01:41.933 --> 00:01:45.867 line:6% position:31% size:57% align:center
+The chart compares the fundamental
+with a peak in synthesized audio.
+
+00:01:45.867 --> 00:01:49.100 line:2% position:56% size:48% align:center
+Real-world deployment
+Three tasks on a two-arm robot.
+
+00:01:49.100 --> 00:01:52.767 line:2% position:56% size:48% align:center
+Real robots shuffle cards, fold a shirt
+and tie a rope.
+
+00:01:52.767 --> 00:01:58.200 line:2% position:56% size:48% align:center
+In 20 trials each, they succeed
+16, 12 and 13 times, respectively.
+
+00:01:58.200 --> 00:02:01.533 line:6% position:50% size:89% align:center
+Daily life · Guided cloth replay
+A humanoid puts on a shirt.
+
+00:02:01.533 --> 00:02:05.467 line:6% position:50% size:89% align:center
+The shirt unfolds as it slides
+over the torso.
+
+00:02:05.467 --> 00:02:08.933 line:6% position:50% size:89% align:center
+A seated robot leans forward
+to tie a shoelace in a replay.
+
+00:02:08.933 --> 00:02:12.733 line:6% position:50% size:89% align:center
+The hands cross the lace ends,
+then pull the bow tight.
+
+00:02:12.733 --> 00:02:15.200 line:68% position:50% size:89% align:center
+A basketball shot in simulation.
+
+00:02:15.200 --> 00:02:18.200 line:5% position:50% size:89% align:center
+Slow motion shows the ball leaving
+the hands at 1.174 seconds.
+
+00:02:18.200 --> 00:02:21.467 line:5% position:50% size:89% align:center
+The ball center crosses the rim plane
+22.51 mm from the hoop center.
+
+00:02:21.467 --> 00:02:25.167 line:72% position:50% size:89% align:center
+The camera circles a modeled rig
+with two tools.
+
+00:02:25.167 --> 00:02:28.733 line:73% position:50% size:89% align:center
+A close-up shows a silicone mouse
+phantom on the fixture.
+
+00:02:28.733 --> 00:02:31.800 line:5% position:50% size:89% align:center
+A robot moves through a laboratory
+in a concept animation.
+
+00:02:31.800 --> 00:02:33.667 line:6% position:50% size:89% align:center
+A drop forms.
+
+00:02:33.667 --> 00:02:36.000 line:6% position:50% size:89% align:center
+The drop falls and sends out ripples.
+
+00:02:36.000 --> 00:02:39.433 line:2% position:59% size:49% align:center
+Self-evolution in STRING World.
+A luminous knot turns in space.
+
+00:02:39.433 --> 00:02:43.300 line:2% position:59% size:49% align:center
+Three ideas from String Theory
+inspire the following analogies.
+
+00:02:43.300 --> 00:02:47.000 line:2% position:59% size:49% align:center
+Moduli space. A circle’s radius
+can label distinct geometries.
+
+00:02:47.000 --> 00:02:50.567 line:2% position:59% size:49% align:center
+Change one parameter.
+Replay the same test.
+
+00:02:50.567 --> 00:02:54.267 line:2% position:59% size:49% align:center
+Compactification. A periodic direction
+can look small at a distance.
+
+00:02:54.267 --> 00:02:57.833 line:2% position:59% size:49% align:center
+Keep a short rule and the conditions
+under which it applies.
+
+00:02:57.833 --> 00:03:01.633 line:2% position:59% size:49% align:center
+Holographic duality connects a bulk
+theory with one on its boundary.
+
+00:03:01.633 --> 00:03:05.100 line:2% position:59% size:49% align:center
+Compare the simulated motion
+with the forces at contact.
+
+00:03:05.100 --> 00:03:08.733 line:2% position:59% size:49% align:center
+The feedback loop
+Simulate, observe, revise and replay.
+
+00:03:08.733 --> 00:03:12.367 line:2% position:59% size:49% align:center
+Record what changed
+and what happened on the next run.
+
+00:03:12.367 --> 00:03:15.733 line:2% position:59% size:49% align:center
+In one replay, the left hand
+loses contact with the rope.
+
+00:03:15.733 --> 00:03:19.667 line:2% position:59% size:49% align:center
+Adjusting the left little finger
+clears 73 steps of table contact.
+
+00:03:19.667 --> 00:03:23.133 line:2% position:59% size:49% align:center
+The table takes more of the load
+as the right hand supports less.
+
+00:03:23.133 --> 00:03:26.933 line:2% position:59% size:49% align:center
+Check the support force
+before withdrawing the hands.
+
+00:03:26.933 --> 00:03:30.533 line:2% position:59% size:49% align:center
+Card spacing. A vertex-only search
+can miss a closest pair of edges.
+
+00:03:30.533 --> 00:03:34.200 line:2% position:59% size:49% align:center
+A complete mesh check reduces
+distance error on 121 held-out states.
+
+00:03:34.200 --> 00:03:38.300 line:2% position:59% size:49% align:center
+A sixth candidate rule asks whether
+the right hand still supports the rope.
+
+00:03:38.300 --> 00:03:43.700 line:2% position:59% size:49% align:center
+At 475 ms, the lower damping gain
+retains 1.52 N of vertical support.
+
+00:03:43.700 --> 00:03:47.600 line:81% position:65% size:60% align:center
+A table compares STRING World
+with four other simulators.
+
+00:03:47.600 --> 00:03:52.000 line:81% position:65% size:60% align:center
+The table marks native, partial
+or no support for each feature.
+
+00:03:52.167 --> 00:03:55.667 line:76% position:50% size:85% align:center
+STRING Agent
+An agent is all you need for dexterity
+
+00:03:55.700 --> 00:03:59.000 line:35% position:50% size:48% align:center
+Watch. Rehearse. Perform.
+Cut and serve the bread.
+
+00:03:59.200 --> 00:04:01.900 line:4% position:50% size:88% align:center
+Yellow lines mark points on the hands.
+
+00:04:01.900 --> 00:04:06.467 line:4% position:50% size:88% align:center
+A 3D view links hand motion
+to the human demonstration.
+
+00:04:06.633 --> 00:04:08.833 line:76% position:50% size:85% align:center
+A check appears by “Watch.”
+
+00:04:08.833 --> 00:04:11.633 line:76% position:50% size:85% align:center
+The scene changes across tables.
+
+00:04:11.667 --> 00:04:13.833 line:76% position:50% size:85% align:center
+Scene reconstruction
+
+00:04:13.833 --> 00:04:17.267 line:76% position:50% size:85% align:center
+The model reconstructs the loaf
+between two plates.
+
+00:04:17.267 --> 00:04:19.667 line:76% position:50% size:85% align:center
+Two robot arms appear.
+
+00:04:19.667 --> 00:04:23.167 line:16% position:24% size:42% align:center
+The simulated arms reach for
+the knife and bread.
+
+00:04:23.167 --> 00:04:27.167 line:16% position:24% size:42% align:center
+A diagram links observations
+to a physical schema.
+
+00:04:27.167 --> 00:04:30.833 line:16% position:24% size:42% align:center
+The diagram compares loads
+on different fingers.
+
+00:04:30.833 --> 00:04:34.833 line:16% position:24% size:42% align:center
+The hands move to grasp
+both halves.
+
+00:04:34.833 --> 00:04:38.733 line:16% position:24% size:42% align:center
+The diagram records a slip
+and a two-handed hold.
+
+00:04:38.733 --> 00:04:42.833 line:16% position:24% size:42% align:center
+The hands move the halves
+to separate plates.
+
+00:04:42.833 --> 00:04:46.433 line:16% position:24% size:42% align:center
+The diagram links five
+candidate schemas to the task.
+
+00:04:46.500 --> 00:04:49.833 line:16% position:24% size:42% align:center
+The film switches to a new
+task with snow.
+
+00:04:49.833 --> 00:04:52.933 line:16% position:24% size:42% align:center
+The display highlights
+schemas marked “Reused.”
+
+00:04:52.933 --> 00:04:55.967 line:76% position:50% size:85% align:center
+A check appears by “Rehearse.”
+
+00:04:55.967 --> 00:04:59.300 line:76% position:50% size:85% align:center
+The agent outputs 56-DoF actions directly.
+No policy in the loop.
+
+00:04:59.300 --> 00:05:02.500 line:75% position:76% size:43% align:center
+The real robot cuts
+the bread.
+
+00:05:02.500 --> 00:05:06.167 line:75% position:76% size:43% align:center
+The two halves separate.
+A progress bar turns green.
+
+00:05:06.167 --> 00:05:09.667 line:75% position:76% size:43% align:center
+The robot reaches for
+the two pieces.
+
+00:05:09.667 --> 00:05:14.333 line:75% position:76% size:43% align:center
+The hands lift the bread
+and set a piece on each plate.
+
+00:05:14.333 --> 00:05:16.433 line:75% position:76% size:43% align:center
+Three green checks appear.
+
+00:05:17.067 --> 00:05:20.333 line:3% position:62% size:68% align:center
+Reported success over 20 trials per task
+
+00:05:20.333 --> 00:05:23.900 line:3% position:62% size:68% align:center
+Cards 80%, rope 65%, bread 65%.
+
+00:05:24.167 --> 00:05:27.500 line:3% position:62% size:68% align:center
+Snowball 65%, T-shirt 60%.
+
+00:05:27.500 --> 00:05:30.467 line:3% position:62% size:68% align:center
+Pipette 40%.
+
+00:05:30.767 --> 00:05:34.033 line:3% position:62% size:68% align:center
+Paper box 40%, flying a plane 30%.
+
+00:05:34.033 --> 00:05:37.100 line:3% position:62% size:68% align:center
+Folding a paper plane 30%.
+
+00:05:37.500 --> 00:05:40.500 line:3% position:62% size:68% align:center
+Tying a shoelace 25%.
+
+00:05:40.500 --> 00:05:43.467 line:3% position:62% size:68% align:center
+Average time 15.8 minutes.
+
+00:05:43.633 --> 00:05:47.567 line:4% position:50% size:88% align:center
+Robot footage spreads into a grid.
+
+00:05:47.567 --> 00:05:50.967 line:4% position:50% size:88% align:center
+Success on the real robot
+10 tasks, 20 trials each
+
+00:05:51.167 --> 00:05:54.733 line:35% position:50% size:48% align:center
+Ten clips surround the title.
+
+00:05:54.900 --> 00:05:57.000 line:3% position:64% size:65% align:center
+Reported success rates by task
+
+00:05:57.000 --> 00:05:59.633 line:3% position:64% size:65% align:center
+STRING 50.0%, GPT-6 Astra 2.5%.
+
+00:05:59.667 --> 00:06:01.500 line:3% position:64% size:65% align:center
+Four hardest tasks
+
+00:06:01.500 --> 00:06:03.867 line:3% position:64% size:65% align:center
+STRING 43.8%, FACT 27.5%.
+
+00:06:04.000 --> 00:06:08.000 line:5% position:67% size:60% align:center
+Two ropes start in different poses.
+
+00:06:08.000 --> 00:06:11.833 line:5% position:67% size:60% align:center
+Side by side, the robots tie knots.
+
+00:06:11.833 --> 00:06:13.367 line:5% position:67% size:60% align:center
+13 min 43 s and 13 min 47 s
+
+00:06:13.367 --> 00:06:18.633 line:76% position:50% size:85% align:center
+STRING
+Watch. Rehearse. Perform.

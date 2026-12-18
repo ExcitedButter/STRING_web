@@ -1,0 +1,39 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.633 line:2% position:59% size:49% align:center
+反馈循环
+仿真、观察、修订、回放。
+
+00:00:03.633 --> 00:00:07.267 line:2% position:59% size:49% align:center
+记录改动和下一次运行的结果。
+
+00:00:07.267 --> 00:00:10.633 line:2% position:59% size:49% align:center
+一次回放中，
+左手与绳子失去接触。
+
+00:00:10.633 --> 00:00:14.567 line:2% position:59% size:49% align:center
+调整左手小指后，
+触桌步数从 73 降至零。
+
+00:00:14.567 --> 00:00:18.033 line:2% position:59% size:49% align:center
+右手承托力减小，
+桌面承担了更多载荷。
+
+00:00:18.033 --> 00:00:21.833 line:2% position:59% size:49% align:center
+画面标出双手撤离前的承托力。
+
+00:00:21.833 --> 00:00:25.433 line:2% position:59% size:49% align:center
+只查顶点，可能漏掉
+牌间距离最近的一对网格边。
+
+00:00:25.433 --> 00:00:29.100 line:2% position:59% size:49% align:center
+在留出的 121 个状态上，
+完整网格检查减小了测距误差。
+
+00:00:29.100 --> 00:00:33.200 line:2% position:59% size:49% align:center
+第六条候选规则关注
+右手是否仍在承托绳子。
+
+00:00:33.200 --> 00:00:38.600 line:2% position:59% size:49% align:center
+低阻尼增益组在 475 毫秒时
+仍有 1.52 牛顿的向上承托力。

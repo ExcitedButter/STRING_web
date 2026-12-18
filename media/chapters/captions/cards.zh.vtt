@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.733 line:6% position:50% size:86% align:center
+两只机械手分别压弯半副牌。
+
+00:00:02.733 --> 00:00:06.400 line:6% position:50% size:86% align:center
+纸牌回弹，交错叠在一起。
+
+00:00:06.400 --> 00:00:08.900 line:6% position:31% size:57% align:center
+每隔 20 毫秒测一次牌间距。
+
+00:00:08.900 --> 00:00:12.000 line:6% position:31% size:57% align:center
+采样时牌间距均为正，
+网格边应变低于 0.08%。
