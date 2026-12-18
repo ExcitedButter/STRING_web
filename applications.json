@@ -43,23 +43,23 @@
       "group": "science",
       "slug": "cell-culture",
       "label": [
-        "细胞培养 · 机器人演示",
-        "Cell culture"
+        "液体操作",
+        "Liquid handling"
       ],
-      "poster": "media/v22/tasks/cell-culture.jpg?v=2914b07d01a3",
+      "poster": "media/v22/tasks/cell-culture.jpg?v=8945d9cff71e",
       "options": [
         {
-          "src": "media/v22/tasks/cell-culture.mp4?v=a039d2aacc1e",
+          "src": "media/v22/tasks/cell-culture.mp4?v=790dfddf688a",
           "label": [
             "",
             ""
           ],
-          "frames": 986,
-          "fps": 50.0,
+          "frames": 668,
+          "fps": 25.0,
           "w": 1920,
           "h": 960,
           "rate": 1.0,
-          "seconds": 19.72
+          "seconds": 26.72
         }
       ]
     },
@@ -228,5 +228,5 @@
     }
   ],
   "feature": "media/film/string-world-v22.mp4?v=1110577ece5a",
-  "catalog": "9676f45ac73c9f"
+  "catalog": "1ea734c7b704f6"
 }
