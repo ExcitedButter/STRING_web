@@ -2185,6 +2185,8 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
 @media(max-width:699px){.tp .appActions:not([hidden]){gap:4px}.tp .appActions button{width:32px;height:32px}.tp .tp-cap:has(.appActions:not([hidden])) b{font-size:15px;white-space:normal;line-height:1.16;max-height:3.5em}}
 
 </style>
+<link rel="stylesheet" href="media/v22/flow.css?v=d02978683ddd">
+<script defer src="media/v22/flow.js?v=b1f079fe0f00"></script>
 </head>
 <body>
 <header class="top">
@@ -2367,9 +2369,46 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
     </div>
 
     <div class="sub" id="schema">
-      <div class="hx"><h3 class="topic">Physical schema<svg class="hstr" viewBox="0 0 320 30" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hs3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" stop-color="#D6282C"/><stop offset=".5" stop-color="#B5317F"/><stop offset="1" stop-color="#4457D8"/></linearGradient></defs><path stroke="url(#hs3)" d="M2 15L318 15"/></svg></h3><p class="st">A physical schema links a measured quantity to an event and a check the agent can use on another task.</p></div>
-      <figure class="schemafig"><video data-src="media/v22/physical-schema.mp4?v=00fc95d11979" poster="media/v22/physical-schema.jpg?v=e0ca090d2262" aria-label="The flowchart connects quantities, events and physical schemas to tasks. The corresponding records appear at the right." muted loop playsinline preload="none" autoplay controls></video>
-      <figcaption>Watch the flowchart at lower left as the knife meets the bread. STRING records five candidate schemas for cutting and serving, then checks which ones transfer to packing snow.</figcaption></figure>
+      <div class="hx"><h3 class="topic">Physical schema<svg class="hstr" viewBox="0 0 320 30" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hs3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" stop-color="#D6282C"/><stop offset=".5" stop-color="#B5317F"/><stop offset="1" stop-color="#4457D8"/></linearGradient></defs><path stroke="url(#hs3)" d="M2 15L318 15"/></svg></h3><p class="st">A physical schema connects a measurement to an event and a check the robot can reuse on another task.</p></div>
+      <figure class="schemafig ps-flow" aria-label="Physical schema, from observation to task" style="--light:#ffa9b5;--active:#b33250">
+        <div class="ps-mechanism">
+          <div class="ps-activity">
+            <video id="schema-movement" data-src="media/v22/schema-action.mp4?v=d7af829ed519" poster="media/v22/schema-action.jpg?v=65d6628db8fe" aria-label="A robot cuts bread, serves both pieces and then packs snow in simulation." muted loop playsinline preload="none" autoplay></video>
+            <span class="ps-caption">Pick up the knife</span>
+            <button class="ps-toggle" type="button" aria-label="Play demonstration"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.4V17.6L18 10Z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h4.4v14H4zm7.6 0H16v14h-4.4z"/></svg></button>
+          </div>
+          <div class="ps-paths" role="group" aria-label="Physical schema flowchart">
+            <div class="ps-labels" aria-hidden="true"><div><span>Quantity</span><span>Event</span><span>Physical schema</span></div><span>Task</span></div>
+            <div class="ps-board">
+              <div class="ps-traces">
+          <button type="button" class="ps-link" style="--trace:#b33250" aria-pressed="false" aria-controls="schema-movement schema-record"><span>Force</span><span>Blade meets bread</span><span>Separate forces</span></button>
+          <button type="button" class="ps-link" style="--trace:#a33174" aria-pressed="false" aria-controls="schema-movement schema-record"><span>Load</span><span>Four-finger grip</span><span>Share finger loads</span></button>
+          <button type="button" class="ps-link" style="--trace:#7742a8" aria-pressed="false" aria-controls="schema-movement schema-record"><span>Height</span><span>One half slips</span><span>Check both holds</span></button>
+          <button type="button" class="ps-link" style="--trace:#5947b6" aria-pressed="false" aria-controls="schema-movement schema-record"><span>Damage</span><span>Bread deforms</span><span>Limit grip damage</span></button>
+          <button type="button" class="ps-link" style="--trace:#3455b0" aria-pressed="false" aria-controls="schema-movement schema-record"><span>Mass</span><span>Both halves plated</span><span>Verify release</span></button>
+              </div>
+              <svg class="ps-arcs" viewBox="0 0 100 320" preserveAspectRatio="none" aria-hidden="true"><path class="ps-base" d="M0 28 C52 28,45 160,100 160"/><path class="ps-base" d="M0 94 C52 94,45 160,100 160"/><path class="ps-base" d="M0 160 C52 160,45 160,100 160"/><path class="ps-base" d="M0 226 C52 226,45 160,100 160"/><path class="ps-base" d="M0 292 C52 292,45 160,100 160"/><path class="ps-travel" pathLength="1" d="M0 28 C52 28,45 160,100 160"/><circle cx="0" cy="0" r="9"/></svg>
+              <button type="button" class="ps-target" aria-controls="schema-movement schema-record">Cut and serve bread</button>
+            </div>
+          </div>
+          <div class="ps-editor" id="schema-record" role="group" aria-label="Selected fields from each schema">
+            <div class="ps-title"><i aria-hidden="true"></i><span>Schema record</span><code>JSON</code></div>
+            <pre role="img">{
+  &quot;quantity&quot;: &quot;blade force&quot;,
+  &quot;event&quot;: &quot;blade meets bread&quot;,
+  &quot;evidence&quot;: {
+    &quot;rigid_load_N&quot;: 68.1616,
+    &quot;before_contact_N&quot;: 0.0,
+    &quot;cutting_peak_N&quot;: 4.4623
+  },
+  &quot;check&quot;: &quot;separate forces&quot;,
+  &quot;status&quot;: &quot;candidate&quot;
+}</pre>
+            <div class="ps-record"><strong>Knife contact</strong><p>The knife is already under load before it touches the bread. Measure the force on the bread separately.</p></div>
+          </div>
+        </div>
+        <script type="application/json" data-schema-evidence>[{"slug":"contact","event":"Blade meets bread","signal":"Force","title":"Knife contact","snow":"Hands meet snow","name":"Separate forces","color":"#b33250","light":"#ffa9b5","caption":"Pick up the knife","insight":"The knife is already under load before it touches the bread. Measure the force on the bread separately.","lines":["{","  \"quantity\": \"blade force\",","  \"event\": \"blade meets bread\",","  \"evidence\": {","    \"rigid_load_N\": 68.1616,","    \"before_contact_N\": 0.0,","    \"cutting_peak_N\": 4.4623","  },","  \"check\": \"separate forces\",","  \"status\": \"candidate\"","}"]},{"slug":"pressure","event":"Four-finger grip","signal":"Load","title":"Finger support","snow":"Fingers close","name":"Share finger loads","color":"#a33174","light":"#ffb4dc","caption":"Cut the bread","insight":"The thumb carries more load than the middle finger. A total force would hide that difference.","lines":["{","  \"quantity\": \"finger load\",","  \"event\": \"four-finger grip\",","  \"evidence\": {","    \"thumb_mean_N\": 17.5361,","    \"middle_mean_N\": 5.2082","  },","  \"check\": \"share finger loads\",","  \"status\": \"candidate\"","}"]},{"slug":"hold","event":"One half slips","signal":"Height","title":"A slipping grip","snow":"A piece slips","name":"Check both holds","color":"#7742a8","light":"#d5bcfc","caption":"Grasp both halves","insight":"One half rose 8.1 cm, then slipped back to 1.0 cm. Check both grips after the cut.","lines":["{","  \"quantity\": \"height\",","  \"event\": \"one half slips\",","  \"evidence\": {","    \"initial_rise_m\": 0.0814,","    \"later_rise_m\": 0.0104","  },","  \"check\": \"check both holds\",","  \"status\": \"candidate\"","}"]},{"slug":"damage","event":"Bread deforms","signal":"Damage","title":"Grip and damage","snow":"Snow compresses","name":"Limit grip damage","color":"#5947b6","light":"#ccc6ff","caption":"Carry the bread","insight":"The lift succeeded, but damage reached 0.67%, above the 0.50% limit. Ease the grip.","lines":["{","  \"quantity\": \"damage\",","  \"event\": \"bread deforms\",","  \"evidence\": {","    \"damaged_fraction\": 0.0067,","    \"limit\": 0.005","  },","  \"check\": \"limit grip damage\",","  \"status\": \"candidate\"","}"]},{"slug":"release","event":"Both halves plated","signal":"Mass","title":"Release","snow":"Hands open","name":"Verify release","color":"#3455b0","light":"#a4c1ff","caption":"Serve both halves","insight":"Both plates received bread. The force between the hands and the bread fell to zero.","lines":["{","  \"quantity\": \"mass and force\",","  \"event\": \"both halves plated\",","  \"evidence\": {","    \"plate_1_fraction\": 0.4758,","    \"plate_2_fraction\": 0.5163,","    \"final_force_N\": 0.0","  },","  \"check\": \"verify release\",","  \"status\": \"candidate\"","}"]},{"slug":"snow","event":"Snow compacts","signal":"Density","title":"Transfer to snow","snow":"","name":"Check compaction","color":"#3c52ae","light":"#b6cbff","caption":"Pack a snowball","insight":"The grip and release checks still apply. Add density to tell whether the snow holds its shape.","lines":["{","  \"task\": \"Make a snowball\",","  \"reuse\": [","    \"Share finger loads\",","    \"Check both holds\",","    \"Verify release\"","  ],","  \"add\": \"density\",","  \"event\": \"snow compacts\",","  \"check\": \"retain shape\"","}"]}]</script>
+      </figure>
     </div>
 
   </div>
