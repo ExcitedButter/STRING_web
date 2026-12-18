@@ -5,16 +5,16 @@
       "group": "science",
       "slug": "thread",
       "label": [
-        "达芬奇手术机器人 · 双机位",
-        "Surgical robot · Two cameras"
+        "机器人辅助下的小鼠模型腹腔镜缝合（仿真）",
+        "Robot-assisted laparoscopic suturing on a mouse model (simulated)"
       ],
       "poster": "media/v22/tasks/thread.jpg?v=e2f49b326644",
       "options": [
         {
           "src": "media/v22/tasks/thread.mp4?v=5587850adbb4",
           "label": [
-            "原速",
-            "1×"
+            "完整记录",
+            "Original"
           ],
           "frames": 15284,
           "fps": 60.0,
@@ -26,8 +26,8 @@
         {
           "src": "media/v22/tasks/thread.mp4?v=5587850adbb4",
           "label": [
-            "2.5×",
-            "2.5×"
+            "剪辑版",
+            "Edit"
           ],
           "frames": 15284,
           "fps": 60.0,
@@ -44,7 +44,7 @@
       "slug": "cell-culture",
       "label": [
         "细胞培养 · 机器人演示",
-        "Cell culture · Robot simulation"
+        "Cell culture"
       ],
       "poster": "media/v22/tasks/cell-culture.jpg?v=2929497c016d",
       "options": [
@@ -64,28 +64,115 @@
       ]
     },
     {
+      "key": "a6",
+      "group": "olympics",
+      "slug": "crossover",
+      "label": [
+        "体前变向",
+        "Crossover"
+      ],
+      "poster": "media/v22/tasks/crossover.jpg?v=96928f0be008",
+      "options": [
+        {
+          "src": "media/v22/tasks/crossover.mp4?v=1d3b95399bd4",
+          "label": [
+            "单动作",
+            "Single play"
+          ],
+          "frames": 79,
+          "fps": 30.0,
+          "w": 1920,
+          "h": 1080,
+          "rate": 1.0,
+          "seconds": 2.6333
+        }
+      ]
+    },
+    {
+      "key": "a7",
+      "group": "olympics",
+      "slug": "between-legs",
+      "label": [
+        "胯下运球",
+        "Between the legs"
+      ],
+      "poster": "media/v22/tasks/between-legs.jpg?v=de507bd4dad9",
+      "options": [
+        {
+          "src": "media/v22/tasks/between-legs.mp4?v=35efe171f05e",
+          "label": [
+            "单动作",
+            "Single play"
+          ],
+          "frames": 84,
+          "fps": 30.0,
+          "w": 1920,
+          "h": 1080,
+          "rate": 1.0,
+          "seconds": 2.8
+        }
+      ]
+    },
+    {
+      "key": "a8",
+      "group": "olympics",
+      "slug": "jump-shot",
+      "label": [
+        "急停跳投",
+        "Jump shot"
+      ],
+      "poster": "media/v22/tasks/jump-shot.jpg?v=cc503e18cf01",
+      "options": [
+        {
+          "src": "media/v22/tasks/jump-shot.mp4?v=63efe0c43bb4",
+          "label": [
+            "单动作",
+            "Single play"
+          ],
+          "frames": 160,
+          "fps": 50.0,
+          "w": 1920,
+          "h": 1080,
+          "rate": 1.0,
+          "seconds": 3.2
+        }
+      ]
+    },
+    {
+      "key": "a2",
+      "group": "olympics",
+      "slug": "layup",
+      "label": [
+        "变向上篮",
+        "Layup"
+      ],
+      "poster": "media/v22/tasks/layup.jpg?v=d09f0e0c0f68",
+      "options": [
+        {
+          "src": "media/v22/tasks/layup.mp4?v=cec2d635eb0f",
+          "label": [
+            "上篮",
+            "Layup"
+          ],
+          "frames": 182,
+          "fps": 50.0,
+          "w": 1920,
+          "h": 1080,
+          "rate": 1.0,
+          "seconds": 3.64
+        }
+      ]
+    },
+    {
       "key": "a9",
       "group": "daily",
       "slug": "shoelace",
       "label": [
         "系紧双环结",
-        "Tie a bow"
+        "Tying a shoelace"
       ],
       "poster": "media/v22/tasks/shoelace.jpg?v=51ffa48de476",
       "options": [
-        {
-          "src": "media/abd/a9.mp4?v=cb7b1cc74973",
-          "label": [
-            "完整",
-            "Full"
-          ],
-          "frames": 1440,
-          "fps": 30.0,
-          "w": 1280,
-          "h": 720,
-          "rate": 1.0,
-          "seconds": 48.0
-        },
         {
           "src": "media/v22/tasks/shoelace.mp4?v=f018048ea545",
           "label": [
@@ -107,7 +194,7 @@
       "slug": "dressing",
       "label": [
         "穿短袖",
-        "Put on a T-shirt"
+        "Putting on a T-shirt"
       ],
       "poster": "media/v22/tasks/dressing.jpg?v=8006c7f810df",
       "options": [
@@ -138,323 +225,8 @@
           "seconds": 5.8
         }
       ]
-    },
-    {
-      "key": "a1",
-      "group": "olympics",
-      "slug": "between-pullup",
-      "label": [
-        "胯下接急停跳投",
-        "Between the legs to pull-up"
-      ],
-      "poster": "media/v22/tasks/between-pullup.jpg?v=fcd5c85d621c",
-      "options": [
-        {
-          "src": "media/v22/tasks/between-pullup.mp4?v=2fa7cd1a5b9d",
-          "label": [
-            "",
-            ""
-          ],
-          "frames": 234,
-          "fps": 50.0,
-          "w": 1920,
-          "h": 1080,
-          "rate": 1.0,
-          "seconds": 4.68
-        }
-      ]
-    },
-    {
-      "key": "a2",
-      "group": "olympics",
-      "slug": "layup",
-      "label": [
-        "变向上篮",
-        "Drive to layup"
-      ],
-      "poster": "media/v22/tasks/layup.jpg?v=d09f0e0c0f68",
-      "options": [
-        {
-          "src": "media/abd/a2.mp4?v=e08725a5acac",
-          "label": [
-            "组合",
-            "Combination"
-          ],
-          "frames": 291,
-          "fps": 50.0,
-          "w": 1280,
-          "h": 720,
-          "rate": 1.0,
-          "seconds": 5.82
-        },
-        {
-          "src": "media/v22/tasks/layup.mp4?v=cec2d635eb0f",
-          "label": [
-            "上篮",
-            "Layup"
-          ],
-          "frames": 182,
-          "fps": 50.0,
-          "w": 1920,
-          "h": 1080,
-          "rate": 1.0,
-          "seconds": 3.64
-        }
-      ]
-    },
-    {
-      "key": "a3",
-      "group": "olympics",
-      "slug": "change",
-      "label": [
-        "体前接胯下",
-        "Two changes of hand"
-      ],
-      "poster": "media/v22/tasks/change.jpg?v=fc391ff9676f",
-      "options": [
-        {
-          "src": "media/v22/tasks/change.mp4?v=7fa76508cb3a",
-          "label": [
-            "",
-            ""
-          ],
-          "frames": 164,
-          "fps": 50.0,
-          "w": 1920,
-          "h": 1080,
-          "rate": 1.0,
-          "seconds": 3.28
-        }
-      ]
-    },
-    {
-      "key": "a4",
-      "group": "olympics",
-      "slug": "pull-up",
-      "label": [
-        "跑动换手接跳投",
-        "Dribble to jump shot"
-      ],
-      "poster": "media/v22/tasks/pull-up.jpg?v=f1102e4633c8",
-      "options": [
-        {
-          "src": "media/v22/tasks/pull-up.mp4?v=0d501af174e7",
-          "label": [
-            "",
-            ""
-          ],
-          "frames": 476,
-          "fps": 50.0,
-          "w": 1920,
-          "h": 1080,
-          "rate": 1.0,
-          "seconds": 9.52
-        }
-      ]
-    },
-    {
-      "key": "a5",
-      "group": "olympics",
-      "slug": "running",
-      "label": [
-        "跑动运球",
-        "Running dribble"
-      ],
-      "poster": "media/v22/tasks/running.jpg?v=3aae77bf5552",
-      "options": [
-        {
-          "src": "media/v22/tasks/running.mp4?v=4301b48652ad",
-          "label": [
-            "单动作",
-            "Single play"
-          ],
-          "frames": 106,
-          "fps": 30.0,
-          "w": 1920,
-          "h": 1080,
-          "rate": 1.0,
-          "seconds": 3.5333
-        },
-        {
-          "src": "media/abd/a5.mp4?v=c7fb04ccd55a",
-          "label": [
-            "连续",
-            "Sequence"
-          ],
-          "frames": 259,
-          "fps": 50.0,
-          "w": 1280,
-          "h": 720,
-          "rate": 1.0,
-          "seconds": 5.18
-        }
-      ]
-    },
-    {
-      "key": "a6",
-      "group": "olympics",
-      "slug": "crossover",
-      "label": [
-        "体前变向",
-        "Crossover"
-      ],
-      "poster": "media/v22/tasks/crossover.jpg?v=96928f0be008",
-      "options": [
-        {
-          "src": "media/v22/tasks/crossover.mp4?v=1d3b95399bd4",
-          "label": [
-            "单动作",
-            "Single play"
-          ],
-          "frames": 79,
-          "fps": 30.0,
-          "w": 1920,
-          "h": 1080,
-          "rate": 1.0,
-          "seconds": 2.6333
-        },
-        {
-          "src": "media/abd/a6.mp4?v=e26bec65a459",
-          "label": [
-            "连续",
-            "Sequence"
-          ],
-          "frames": 264,
-          "fps": 50.0,
-          "w": 1280,
-          "h": 720,
-          "rate": 1.0,
-          "seconds": 5.28
-        }
-      ]
-    },
-    {
-      "key": "a7",
-      "group": "olympics",
-      "slug": "between-legs",
-      "label": [
-        "胯下运球",
-        "Between the legs"
-      ],
-      "poster": "media/v22/tasks/between-legs.jpg?v=de507bd4dad9",
-      "options": [
-        {
-          "src": "media/v22/tasks/between-legs.mp4?v=35efe171f05e",
-          "label": [
-            "单动作",
-            "Single play"
-          ],
-          "frames": 84,
-          "fps": 30.0,
-          "w": 1920,
-          "h": 1080,
-          "rate": 1.0,
-          "seconds": 2.8
-        },
-        {
-          "src": "media/abd/a7.mp4?v=fdb98f1b8d65",
-          "label": [
-            "连续",
-            "Sequence"
-          ],
-          "frames": 259,
-          "fps": 50.0,
-          "w": 1280,
-          "h": 720,
-          "rate": 1.0,
-          "seconds": 5.18
-        }
-      ]
-    },
-    {
-      "key": "a8",
-      "group": "olympics",
-      "slug": "jump-shot",
-      "label": [
-        "急停跳投",
-        "Jump shot"
-      ],
-      "poster": "media/v22/tasks/jump-shot.jpg?v=cc503e18cf01",
-      "options": [
-        {
-          "src": "media/v22/tasks/jump-shot.mp4?v=63efe0c43bb4",
-          "label": [
-            "单动作",
-            "Single play"
-          ],
-          "frames": 160,
-          "fps": 50.0,
-          "w": 1920,
-          "h": 1080,
-          "rate": 1.0,
-          "seconds": 3.2
-        },
-        {
-          "src": "media/abd/a8.mp4?v=4f774b2571e8",
-          "label": [
-            "连续",
-            "Sequence"
-          ],
-          "frames": 360,
-          "fps": 50.0,
-          "w": 1280,
-          "h": 720,
-          "rate": 1.0,
-          "seconds": 7.2
-        }
-      ]
-    },
-    {
-      "key": "extra",
-      "group": "extra",
-      "slug": "offense",
-      "label": [
-        "进攻",
-        "Offense"
-      ],
-      "poster": "media/v22/tasks/offense.jpg?v=8b119c18466b",
-      "options": [
-        {
-          "src": "media/v22/tasks/offense.mp4?v=2ccb62805e45",
-          "label": [
-            "",
-            ""
-          ],
-          "frames": 360,
-          "fps": 50.0,
-          "w": 1920,
-          "h": 1080,
-          "rate": 1.0,
-          "seconds": 7.2
-        }
-      ]
-    },
-    {
-      "key": "extra-defense",
-      "group": "extra",
-      "slug": "defense",
-      "label": [
-        "防守",
-        "Defense"
-      ],
-      "poster": "media/v22/tasks/defense.jpg?v=256bdd952663",
-      "options": [
-        {
-          "src": "media/v22/tasks/defense.mp4?v=3f75f3a52846",
-          "label": [
-            "",
-            ""
-          ],
-          "frames": 248,
-          "fps": 50.0,
-          "w": 1920,
-          "h": 1080,
-          "rate": 1.0,
-          "seconds": 4.96
-        }
-      ]
     }
   ],
   "feature": "media/film/string-world-v22.mp4?v=1110577ece5a",
-  "catalog": "8280db5c6268f3"
+  "catalog": "a5955f94577c1b"
 }
