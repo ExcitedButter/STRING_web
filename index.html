@@ -2098,22 +2098,22 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
 .tp .appActions .app-pace svg{width:16px}
 @media(max-width:699px){.tp .appActions .app-pace{padding:0 9px;gap:3px;font-size:13px}.tp .appActions .app-pace svg{display:none}.tp-cap:has(.app-pace:not([hidden])) b{font-size:14px}}
 
-#deployment .app-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 30px;border-bottom:1px solid #dfe2ec}
-#deployment [role=tablist]{display:flex;gap:clamp(20px,3.3vw,44px)}
-#deployment .app-controls :is(button,a){font:600 clamp(17px,1.5vw,21px)/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.018em;white-space:nowrap;color:var(--sub);padding:10px 0 15px;position:relative;margin:0;cursor:pointer;background:none;border:0;text-decoration:none;text-align:center}
-#deployment .app-controls :is(button,a):hover,#deployment [role=tab][aria-selected=true]{color:var(--ink)}
-#deployment [role=tab][aria-selected=true]::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--p1),var(--p2),var(--p4));border-radius:3px}
-#deployment .app-controls a{display:flex;align-items:center;gap:7px;font-size:16px;font-weight:500}
-#deployment .app-controls svg{color:var(--d2);flex:none}
-#deployment .chapters[hidden]{display:none!important}
+
+:root #simulator #deployment{justify-items:stretch;row-gap:clamp(22px,2vw,34px)}
+:root #simulator #deployment .application-group{align-self:start;width:100%;min-width:0;scroll-margin-top:145px}
+:root #simulator #deployment .application-group+.application-group{margin-block-start:clamp(10px,1.35vw,22px)}
+#deployment .application-group h4{
+ display:flex;align-items:center;color:var(--ink);margin:0 0 clamp(14px,1.25vw,20px);
+ gap:clamp(15px,1.5vw,24px);text-align:left;letter-spacing:-.026em;
+ font:600 clamp(20px,1.83vw,28px)/1.2 var(--sans);scroll-margin-top:145px
+}
+#deployment .application-group h4::after{
+ content:"";flex:1;height:1px;background:linear-gradient(95deg,#575ec76e,#8d93ae4a 50%,#a5aec635)
+}
 #deployment .chap .shot video{object-fit:contain}
 #deployment #reel-b12 .shot{background:#191d27}
-#deployment #reel-extra{grid-column:1/-1;width:calc((100% - 26px)/2);justify-self:center}
-#deployment .chap .mat{font-size:16px;font-weight:500;margin-top:5px}
-#deployment .chap .shot,#deployment .chap{scroll-margin-top:100px}
-#deployment .chap:focus-visible,#deployment .app-controls :focus-visible{outline:3px solid var(--d2);outline-offset:6px}
-@media(max-width:860px){#deployment #reel-extra{width:100%}#deployment .app-controls{margin-bottom:22px}}
-@media(max-width:620px){#deployment .app-controls{gap:0;flex-wrap:wrap;margin-bottom:20px;position:relative}#deployment [role=tablist]{flex:1;justify-content:space-between;gap:12px}#deployment [role=tablist] button{font-size:clamp(15px,4.25vw,18px);padding-bottom:11px}#deployment .app-controls a{position:absolute;right:0;top:calc(100% + 12px);padding:5px 2px;font-size:14px;z-index:1}#deployment .app-controls+*{margin-top:0}#deployment .app-controls{margin-bottom:53px}}
+#deployment .chap .shot,#deployment .chap{scroll-margin-top:140px}
+#deployment .chap:focus-visible{outline:3px solid var(--d2);outline-offset:6px}
 .tp .appActions:not([hidden]){margin-left:auto;display:flex;gap:8px;align-items:center;align-self:center;flex-shrink:0}
 .tp .appActions [hidden],.tp .appActions[hidden]{display:none!important}
 .tp .appActions button{font:inherit;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;padding:0;color:#202338;border-radius:50%;border:0;background:#f2f3f9}
@@ -2210,11 +2210,8 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
 
     <div class="sub" id="deployment" data-nav="Applications">
       <div class="hx"><h3 class="topic">Real-World Applications<svg class="hstr" viewBox="0 0 320 30" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="h-app" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" stop-color="#D6282C"/><stop offset=".5" stop-color="#B5317F"/><stop offset="1" stop-color="#4457D8"/></linearGradient></defs><path stroke="url(#h-app)" d="M2 15L318 15"/></svg></h3></div>
-<div class="app-controls">
-   <div role="tablist" aria-label="Application films"><button type="button" role="tab" id="choose-science" data-pick="science" aria-controls="reels-science" aria-selected="true" tabindex="0">Science</button><button type="button" role="tab" id="choose-olympics" data-pick="olympics" aria-controls="reels-olympics" aria-selected="false" tabindex="-1">Olympics</button><button type="button" role="tab" id="choose-daily" data-pick="daily" aria-controls="reels-daily" aria-selected="false" tabindex="-1">Daily Life</button></div>
-
-        <span class="app-count" aria-live="polite">2 videos</span></div>
-      <div class="application-group" id="reels-science" role="tabpanel" aria-labelledby="choose-science">
+      <div class="application-group" id="reels-science" role="group" aria-labelledby="reels-science-title">
+        <h4 id="reels-science-title">Science</h4>
         <div class="chapters" data-count="2">
           <figure id="reel-b12" class="chap" data-task="thread" aria-label="Play Suturing on a mouse model, 4:15" data-ratio="2.000000000">
             <div class="shot"><video data-clip="thread" data-src="media/v22/tasks/thread.mp4?v=5587850adbb4" poster="media/v22/tasks/thread.jpg?v=e2f49b326644" aria-label="The complete simulation plays at 2.5× speed. The left camera follows the arms. The right camera shows all 14 grips and the thread tightening under load." muted loop playsinline preload="none"></video></div>
@@ -2226,7 +2223,8 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
           </figure>
         </div>
       </div>
-      <div class="application-group" id="reels-olympics" role="tabpanel" aria-labelledby="choose-olympics" hidden>
+      <div class="application-group" id="reels-olympics" role="group" aria-labelledby="reels-olympics-title">
+        <h4 id="reels-olympics-title">Olympics</h4>
         <div class="chapters" data-count="2">
           <figure id="reel-a1" class="chap" data-task="between-pullup" aria-label="Play Between the legs to pull-up, 0:05" data-ratio="1.777777778">
             <div class="shot"><video data-clip="between-pullup" data-src="media/v22/tasks/between-pullup.mp4?v=2fa7cd1a5b9d" poster="media/v22/tasks/between-pullup.jpg?v=fcd5c85d621c" aria-label="The robot switches hands through its legs, stops and shoots." muted loop playsinline preload="none"></video></div>
@@ -2272,7 +2270,8 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
           </figure>
         </div>
       </div>
-      <div class="application-group" id="reels-daily" role="tabpanel" aria-labelledby="choose-daily" hidden>
+      <div class="application-group" id="reels-daily" role="group" aria-labelledby="reels-daily-title">
+        <h4 id="reels-daily-title">Daily Life</h4>
         <div class="chapters" data-count="2">
           <figure id="reel-a9" class="chap" data-task="shoelace" aria-label="Play Tying a shoelace, 0:35" data-ratio="1.777777778">
             <div class="shot"><video data-clip="shoelace" data-src="media/v22/tasks/shoelace.mp4?v=f018048ea545" poster="media/v22/tasks/shoelace.jpg?v=51ffa48de476" aria-label="A simulated Unitree G1 forms two loops and pulls the laces taut. The bow stays in place when the fingers open." muted loop playsinline preload="none"></video></div>
@@ -3926,7 +3925,7 @@ void main(){
   };
   function changeApp(step){
     if(!cur||!cur.closest('#deployment'))return;
-    const options=[...cur.closest('[role=tabpanel]').querySelectorAll('figure.chap')];
+    const options=[...cur.closest('.application-group').querySelectorAll('figure.chap')];
     let i=options.indexOf(cur);
     const n=options[(i+step+options.length)%options.length];
     if(!n||i===-1)return;
@@ -3968,7 +3967,7 @@ void main(){
     const url=new URL(location.href);
     if(c&&shortCut)url.searchParams.set('pace','short');else url.searchParams.delete('pace');
     if(c){
-      url.searchParams.set('apps',c.closest('[role=tabpanel]').id.slice(6));
+      url.searchParams.set('apps',c.closest('.application-group').id.slice(6));
       url.hash=c.id;
     }else url.hash='deployment';
     try{history.replaceState(history.state,'',url)}catch(_){}
@@ -4064,52 +4063,33 @@ void main(){
 <script src="media/v21/film.js?v=faea9a2c9938"></script>
 <script src="media/v22/replay.js?v=70b7fe78c067"></script>
 <script id="applicationChoices">
-/* The category names navigate individual files. Each video has its own permanent fragment. */
+/* Unfiltered gallery. Recognize the old group and individual film links. */
 (() => {
- 'use strict';
- const root=document.getElementById('deployment');
- if(!root)return;
- const buttons=[...root.querySelectorAll('[data-pick]')];
- const panels=buttons.map(b=>document.getElementById(b.getAttribute('aria-controls')));
- const note=root.querySelector('.app-count');
- function select(i,record){
-  if(i<0)i=0;
-  buttons.forEach((b,j)=>{
-   b.setAttribute('aria-selected',String(i===j));b.tabIndex=i===j?0:-1;
-   if(i!==j)panels[j].querySelectorAll('video').forEach(v=>v.pause());
-   panels[j].hidden=i!==j;
-  });
-  const count=panels[i].querySelectorAll('figure.chap').length;
-  note.textContent=String(count)+' videos';
-  if(record){
-   const url=new URL(location.href);url.searchParams.set('apps',buttons[i].dataset.pick);url.hash='deployment';
-   try{history.replaceState(history.state,'',url)}catch(_){}
+  'use strict';
+  const root=document.getElementById('deployment');
+  if (!root) return;
+  const groups=[...root.querySelectorAll('.application-group')];
+  const clips=[...root.querySelectorAll('figure.chap')];
+  function restore(){
+    const url=new URL(location.href);
+    const fragment=url.hash.slice(1);
+    const pick=url.searchParams.get('apps');
+    const clip=clips.find(c=>fragment===c.id || fragment==='task-'+c.dataset.task);
+    const group=groups.find(group=>{
+      const key=group.id.slice(6);
+      return ['app-'+key,'choose-'+key,group.id].includes(fragment) ||
+        ((!fragment||fragment==='deployment') && key===pick);
+    });
+    if(!clip&&!group) return;
+    requestAnimationFrame(()=>{
+      if(location.href!==url.href)return;
+      (clip||group).scrollIntoView({block:clip?'center':'start',behavior:'instant'});
+      if(clip&&window.__chapPlay&&!document.querySelector('.tp.on'))window.__chapPlay(clip,true);
+    });
   }
-  requestAnimationFrame(()=>{if(window.__chapFocus)window.__chapFocus()});
- }
- buttons.forEach((b,i)=>{
-  b.addEventListener('click',()=>select(i,true));
-  b.addEventListener('keydown',e=>{
-   let j={ArrowRight:(i+1)%buttons.length,ArrowLeft:(i+buttons.length-1)%buttons.length,Home:0,End:buttons.length-1}[e.key];
-   if(j===undefined)return;
-   e.preventDefault();select(j,true);buttons[j].focus({preventScroll:true});
-  });
- });
- function restore(){
-  const url=new URL(location.href),which=url.searchParams.get('apps');
-  const fragment=url.hash.slice(1);
-  const card=[...root.querySelectorAll('.chap')].find(el=>fragment===el.id||fragment==='task-'+el.dataset.task);
-  const panel=[...panels].find(el=>fragment===el.id||fragment==='app-'+el.id.slice(6));
-  select(card?panels.indexOf(card.closest('[role=tabpanel]')):panel?panels.indexOf(panel):buttons.findIndex(b=>b.dataset.pick===which),false);
-  if(card)requestAnimationFrame(()=>{
-   if(location.hash!==url.hash)return;
-   card.scrollIntoView({block:'center',behavior:'instant'});
-   if(window.__chapPlay&&!document.querySelector('.tp.on'))window.__chapPlay(card,true);
-  });
- }
- restore();
- window.addEventListener('popstate',restore);
- window.addEventListener('hashchange',restore);
+  restore();
+  window.addEventListener('popstate',restore);
+  window.addEventListener('hashchange',restore);
 })();
 </script>
 </body></html>
