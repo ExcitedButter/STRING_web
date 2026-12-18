@@ -575,3 +575,29 @@ html.hand-open,html.hand-open body{overflow:hidden}
 :root #self-evolution.sub.focus-stage .case-parts [data-part]::before{background:#b4b9ce}
 :root #self-evolution.sub.focus-stage .case-parts :is([data-part],[data-playtest])::after{background:linear-gradient(90deg,#ce2845,#b13386,#425ec9)}
 :root #self-evolution.sub.focus-stage::backdrop{background:#f2f3ff}
+
+/* One untitled mathematical illustration on the page's own white ground. */
+:root #simulator #self-evolution .engraving {
+ display:block;position:relative;width:100%;margin:0 auto;isolation:isolate;
+ border:none;box-shadow:none;background:transparent;border-radius:0;overflow:visible;mix-blend-mode:multiply
+}
+:root #self-evolution .engraving :is(canvas, img, picture) {
+ display:block;position:static;width:100%;height:auto;max-width:none;
+ padding:0;margin:0;border:0;box-shadow:none;border-radius:0;aspect-ratio:1620/900
+}
+:root #self-evolution .engraving canvas{position:absolute;top:0;left:0;opacity:0}
+:root #self-evolution .engraving.ink-ready canvas{opacity:1}
+:root #self-evolution .engraving.ink-ready picture{visibility:hidden}
+:root #self-evolution .engraving{container-type:inline-size}
+@container(max-width:649px){
+ :root #self-evolution .engraving :is(canvas,img,picture){aspect-ratio:780/1312}
+}
+@supports not (container-type:inline-size){
+ @media(max-width:719px){
+  :root #self-evolution .engraving :is(canvas,img,picture){aspect-ratio:780/1312}
+ }
+}
+@media print{
+ :root #self-evolution .engraving.ink-ready canvas{display:none}
+ :root #self-evolution .engraving.ink-ready picture{visibility:visible}
+}
