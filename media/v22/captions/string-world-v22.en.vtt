@@ -119,44 +119,55 @@ two fixed ends.
 The chart compares the fundamental
 with a peak in synthesized audio.
 
-00:01:47.267 --> 00:01:50.800
-Two cameras follow the surgical cart and the mouse model.
+00:01:49.533 --> 00:01:51.967 line:78% position:50% size:88% align:center
+Robot-assisted laparoscopic suturing
+on a mouse model (simulated)
 
-00:01:50.800 --> 00:01:54.033
-A droplet hangs above the red liquid.
+00:01:51.967 --> 00:01:54.700 line:78% position:50% size:88% align:center
+The right camera follows the suture.
 
-00:01:54.033 --> 00:01:59.200
-The robot lifts a slide, then leans toward the eyepieces.
+00:01:54.700 --> 00:01:57.500 line:78% position:50% size:88% align:center
+A droplet forms above one dish.
 
-00:01:59.200 --> 00:02:00.900
-Its fingers shift the slide.
+00:01:57.500 --> 00:01:59.233 line:78% position:50% size:88% align:center
+The drop falls toward the red liquid.
 
-00:02:00.900 --> 00:02:08.600
-The robot changes hands, then takes a jump shot.
+00:01:59.233 --> 00:02:02.267 line:78% position:50% size:88% align:center
+Ripples spread across the surface.
 
-00:02:08.600 --> 00:02:14.533
-It drives toward the basket and lifts the ball for a layup.
+00:02:02.533 --> 00:02:04.800 line:78% position:50% size:88% align:center
+The fingers close on the glass slide
+and lift it off the support.
 
-00:02:14.533 --> 00:02:15.633
-The robot slides its hands through the sleeves.
+00:02:04.800 --> 00:02:07.700 line:78% position:50% size:88% align:center
+The hands place it on the stage
+before letting go.
 
-00:02:15.633 --> 00:02:16.667
-It lifts the shirt over its head.
+00:02:07.700 --> 00:02:09.433 line:78% position:50% size:88% align:center
+A crossover in front.
 
-00:02:16.667 --> 00:02:19.400
-The hands pull down the hem.
+00:02:09.433 --> 00:02:11.167 line:78% position:50% size:88% align:center
+The ball passes between the legs.
 
-00:02:19.400 --> 00:02:21.067
-The robot bends toward its shoes.
+00:02:11.167 --> 00:02:13.667 line:78% position:50% size:88% align:center
+The robot rises for a jump shot.
 
-00:02:21.067 --> 00:02:23.700
-It crosses the laces and forms two loops.
+00:02:13.667 --> 00:02:16.333 line:78% position:50% size:88% align:center
+It drives to the rim for a layup.
 
-00:02:23.700 --> 00:02:26.567
-The robot pulls the loops apart, then lets go.
+00:02:16.333 --> 00:02:19.000 line:78% position:50% size:88% align:center
+The robot lifts the shirt over its head.
 
-00:02:26.567 --> 00:02:28.167
-The bow rests on the tongue.
+00:02:19.000 --> 00:02:22.133 line:78% position:50% size:88% align:center
+It pulls the hem down.
+
+00:02:22.133 --> 00:02:25.400 line:78% position:50% size:88% align:center
+The robot crosses the laces
+and forms the loops.
+
+00:02:25.400 --> 00:02:28.800 line:78% position:50% size:88% align:center
+The fingers pull apart.
+The bow rests on the shoe.
 
 00:02:29.233 --> 00:02:31.933 line:2% position:67% size:63% align:center
 Can STRING add a solver for sound?
@@ -241,8 +252,8 @@ The simulated arms reach for
 the knife and bread.
 
 00:03:44.967 --> 00:03:48.967 line:16% position:24% size:42% align:center
-A diagram links observations
-to a physical schema.
+Physical schema links each grasp
+to a rule in the schema record.
 
 00:03:48.967 --> 00:03:52.633 line:16% position:24% size:42% align:center
 The diagram compares loads

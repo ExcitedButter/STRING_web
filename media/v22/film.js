@@ -45,7 +45,14 @@
     const cover=qs(screen,'.cover'),img=qs(cover,'img'),label=qs(btn,'span');
     const previews=JSON.parse(screen.getAttribute('data-chapter-stills'));
     const shots=[
-      ['applications',3176,'Real-World Applications'],
+      ["applications",3176,"Real-World Applications"],
+      ["science",3286,"Science"],
+      ["liquid",3441,"Liquid handling"],
+      ["slide",3676,"Handling a glass slide"],
+      ["olympics",3831,"Olympics"],
+      ["daily",4090,"Daily Life"],
+      ["comparison",5565,"Simulator comparison"],
+      ["schema",6616,"Physical schema"],
       ['self-evolution',4472,'Self-evolution'],
       ['harp',4965,'Acoustic boundary test'],
       ['agent',5565,'STRING Agent'],
@@ -136,7 +143,7 @@
   const param=new URL(location.href).searchParams.get("chapter");
   // Honor existing time links independently of the layout below the player.
   const frames=new Map([
-    ["film",0],["world",0],["applications",3176],["deployment",3176],
+    ["film",0],["world",0],["applications",3176],["science",3286],["liquid",3441],["slide",3676],["olympics",3831],["daily",4090],["comparison",5565],["schema",6616],["deployment",3176],["basketball",3831],["shoelace",4264],["dressing",4090],["thread",3286],
     ["self-evolution",4472],["harp",4965],["agent",5565],["policy",5819]
   ]);
   if(frames.has(param))start(frames.get(param)/30,true);
