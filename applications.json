@@ -51,8 +51,8 @@
         {
           "src": "media/v22/tasks/cell-culture.mp4?v=790dfddf688a",
           "label": [
-            "",
-            ""
+            "液体操作",
+            "Liquid handling"
           ],
           "frames": 668,
           "fps": 25.0,
@@ -60,6 +60,20 @@
           "h": 960,
           "rate": 1.0,
           "seconds": 26.72
+        },
+        {
+          "src": "media/edits/microscope.mp4?v=56f5ba38077e",
+          "label": [
+            "显微镜完整版",
+            "Full sequence"
+          ],
+          "frames": 1205,
+          "fps": 25.0,
+          "w": 1920,
+          "h": 1080,
+          "rate": 1.0,
+          "seconds": 48.2,
+          "poster": "media/abd/b13.jpg?v=132dd8d87dfd"
         }
       ]
     },
@@ -228,6 +242,6 @@
       ]
     }
   ],
-  "feature": "media/film/string-world-v22.mp4?v=1fc6e9c0f12a",
-  "catalog": "17ff648d5b1101"
+  "feature": "media/film/string-world-v22.mp4?v=8983858bb823",
+  "catalog": "52d7c2371e1a26"
 }
