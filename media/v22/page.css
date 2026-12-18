@@ -583,18 +583,18 @@ html.hand-open,html.hand-open body{overflow:hidden}
 }
 :root #self-evolution .engraving :is(canvas, img, picture) {
  display:block;position:static;width:100%;height:auto;max-width:none;
- padding:0;margin:0;border:0;box-shadow:none;border-radius:0;aspect-ratio:1620/900
+ padding:0;margin:0;border:0;box-shadow:none;border-radius:0;aspect-ratio:1920/1080
 }
 :root #self-evolution .engraving canvas{position:absolute;top:0;left:0;opacity:0}
 :root #self-evolution .engraving.ink-ready canvas{opacity:1}
 :root #self-evolution .engraving.ink-ready picture{visibility:hidden}
 :root #self-evolution .engraving{container-type:inline-size}
 @container(max-width:649px){
- :root #self-evolution .engraving :is(canvas,img,picture){aspect-ratio:780/1312}
+ :root #self-evolution .engraving :is(canvas,img,picture){aspect-ratio:880/1610}
 }
 @supports not (container-type:inline-size){
  @media(max-width:719px){
-  :root #self-evolution .engraving :is(canvas,img,picture){aspect-ratio:780/1312}
+  :root #self-evolution .engraving :is(canvas,img,picture){aspect-ratio:880/1610}
  }
 }
 @media print{
