@@ -139,10 +139,10 @@
           "seconds": 14.0
         },
         {
-          "src": "media/edits/dressing-pace.mp4?v=a9f711af0554",
+          "src": "media/edits/dressing-pace.mp4?v=a284e5b67b9c",
           "label": [
-            "蓝灰侧拍",
-            "Side view"
+            "六机位",
+            "6 angles"
           ],
           "frames": 174,
           "fps": 30.0,
@@ -150,7 +150,7 @@
           "h": 1080,
           "rate": 1.0,
           "seconds": 5.8,
-          "poster": "media/edits/dressing-pace.jpg?v=425fc1bb6da2"
+          "poster": "media/edits/dressing-pace.jpg?v=24aba24150c8"
         },
         {
           "src": "media/edits/bedside.mp4?v=050ac37762bf",
@@ -485,7 +485,7 @@
     }
   ],
   "feature": "media/film/string-world-v22.mp4?v=d8dffb920cce",
-  "catalog": "7dcef94e221f25",
+  "catalog": "d738bbc10153c7",
   "deployment": "media/v22/STRING-Deployment.mp4?v=e012fec4b17f",
   "detail": "media/edits/hem.mp4?v=b6a6c0fbadd9",
   "reels": {

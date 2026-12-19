@@ -4009,7 +4009,7 @@ void main(){
     if(window.stringV19Caption){window.stringV19Caption(v,shortCut?'pace':tv.dataset.clip);showCaptions()}
     box.querySelector('.tp-cap b').textContent = name; box.querySelector('.tp-cap span').textContent = mat ? mat.textContent : '';
     box.setAttribute('aria-label', name ? name + ': STRING World clip' : 'STRING World clip');
-    v.poster = roomCut ? roomPoster : shortCut ? 'media/edits/dressing-pace.jpg?v=425fc1bb6da2' : tv.dataset.archivePoster || tv.getAttribute('poster') || ''; box.classList.remove('paused'); show(0); tc.textContent = td.textContent = '0:00'; buf.style.width = '0';
+    v.poster = roomCut ? roomPoster : shortCut ? 'media/edits/dressing-pace.jpg?v=24aba24150c8' : tv.dataset.archivePoster || tv.getAttribute('poster') || ''; box.classList.remove('paused'); show(0); tc.textContent = td.textContent = '0:00'; buf.style.width = '0';
     box.classList.add('on'); veil.classList.add('on'); size(); if(!swap)fly(c, false);
     if (!raf) raf = requestAnimationFrame(frame);
     pp.focus({ preventScroll: true });
@@ -4055,12 +4055,19 @@ void main(){
   }
 
   const roomSrc='media/edits/bedside.mp4?v=050ac37762bf',roomPoster='media/edits/bedside.jpg?v=f817196fa0fa';
-  const paceSrc='media/edits/dressing-pace.mp4?v=a9f711af0554';
+  const paceSrc='media/edits/dressing-pace.mp4?v=a284e5b67b9c';
+  function shirtMoment(from,to,t){
+ const poses=[0,2,4,6,7,9,11,13,15,17,18,20,22,24,26,27,29,31,33,34,36,38,40,41,43,45,47,48,50,52,53,55,56,58,60,61,63,64,66,68,70,72,74,76,78,81,83,85,88,90,93,96,98,101,104,107,110,113,116,119,123,127,130,134,138,142,146,150,154,157,161,164,168,171,175,178,181,184,188,191,194,197,201,205,208,212,216,219,222,225,227,230,232,234,236,238,240,242,243,245,247,248,250,251,253,254,256,257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,273,274,275,276,277,278,280,281,282,284,286,288,290,292,294,297,299,302,305,308,312,316,319,323,326,329,332,334,337,339,342,344,346,349,351,353,356,358,360,362,364,366,368,370,371,373,374,376,377,379,380];
+ if(from===to)return Math.max(0,Math.min(t,(to-1)/30));
+ const i=Math.min(from-1,Math.max(0,Math.floor(t*30+.0001)));
+ const j=from===174?poses[i]:poses.reduce((best,a,n)=>Math.abs(a-i)<Math.abs(poses[best]-i)?n:best,0);
+ return (j+.08)/30
+}
   const paceBtn=addAction('pace','Play the short cut','M4 7h15m-4-4 4 4-4 4M20 17H5m4 4-4-4 4-4',()=>{
     if (!cur || cur.id!=='reel-a10')return;
-    const same=cur;
+    const same=cur,at={time:shirtMoment(shortCut?174:420,shortCut?420:174,v.currentTime),paused:v.paused};
     v.pause();cur=null;tile=null;
-    open(same,true,!shortCut);
+    open(same,true,!shortCut,at);
     paceBtn.focus({preventScroll:true});
   });
   const paceText=document.createTextNode('');
@@ -4068,7 +4075,7 @@ void main(){
   let shortCut=false,roomCut=false;
   const roomBtn=addAction('room','Play the moving camera view','M3 7h4l2-3h6l2 3h4v13H3z M16 13a4 4 0 1 0-8 0 4 4 0 1 0 8 0',()=>{
     if(!cur||cur.id!=='reel-a10')return;
-    const same=cur,at=shortCut?{time:Math.min(173/30,v.currentTime),paused:v.paused}:null;
+    const same=cur,at={time:shirtMoment(shortCut?174:420,174,v.currentTime),paused:v.paused};
     v.pause();cur=null;tile=null;
     open(same,true,roomCut?true:'room',at);
     roomBtn.focus({preventScroll:true});
@@ -4079,13 +4086,13 @@ void main(){
     roomCut=available&&(mode==='room'||(requested===undefined&&mode!=='short'&&mode!=='long'));
     shortCut=available&&(roomCut||mode===true||mode==='short');
     roomBtn.hidden=!available;
-    roomBtn.title=roomCut?'Switch to the side view':'Switch to the moving camera';
+    roomBtn.title=roomCut?'Switch to the six-angle cut':'Switch to the moving camera';
     roomBtn.setAttribute('aria-label',roomBtn.title);
     roomBtn.setAttribute('aria-pressed',String(roomCut));
     paceBtn.hidden=!available;
     if(!available)return;
     paceText.nodeValue='';
-    paceBtn.title=shortCut?'Play the 14 s apricot T-shirt film':'Play the 5.8 s side view';
+    paceBtn.title=shortCut?'Play the 14 s apricot T-shirt film':'Play the 5.8 s six-angle cut';
     paceBtn.setAttribute('aria-label',paceBtn.title);
   }
 
@@ -4115,7 +4122,7 @@ void main(){
   const nextApp=addAction('next','Next video','M9 5l7 7-7 7',()=>changeApp(1));
   const playlistApp=addAction('playlist','Open application playlist','M3 5h18M3 12h9M3 19h9M16 10l6 5-6 5z',()=>{
     if(!cur||!cur.closest('#deployment'))return;
-    const url=new URL('applications.html',location.href);url.searchParams.set('v','ef974a55aa8216');
+    const url=new URL('applications.html',location.href);url.searchParams.set('v','44e7f5fa2d39f1');
     if(!document.documentElement.lang.startsWith('zh'))url.searchParams.set('lang','en');
     if(roomCut)url.searchParams.set('cut','2');
     else if(cur.id==='reel-a10'&&!shortCut)url.searchParams.set('cut','0');
