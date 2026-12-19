@@ -25,10 +25,6 @@ STRING World
 00:00:17.767 --> 00:00:21.400 line:6% position:50% size:86% align:center
 液体流入烧杯，模型用粒子追踪水流。
 
-00:00:21.400 --> 00:00:25.500 line:6% position:31% size:57% align:center
-流入质量减去流出质量，
-等于区域内的质量变化量。
-
 00:00:25.533 --> 00:00:27.633 line:6% position:50% size:86% align:center
 纸飞机向左滑翔。
 
@@ -41,10 +37,6 @@ STRING World
 00:00:33.100 --> 00:00:35.200 line:6% position:71% size:52% align:center
 气流持续喷出。
 
-00:00:35.200 --> 00:00:40.433 line:6% position:31% size:57% align:center
-模型规定，纸面处空气与纸的
-相对法向速度为零。
-
 00:00:40.533 --> 00:00:42.833 line:6% position:50% size:86% align:center
 两只机械手正在洗牌。
 
@@ -53,13 +45,6 @@ STRING World
 
 00:00:45.433 --> 00:00:49.033 line:6% position:50% size:86% align:center
 纸牌回弹，交错叠在一起。
-
-00:00:49.033 --> 00:00:51.533 line:6% position:31% size:57% align:center
-每隔 20 毫秒测一次牌间距。
-
-00:00:51.533 --> 00:00:54.633 line:6% position:31% size:57% align:center
-采样时牌间距均为正，
-网格边应变低于 0.08%。
 
 00:00:54.667 --> 00:00:58.467 line:76% position:50% size:85% align:center
 特写中，刀刃切入面包。
@@ -74,10 +59,6 @@ STRING World
 00:01:04.667 --> 00:01:06.567 line:6% position:50% size:86% align:center
 切口张开。
 
-00:01:06.567 --> 00:01:10.200 line:6% position:31% size:57% align:center
-粒子一旦失去近邻，
-损伤记录就会保留。
-
 00:01:10.233 --> 00:01:13.767 line:76% position:50% size:85% align:center
 从上方看，两只机械手把雪拢在一起。
 
@@ -86,10 +67,6 @@ STRING World
 
 00:01:16.833 --> 00:01:20.467 line:6% position:50% size:86% align:center
 雪团被托起，桌上还留着散雪。
-
-00:01:20.467 --> 00:01:24.767 line:6% position:31% size:57% align:center
-堆积指数的中位数
-始终高于松雪的参考值。
 
 00:01:24.833 --> 00:01:27.767 line:76% position:50% size:85% align:center
 机械手弹奏竖琴。
@@ -102,13 +79,6 @@ STRING World
 
 00:01:34.867 --> 00:01:38.933 line:6% position:50% size:86% align:center
 手指依次拨动不同的琴弦。
-
-00:01:38.933 --> 00:01:41.933 line:6% position:31% size:57% align:center
-每根琴弦都在两个固定端之间振动。
-
-00:01:41.933 --> 00:01:45.867 line:6% position:31% size:57% align:center
-图中对比理论基频
-与合成音频的谱峰频率。
 
 00:01:49.533 --> 00:01:51.967 line:78% position:50% size:88% align:center
 机器人辅助下的小鼠模型腹腔镜缝合（仿真）
