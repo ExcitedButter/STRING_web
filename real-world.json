@@ -153,7 +153,7 @@
           "poster": "media/edits/dressing-pace.jpg?v=425fc1bb6da2"
         },
         {
-          "src": "media/edits/bedside.mp4?v=17c4c1734147",
+          "src": "media/edits/bedside.mp4?v=050ac37762bf",
           "label": [
             "卧室运镜",
             "Moving camera"
@@ -164,7 +164,7 @@
           "h": 1080,
           "rate": 1.0,
           "seconds": 5.8,
-          "poster": "media/edits/bedside.jpg?v=a9fd802df776"
+          "poster": "media/edits/bedside.jpg?v=f817196fa0fa"
         }
       ]
     },
@@ -485,12 +485,12 @@
     }
   ],
   "feature": "media/film/string-world-v22.mp4?v=d8dffb920cce",
-  "catalog": "5335831138efed",
+  "catalog": "c13bb7aba2c177",
   "deployment": "media/v22/STRING-Deployment.mp4?v=e012fec4b17f",
-  "detail": "media/edits/hem.mp4?v=e93a67832720",
+  "detail": "media/edits/hem.mp4?v=b6a6c0fbadd9",
   "reels": {
     "science": "media/edits/science.mp4?v=ffd0c11ca664",
     "olympics": "media/edits/olympics.mp4?v=731761bc1756",
-    "daily": "media/edits/daily.mp4?v=b52d7dc6fd11"
+    "daily": "media/edits/daily.mp4?v=c4ced6e93c69"
   }
 }

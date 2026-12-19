@@ -226,7 +226,7 @@
           "poster": "media/edits/dressing-pace.jpg?v=425fc1bb6da2"
         },
         {
-          "src": "media/edits/bedside.mp4?v=17c4c1734147",
+          "src": "media/edits/bedside.mp4?v=050ac37762bf",
           "label": [
             "卧室运镜",
             "Moving camera"
@@ -237,11 +237,11 @@
           "h": 1080,
           "rate": 1.0,
           "seconds": 5.8,
-          "poster": "media/edits/bedside.jpg?v=a9fd802df776"
+          "poster": "media/edits/bedside.jpg?v=f817196fa0fa"
         }
       ]
     }
   ],
   "feature": "media/film/string-world-v22.mp4?v=d8dffb920cce",
-  "catalog": "15cf6377fa0ab5"
+  "catalog": "d72084d1500f93"
 }
