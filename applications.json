@@ -46,34 +46,20 @@
         "液体操作",
         "Liquid handling"
       ],
-      "poster": "media/v22/tasks/cell-culture.jpg?v=8945d9cff71e",
+      "poster": "media/v22/tasks/cell-culture.jpg?v=b1149feafcef",
       "options": [
         {
-          "src": "media/v22/tasks/cell-culture.mp4?v=790dfddf688a",
+          "src": "media/v22/tasks/cell-culture.mp4?v=938e54c0d296",
           "label": [
             "液体操作",
             "Liquid handling"
           ],
-          "frames": 668,
-          "fps": 25.0,
+          "frames": 584,
+          "fps": 24.0,
           "w": 1920,
           "h": 960,
           "rate": 1.0,
-          "seconds": 26.72
-        },
-        {
-          "src": "media/edits/microscope.mp4?v=56f5ba38077e",
-          "label": [
-            "显微镜完整版",
-            "Full sequence"
-          ],
-          "frames": 1205,
-          "fps": 25.0,
-          "w": 1920,
-          "h": 1080,
-          "rate": 1.0,
-          "seconds": 48.2,
-          "poster": "media/abd/b13.jpg?v=132dd8d87dfd"
+          "seconds": 24.3333
         }
       ]
     },
@@ -243,5 +229,5 @@
     }
   ],
   "feature": "media/film/string-world-v22.mp4?v=b8e9dbddacb3",
-  "catalog": "cd1bb94449ecc1"
+  "catalog": "1f8f6a81ae4596"
 }
