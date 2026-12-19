@@ -198,6 +198,20 @@ body:not(.moving) .status i{background:#a2a7b3}
  .edits.together .pair .silent{gap:3px}
  .edits.together .pair h2{font-size:13px}
 }
+</style><style id="featureLinks">
+ #editsName small{display:none;font:inherit}
+ .edits.together #worldFull{margin-left:auto;min-height:40px;flex:0 0 auto;padding:0 12px;font-size:13px;gap:7px}
+ #worldFull time{font:inherit;font-variant-numeric:tabular-nums;color:var(--dim)}
+ .edits.together #worldFull:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ @media(max-width:550px){
+  #editsName span{display:none}#editsName small{display:inline}
+  .edits.together #worldFull,.edits.together #longReel{font-size:12.5px;padding:0 10px;gap:5px;min-height:42px}
+ }
+ @media(max-width:380px){
+  .edits.together .group-head{gap:5px}
+  .edits.together #worldFull,.edits.together #longReel{font-size:12px;padding-inline:8px;gap:4px}
+  .edits.together h2{font-size:13px}
+ }
 </style></head>
 <body>
 <header><div class="inner"><a class="word" href="./#deployment" aria-label="STRING"><svg viewBox="0 0 38 34" aria-hidden="true"><path d="M3 25C7 15 21 5 26 8C34 13 7 29 13 14C17 5 31 2 31 8C32 16 19 23 20 28C21 32 31 23 35 18"/></svg>STRING</a><span class="crumb">Real World</span><div class="tools"><a id="reelLink" href="./"><span class="fullTitle" data-zh="应用合辑" data-en="Applications reel"></span><span class="compactTitle" data-zh="应用合辑" data-en="Reel"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/></svg></a><a id="feature" href="./"><span data-zh="主片" data-en="Full film"></span><svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button id="lang">EN</button></div></div></header>
@@ -234,19 +248,20 @@ body:not(.moving) .status i{background:#a2a7b3}
 <p id="alert" role="status"></p>
 <section class="edits together" aria-labelledby="editsName">
  <div class="group-head">
- <h2 id="editsName" data-en="Soundtrack edits" data-zh="配乐分片"></h2>
- <a href="extended.html?v=6f4cba0e034437" id="longReel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2L14 8 4 14Z" fill="currentColor" stroke="none"/></svg><span data-zh="加长合辑" data-en="Extended reel"></span><time>1:42</time></a>
+ <h2 id="editsName"><span data-en="Soundtrack edits" data-zh="配乐分片"></span><small data-en="Edits" data-zh="配乐"></small></h2>
+ <a id="worldFull" href="extended.html?v=bd031cc773f5f2#world"><span data-en="Extended film" data-zh="加长主片"></span><time>5:50</time></a>
+ <a href="extended.html?v=bd031cc773f5f2" id="longReel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2L14 8 4 14Z" fill="currentColor" stroke="none"/></svg><span data-zh="加长合辑" data-en="Highlights"></span><time>1:42</time></a>
  </div>
  <div class="group-shorts"><div class="pair">
-  <a class="score" id="score-science" href="extended.html?v=6f4cba0e034437#science"><span data-en="Science" data-zh="科学"></span><time>0:39</time></a>
+  <a class="score" id="score-science" href="extended.html?v=bd031cc773f5f2#science"><span data-en="Science" data-zh="科学"></span><time>0:39</time></a>
   <a class="silent" id="mix-science" href="./"><span data-en="13 s cut" data-zh="13 秒短片"></span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12L12 4M4 4h8v8"/></svg></a>
  </div>
 <div class="pair">
-  <a class="score" id="score-olympics" href="extended.html?v=6f4cba0e034437#olympics"><span data-en="Olympics" data-zh="篮球"></span><time>0:11</time></a>
+  <a class="score" id="score-olympics" href="extended.html?v=bd031cc773f5f2#olympics"><span data-en="Olympics" data-zh="篮球"></span><time>0:11</time></a>
   <a class="silent" id="mix-olympics" href="./"><span data-en="13 s cut" data-zh="13 秒短片"></span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12L12 4M4 4h8v8"/></svg></a>
  </div>
 <div class="pair">
-  <a class="score" id="score-daily" href="extended.html?v=6f4cba0e034437#daily"><span data-en="Daily Life" data-zh="日常生活"></span><time>0:45</time></a>
+  <a class="score" id="score-daily" href="extended.html?v=bd031cc773f5f2#daily"><span data-en="Daily Life" data-zh="日常生活"></span><time>0:45</time></a>
   <a class="silent" id="mix-daily" href="./"><span data-en="13 s cut" data-zh="13 秒短片"></span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12L12 4M4 4h8v8"/></svg></a>
  </div></div>
 </section></article>
@@ -369,7 +384,8 @@ function panel(){
  const i=playlist.indexOf(card);
  $('count').textContent=String(i+1).padStart(2,'0')+' / '+String(playlist.length).padStart(2,'0');
  $('feature').href=db.feature;
- $('longReel').href='extended.html?v=6f4cba0e034437&lang='+(L?'en':'zh');
+ $('longReel').href='extended.html?v=bd031cc773f5f2&lang='+(L?'en':'zh');
+ $('worldFull').href=$('longReel').href+'#world';
  for(const [id,path]of Object.entries(db.reels||{})){
   const short=$('mix-'+id),score=$('score-'+id);
   if(!score||!short)continue;
