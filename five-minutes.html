@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f8fc"><title>STRING · Five-minute film</title>
+<style>
+*{box-sizing:border-box}html{color:#171928;background:#fafaff;font-family:"Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:radial-gradient(ellipse 48vw 55vh at 9% -10%,#fff2f4,transparent),radial-gradient(ellipse 55vw 55vh at 96% 0,#e8e9ff,transparent);min-height:100vh;display:flow-root}
+main{width:min(94%,1220px,146vh);margin:clamp(16px,2.8vh,32px) auto 24px}header,footer,nav,a{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1rem;flex-wrap:wrap}header{margin-bottom:18px}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible{outline:3px solid #6347c5;outline-offset:4px}header a{font-size:clamp(1.45rem,3.6vw,2.1rem);font-weight:750;letter-spacing:-.045em;width:max-content}header a b{background:linear-gradient(107deg,#c42939 5%,#b82c79 44%,#343ebc 99%);background-clip:text;color:transparent}
+header a svg{width:1.25em;margin-right:.2em}header span{font-variant-numeric:tabular-nums;font-weight:550;font-size:.94rem;color:#4c5368}video{background:#101224;display:block;width:100%;aspect-ratio:16/9;border-radius:13px;box-shadow:0 9px 34px #28275418}
+nav{overflow:auto;gap:.84em;padding:12px 5px 14px;scrollbar-width:thin}button{flex:1 0 auto;text-align:left;cursor:pointer;color:#424a64;border:none;font-weight:550;line-height:1.3;font-family:inherit;font-size:clamp(.82rem,1.24vw,1rem);background:none;padding:8px 0;border-top:3px solid #dce0ea}
+button time{display:block;font-size:.8em;font-variant-numeric:tabular-nums;margin-bottom:6px}button[aria-current],button:hover{color:#493583;border-image:linear-gradient(to right,#d72d51,#5243bf) 1}
+footer{border-top:1px solid #d7d8e2;padding:16px 0;color:#384265;font-size:.92rem}footer div{display:flex;gap:1.4em}
+@media (max-width:650px){header{margin-bottom:14px}header span{font-size:.8rem}video{border-radius:7px}main{width:96%}nav{gap:14px;}footer{font-size:.82rem}footer div{gap:1em}}
+</style></head><body><main><header>
+<a href="./" aria-label="STRING project"><svg viewBox="0 0 38 34" aria-hidden="true"><defs><linearGradient id="s"><stop stop-color="#c92835"/><stop offset="1" stop-color="#4746c4"/></linearGradient></defs><path d="M3 25C7 15 21 5 26 8C34 13 7 29 13 14C17 5 31 2 31 8C32 16 19 23 20 28C21 32 31 23 35 18" stroke="url(#s)" stroke-width="3" fill="none" stroke-linecap="round"/></svg><b>STRING</b></a><span>5:00 &nbsp;·&nbsp; 1080p &nbsp;·&nbsp; 30 fps</span></header>
+<video id="feature" controls playsinline preload="metadata" crossorigin="anonymous" poster="media/five/poster.jpg" aria-label="STRING five-minute research film">
+<source type="video/mp4" src="https://raw.githubusercontent.com/ExcitedButter/STRING_web/main/_films/STRING-World-5min.mp4?v=543454b7d351"><track label="English" kind="captions" srclang="en" src="media/five/STRING-World-5min.en.vtt"><track label="简体中文" kind="captions" srclang="zh" src="media/five/STRING-World-5min.zh.vtt"></video>
+<nav aria-label="Film chapters"><button data-seek="0" id="film"><time>0:00</time>STRING World</button><button data-seek="2649" id="applications"><time>1:28</time>Applications</button><button data-seek="4607" id="self-evolution"><time>2:33</time>Self-Evolution</button><button data-seek="5357" id="comparison"><time>2:58</time>Comparison</button><button data-seek="5512" id="agent"><time>3:03</time>STRING Agent</button><button data-seek="6120" id="schema"><time>3:24</time>Physical Schema</button><button data-seek="7185" id="results"><time>3:59</time>Results</button><button data-seek="8277" id="rollout"><time>4:35</time>Real Robot</button></nav><footer><div><a href="https://raw.githubusercontent.com/ExcitedButter/STRING_web/main/_films/STRING-World-5min.mp4?v=543454b7d351" download>Download MP4 ↓</a><a href="media/five/STRING-World-5min-Captions.zip" download>Captions ↓</a></div><a href="./">Project website ↗</a></footer></main>
+<script>
+const v=document.getElementById('feature'),rows=[...document.querySelectorAll('button')];
+let prev=null;
+function focusRow(){let a=rows.filter(k=>+k.dataset.seek<=(v.currentTime+.01)*30).at(-1);if(a===prev||!a)return;if(prev)prev.removeAttribute('aria-current');a.setAttribute('aria-current','true');prev=a}
+function go(row){let cue=()=>{v.currentTime=Number(row.dataset.seek)/30+.001;v.play().catch(()=>{});};if(v.readyState)cue();else{v.addEventListener('loadedmetadata',cue,{once:true});v.load();}}
+rows.forEach(el=>el.onclick=()=>go(el));v.ontimeupdate=focusRow;focusRow();let req=rows.find(r=>r.id===new URL(location.href).searchParams.get('chapter'));if(req)go(req);
+</script></body></html>
