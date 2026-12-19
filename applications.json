@@ -201,8 +201,8 @@
         {
           "src": "media/v22/tasks/dressing.mp4?v=faad7e02a4e1",
           "label": [
-            "完整",
-            "Full"
+            "杏色短袖",
+            "Apricot"
           ],
           "frames": 420,
           "fps": 30.0,
@@ -214,8 +214,8 @@
         {
           "src": "media/edits/dressing-pace.mp4?v=a9f711af0554",
           "label": [
-            "实拍节奏",
-            "Reference pace"
+            "蓝灰侧拍",
+            "Side view"
           ],
           "frames": 174,
           "fps": 30.0,
@@ -224,10 +224,24 @@
           "rate": 1.0,
           "seconds": 5.8,
           "poster": "media/edits/dressing-pace.jpg?v=425fc1bb6da2"
+        },
+        {
+          "src": "media/edits/bedside.mp4?v=17c4c1734147",
+          "label": [
+            "卧室运镜",
+            "Moving camera"
+          ],
+          "frames": 174,
+          "fps": 30.0,
+          "w": 1920,
+          "h": 1080,
+          "rate": 1.0,
+          "seconds": 5.8,
+          "poster": "media/edits/bedside.jpg?v=a9fd802df776"
         }
       ]
     }
   ],
   "feature": "media/film/string-world-v22.mp4?v=d8dffb920cce",
-  "catalog": "82b33eef629296"
+  "catalog": "15cf6377fa0ab5"
 }

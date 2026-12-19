@@ -5,8 +5,8 @@
       "group": "science",
       "slug": "thread",
       "label": [
-        "全自主机器人小鼠模型腹腔镜缝合（仿真）",
-        "Fully autonomous robotic laparoscopic suturing on a mouse model (simulated)"
+        "达芬奇机器人缝合小鼠模型 · 仿真",
+        "Robotic suturing on a mouse model (simulated)"
       ],
       "poster": "media/v22/tasks/thread.jpg?v=e2f49b326644",
       "options": [
@@ -103,8 +103,8 @@
         {
           "src": "media/v22/tasks/shoelace.mp4?v=e5d603c3ec04",
           "label": [
-            "连续系带",
-            "Tying the bow"
+            "短版",
+            "Short"
           ],
           "frames": 796,
           "fps": 30.0,
@@ -129,7 +129,7 @@
           "src": "media/v22/tasks/dressing.mp4?v=faad7e02a4e1",
           "label": [
             "杏色短袖",
-            "Apricot T-shirt"
+            "Apricot"
           ],
           "frames": 420,
           "fps": 30.0,
@@ -141,8 +141,8 @@
         {
           "src": "media/edits/dressing-pace.mp4?v=a9f711af0554",
           "label": [
-            "灰蓝短袖",
-            "Blue T-shirt"
+            "蓝灰侧拍",
+            "Side view"
           ],
           "frames": 174,
           "fps": 30.0,
@@ -151,6 +151,20 @@
           "rate": 1.0,
           "seconds": 5.8,
           "poster": "media/edits/dressing-pace.jpg?v=425fc1bb6da2"
+        },
+        {
+          "src": "media/edits/bedside.mp4?v=17c4c1734147",
+          "label": [
+            "卧室运镜",
+            "Moving camera"
+          ],
+          "frames": 174,
+          "fps": 30.0,
+          "w": 1920,
+          "h": 1080,
+          "rate": 1.0,
+          "seconds": 5.8,
+          "poster": "media/edits/bedside.jpg?v=a9fd802df776"
         }
       ]
     },
@@ -471,6 +485,12 @@
     }
   ],
   "feature": "media/film/string-world-v22.mp4?v=d8dffb920cce",
-  "catalog": "787ea4268f4a17",
-  "deployment": "media/v22/STRING-Deployment.mp4?v=e012fec4b17f"
+  "catalog": "5335831138efed",
+  "deployment": "media/v22/STRING-Deployment.mp4?v=e012fec4b17f",
+  "detail": "media/edits/hem.mp4?v=e93a67832720",
+  "reels": {
+    "science": "media/edits/science.mp4?v=ffd0c11ca664",
+    "olympics": "media/edits/olympics.mp4?v=731761bc1756",
+    "daily": "media/edits/daily.mp4?v=b52d7dc6fd11"
+  }
 }
