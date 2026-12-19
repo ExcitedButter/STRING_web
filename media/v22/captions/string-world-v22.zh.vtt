@@ -62,206 +62,209 @@ STRING World
 00:01:22.867 --> 00:01:26.833 line:6% position:50% size:86% align:center
 手指依次拨动不同的琴弦。
 
-00:01:34.100 --> 00:01:35.800 line:80% position:50% size:88% align:center
-现实应用
+00:01:27.000 --> 00:01:31.033 line:80% position:50% size:88% align:center
+[竖琴声与背景音乐交织]
 
-00:01:36.233 --> 00:01:38.167 line:80% position:50% size:88% align:center
-科学、奥运和日常生活
+00:01:33.967 --> 00:01:35.667 line:80% position:50% size:88% align:center
+实际应用
 
-00:01:38.767 --> 00:01:42.667 line:82% position:50% size:88% align:center
-机器人辅助下的小鼠模型腹腔镜缝合（仿真）
+00:01:36.000 --> 00:01:38.033 line:80% position:50% size:88% align:center
+科学、奥运与日常生活
 
-00:01:42.733 --> 00:01:45.467 line:82% position:50% size:88% align:center
-右侧镜头跟随器械末端。
+00:01:38.233 --> 00:01:39.867 line:80% position:50% size:88% align:center
+科学
 
-00:01:45.700 --> 00:01:48.267 line:82% position:50% size:88% align:center
-两侧器械收紧松弛的缝线。
+00:01:39.900 --> 00:01:44.267 line:80% position:50% size:88% align:center
+全自主机器人小鼠模型腹腔镜缝合（仿真）
 
-00:01:48.400 --> 00:01:51.267 line:82% position:50% size:88% align:center
-器械末端分开，线环随之收紧。
+00:01:44.500 --> 00:01:48.800 line:80% position:50% size:88% align:center
+右侧镜头跟随器械和弯曲的缝线。
 
-00:01:51.500 --> 00:01:53.767 line:80% position:50% size:88% align:center
-机器人托稳一个培养皿。
+00:01:49.167 --> 00:01:53.500 line:80% position:50% size:88% align:center
+机器人将缝线收紧。
 
-00:01:53.833 --> 00:01:55.767 line:80% position:50% size:88% align:center
-尖端下方形成液颈。
+00:01:53.667 --> 00:01:55.500 line:80% position:50% size:88% align:center
+移液
 
-00:01:55.833 --> 00:01:58.800 line:80% position:50% size:88% align:center
-液滴脱离，落向液面。
+00:01:55.567 --> 00:01:57.433 line:80% position:50% size:88% align:center
+一滴红色液体落入培养皿。
 
-00:01:58.900 --> 00:02:02.000 line:80% position:50% size:88% align:center
-液滴落入红色液体，涟漪向外扩散。
+00:01:57.567 --> 00:02:00.933 line:80% position:50% size:88% align:center
+夹爪把玻片放到载物台上。
 
-00:02:02.033 --> 00:02:04.367 line:80% position:50% size:88% align:center
-液面逐渐平静。
-
-00:02:04.500 --> 00:02:06.500 line:14% position:50% size:88% align:center
-指尖夹住玻片。
-
-00:02:06.600 --> 00:02:09.500 line:14% position:50% size:88% align:center
-双手将玻片放在载物台上。
-
-00:02:09.767 --> 00:02:10.900 line:80% position:50% size:88% align:center
+00:02:01.867 --> 00:02:03.900 line:80% position:50% size:88% align:center
 奥运
 
-00:02:11.267 --> 00:02:13.833 line:80% position:50% size:88% align:center
-体前变向，接胯下运球。
+00:02:04.133 --> 00:02:06.333 line:80% position:50% size:88% align:center
+变向运球
 
-00:02:14.000 --> 00:02:16.533 line:80% position:50% size:88% align:center
-机器人收球，跳投。
+00:02:06.733 --> 00:02:09.267 line:80% position:50% size:88% align:center
+跳投
 
-00:02:16.900 --> 00:02:17.933 line:80% position:50% size:88% align:center
+00:02:09.600 --> 00:02:12.333 line:80% position:50% size:88% align:center
+上篮
+
+00:02:13.100 --> 00:02:15.233 line:80% position:50% size:88% align:center
 日常生活
 
-00:02:18.200 --> 00:02:20.233 line:80% position:50% size:88% align:center
-机器人将领口套过头部。
+00:02:15.500 --> 00:02:18.700 line:80% position:50% size:88% align:center
+系鞋带
 
-00:02:20.333 --> 00:02:22.200 line:80% position:50% size:88% align:center
-棉质上衣沿躯干落下。
+00:02:18.933 --> 00:02:23.167 line:80% position:50% size:88% align:center
+双手分别夹住鞋带的两端。
 
-00:02:22.300 --> 00:02:25.167 line:80% position:50% size:88% align:center
-仿真中的宇树 G1 将鞋带两端交叉。
+00:02:23.667 --> 00:02:26.433 line:80% position:50% size:88% align:center
+鞋带交叉。
 
-00:02:25.233 --> 00:02:27.233 line:80% position:50% size:88% align:center
-手指捏出两个线环。
+00:02:27.300 --> 00:02:30.900 line:80% position:50% size:88% align:center
+双手将鞋带弯成环。
 
-00:02:27.333 --> 00:02:29.833 line:80% position:50% size:88% align:center
-双手松开，蝴蝶结留在鞋面上。
+00:02:31.400 --> 00:02:36.033 line:80% position:50% size:88% align:center
+另一侧的鞋带穿出，形成第二个环。
 
-00:02:30.333 --> 00:02:32.567 line:2% position:67% size:63% align:center
-原有公式库包括固体、液体和气体模型。
+00:02:36.667 --> 00:02:40.733 line:80% position:50% size:88% align:center
+两个环分布在结心两侧。
 
-00:02:32.633 --> 00:02:34.867 line:2% position:67% size:63% align:center
-模空间为智能体提供候选求解规则。
+00:02:40.900 --> 00:02:43.467 line:80% position:50% size:88% align:center
+双手向两侧拉紧蝴蝶结。
 
-00:02:34.900 --> 00:02:37.133 line:2% position:67% size:63% align:center
-紧致化启发智能体选取关键物理量。
+00:02:43.600 --> 00:02:45.667 line:1% position:74% size:49% align:center
+示例中，智能体为模拟器加入音频。
 
-00:02:37.200 --> 00:02:39.500 line:2% position:67% size:63% align:center
-智能体写出声压与速度的演化方程。
+00:02:45.700 --> 00:02:47.833 line:1% position:74% size:49% align:center
+智能体加入弦节点和琴体模态。
 
-00:02:39.567 --> 00:02:41.767 line:2% position:67% size:63% align:center
-智能体将壁面运动加入边界约束。
+00:02:47.933 --> 00:02:50.400 line:1% position:74% size:49% align:center
+弦在锚点处的作用力驱动琴体模态。
 
-00:02:41.867 --> 00:02:43.800 line:2% position:67% size:63% align:center
-受全息对偶启发，边界检验发现额外能量。
+00:02:50.533 --> 00:02:52.933 line:1% position:74% size:49% align:center
+初次测试发现弦的端点发生漂移。
 
-00:02:43.900 --> 00:02:45.400 line:2% position:67% size:63% align:center
-验证失败，返回修改。
+00:02:53.033 --> 00:02:56.400 line:1% position:74% size:49% align:center
+智能体将弦的两个端点固定。
 
-00:02:45.467 --> 00:02:48.533 line:2% position:67% size:63% align:center
-智能体将更新公式改成中点格式。
+00:02:56.600 --> 00:02:58.567 line:1% position:74% size:49% align:center
+最高频模态失稳。
 
-00:02:48.633 --> 00:02:51.500 line:2% position:67% size:63% align:center
-修改后的公式通过边界验证。
+00:02:58.700 --> 00:03:01.900 line:1% position:74% size:49% align:center
+智能体改用辛欧拉小步积分，先更新速度。
 
-00:02:51.633 --> 00:02:55.000 line:2% position:67% size:63% align:center
-物理库新增声学求解器。
+00:03:01.967 --> 00:03:04.800 line:1% position:74% size:49% align:center
+四组示例弦链通过稳定性检查。
 
-00:02:55.533 --> 00:02:57.833 line:81% position:65% size:60% align:center
+00:03:04.900 --> 00:03:08.400 line:1% position:74% size:49% align:center
+音板与腔体的耦合模态采用双线性变换。
+
+00:03:08.867 --> 00:03:11.167 line:81% position:65% size:60% align:center
 STRING World 与四款仿真器对比
 
-00:02:57.833 --> 00:03:00.333 line:81% position:65% size:60% align:center
+00:03:11.167 --> 00:03:13.667 line:81% position:65% size:60% align:center
 表中列出各仿真器支持的物理类型。
 
-00:03:00.567 --> 00:03:04.600 line:75% position:50% size:88% align:center
+00:03:13.900 --> 00:03:17.933 line:75% position:50% size:88% align:center
 STRING Agent
 用于复杂灵巧操作的智能体策略。
 
-00:03:05.133 --> 00:03:08.500 line:53% position:50% size:88% align:center
+00:03:18.467 --> 00:03:21.833 line:53% position:50% size:88% align:center
 观察、演练、执行。切开面包，分别装盘。
 
-00:03:09.000 --> 00:03:11.967 line:90% position:50% size:88% align:center
+00:03:22.333 --> 00:03:25.300 line:90% position:50% size:88% align:center
 智能体从人类示范中提取手部运动。
 
-00:03:11.967 --> 00:03:15.500 line:90% position:50% size:88% align:center
+00:03:25.300 --> 00:03:28.833 line:90% position:50% size:88% align:center
 关键点跟随双手，记录分开面包的动作。
 
-00:03:16.033 --> 00:03:17.867 line:80% position:50% size:88% align:center
+00:03:29.367 --> 00:03:31.200 line:80% position:50% size:88% align:center
 智能体在 STRING World 中演练。
 
-00:03:18.033 --> 00:03:19.867 line:80% position:50% size:88% align:center
+00:03:31.367 --> 00:03:33.200 line:80% position:50% size:88% align:center
 同一场景出现在不同桌面上。
 
-00:03:19.867 --> 00:03:22.433 line:80% position:50% size:88% align:center
+00:03:33.200 --> 00:03:35.767 line:80% position:50% size:88% align:center
 模拟器重建两个盘子之间的面包。
 
-00:03:22.433 --> 00:03:24.133 line:80% position:50% size:88% align:center
+00:03:35.767 --> 00:03:37.467 line:80% position:50% size:88% align:center
 两只仿真机械臂进入画面。
 
-00:03:24.533 --> 00:03:26.267 line:17% position:30% size:47% align:center
+00:03:37.867 --> 00:03:39.600 line:17% position:30% size:47% align:center
 左下角流程图展示了物理图式。
 
-00:03:26.267 --> 00:03:27.900 line:17% position:30% size:47% align:center
+00:03:39.600 --> 00:03:41.233 line:17% position:30% size:47% align:center
 力的变化提示刀刃接触了面包。
 
-00:03:27.933 --> 00:03:30.033 line:17% position:30% size:47% align:center
+00:03:41.267 --> 00:03:43.367 line:17% position:30% size:47% align:center
 智能体比较各手指的受力。
 
-00:03:30.033 --> 00:03:32.200 line:17% position:30% size:47% align:center
+00:03:43.367 --> 00:03:45.533 line:17% position:30% size:47% align:center
 右侧记录逐项写入依据。
 
-00:03:32.433 --> 00:03:36.733 line:17% position:30% size:47% align:center
+00:03:45.767 --> 00:03:50.067 line:17% position:30% size:47% align:center
 一半面包滑落，智能体检查双手抓持情况。
 
-00:03:37.167 --> 00:03:41.800 line:17% position:30% size:47% align:center
+00:03:50.500 --> 00:03:55.133 line:17% position:30% size:47% align:center
 提起面包时，还要检查是否损坏。
 
-00:03:42.100 --> 00:03:46.700 line:17% position:30% size:47% align:center
+00:03:55.433 --> 00:04:00.033 line:17% position:30% size:47% align:center
 智能体检查两块面包是否分别落盘并已松手。
 
-00:03:47.033 --> 00:03:49.233 line:17% position:30% size:47% align:center
+00:04:00.367 --> 00:04:02.567 line:17% position:30% size:47% align:center
 换成雪球后，哪些检查可以复用？
 
-00:03:49.233 --> 00:03:51.467 line:17% position:30% size:47% align:center
+00:04:02.567 --> 00:04:04.800 line:17% position:30% size:47% align:center
 加入密度信息，判断积雪压实程度。
 
-00:03:51.700 --> 00:03:53.733 line:75% position:50% size:88% align:center
+00:04:05.033 --> 00:04:07.067 line:75% position:50% size:88% align:center
 机器人准备执行。
 
-00:03:53.833 --> 00:03:55.400 line:75% position:50% size:88% align:center
+00:04:07.167 --> 00:04:08.733 line:75% position:50% size:88% align:center
 机械手伸向面包。
 
-00:03:55.533 --> 00:03:57.767 line:75% position:50% size:88% align:center
+00:04:08.867 --> 00:04:11.100 line:75% position:50% size:88% align:center
 智能体直接输出 56 自由度动作。
 
-00:03:57.867 --> 00:04:00.433 line:75% position:76% size:43% align:center
+00:04:11.200 --> 00:04:13.767 line:75% position:76% size:43% align:center
 机器人将面包切开。
 
-00:04:00.667 --> 00:04:03.833 line:75% position:76% size:43% align:center
+00:04:14.000 --> 00:04:17.167 line:75% position:76% size:43% align:center
 机器人将两块面包分别放上两个盘子。
 
-00:04:04.333 --> 00:04:08.167 line:5% position:31% size:53% align:center
-自主执行时，机器人无需遥操作。
+00:04:17.600 --> 00:04:21.267 line:2% position:62% size:46% align:center
+共十项任务，每项试验二十次。
 
-00:04:09.133 --> 00:04:13.200 line:5% position:31% size:53% align:center
-每段 30 秒的片段以 7.5 倍速播放，用时 4 秒。
+00:04:21.533 --> 00:04:25.967 line:2% position:62% size:46% align:center
+真机自主执行。
 
-00:04:13.867 --> 00:04:17.933 line:5% position:31% size:53% align:center
-下方倍数等于任务平均用时除以画面展示的 4 秒。
+00:04:26.500 --> 00:04:30.600 line:2% position:62% size:46% align:center
+片段按原速的 3.75 倍播放。
 
-00:04:18.733 --> 00:04:23.067 line:79% position:50% size:88% align:center
-系鞋带平均用时 15.8 分钟，是画面展示时长的 237 倍。
+00:04:31.100 --> 00:04:34.800 line:2% position:62% size:46% align:center
+机器人团雪球、叠衣服并使用移液器。
 
-00:04:25.800 --> 00:04:29.300 line:34% position:50% size:46% align:center
-十项真机任务同时回放。
+00:04:35.467 --> 00:04:39.367 line:2% position:62% size:46% align:center
+机器人折纸盒与纸飞机。
 
-00:04:29.900 --> 00:04:34.400 line:34% position:50% size:46% align:center
-以 3 倍速播放，30 秒片段用时 10 秒。
+00:04:39.567 --> 00:04:43.567 line:2% position:62% size:46% align:center
+吹风机的气流让纸飞机起飞。
 
-00:04:35.467 --> 00:04:37.600 line:3% position:69% size:58% align:center
+00:04:44.367 --> 00:04:48.933 line:78% position:50% size:88% align:center
+最后一项任务是系鞋带。
+
+00:04:53.967 --> 00:05:00.900 line:58% position:50% size:42% align:center
+真机任务成功率
+
+00:05:04.800 --> 00:05:06.933 line:3% position:69% size:58% align:center
 十项任务，每项测试 20 次。
 
-00:04:37.733 --> 00:04:40.133 line:3% position:69% size:58% align:center
+00:05:07.067 --> 00:05:09.467 line:3% position:69% size:58% align:center
 接着对比四项最难的任务。
 
-00:04:40.367 --> 00:04:42.633 line:3% position:69% size:58% align:center
+00:05:09.700 --> 00:05:11.967 line:3% position:69% size:58% align:center
 两条绳子的初始姿态不同。
 
-00:04:42.733 --> 00:04:45.333 line:3% position:69% size:58% align:center
+00:05:12.067 --> 00:05:14.667 line:3% position:69% size:58% align:center
 两种情况下，机器人都完成打结。
 
-00:04:45.733 --> 00:04:48.433 line:76% position:50% size:88% align:center
+00:05:15.067 --> 00:05:17.767 line:76% position:50% size:88% align:center
 STRING
 观察、演练、执行。
 

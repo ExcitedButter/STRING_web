@@ -5,8 +5,8 @@
       "group": "science",
       "slug": "thread",
       "label": [
-        "机器人辅助下的小鼠模型腹腔镜缝合（仿真）",
-        "Robot-assisted laparoscopic suturing on a mouse model (simulated)"
+        "全自主机器人小鼠模型腹腔镜缝合（仿真）",
+        "Fully autonomous robotic laparoscopic suturing on a mouse model (simulated)"
       ],
       "poster": "media/v22/tasks/thread.jpg?v=e2f49b326644",
       "options": [
@@ -171,20 +171,20 @@
         "系紧双环结",
         "Tying a shoelace"
       ],
-      "poster": "media/v22/tasks/shoelace.jpg?v=383e5192062e",
+      "poster": "media/v22/tasks/shoelace.jpg?v=6de74bfc72c6",
       "options": [
         {
-          "src": "media/v22/tasks/shoelace.mp4?v=e2cbf9f62d06",
+          "src": "media/v22/tasks/shoelace.mp4?v=e5d603c3ec04",
           "label": [
             "短版",
             "Short"
           ],
-          "frames": 1056,
+          "frames": 796,
           "fps": 30.0,
           "w": 1920,
           "h": 1080,
           "rate": 1.0,
-          "seconds": 35.2
+          "seconds": 26.5333
         }
       ]
     },
@@ -228,6 +228,6 @@
       ]
     }
   ],
-  "feature": "media/film/string-world-v22.mp4?v=df533b70feb3",
-  "catalog": "dc1725c8891958"
+  "feature": "media/film/string-world-v22.mp4?v=d8dffb920cce",
+  "catalog": "82b33eef629296"
 }
