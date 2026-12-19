@@ -7,10 +7,3 @@ the halves of a deck.
 00:00:02.733 --> 00:00:06.400 line:6% position:50% size:86% align:center
 The cards spring free and interleave.
 
-00:00:06.400 --> 00:00:08.900 line:6% position:31% size:57% align:center
-Card gaps are sampled
-every 20 milliseconds.
-
-00:00:08.900 --> 00:00:12.000 line:6% position:31% size:57% align:center
-Sampled gaps stay positive.
-Edge strain is below 0.08%.
