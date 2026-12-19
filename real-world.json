@@ -49,18 +49,18 @@
       "poster": "media/v22/tasks/cell-culture.jpg?v=b1149feafcef",
       "options": [
         {
-          "src": "media/edits/microscope.mp4?v=56f5ba38077e",
+          "src": "media/edits/microscope.mp4?v=fae89c22c2cc",
           "label": [
-            "含显微镜",
-            "Full sequence"
+            "双手与显微镜",
+            "Hands & microscope"
           ],
-          "frames": 1205,
+          "frames": 937,
           "fps": 25.0,
           "w": 1920,
           "h": 1080,
           "rate": 1.0,
-          "seconds": 48.2,
-          "poster": "media/abd/b13.jpg?v=132dd8d87dfd"
+          "seconds": 37.48,
+          "poster": "media/abd/b13.jpg?v=c4be2a576d06"
         },
         {
           "src": "media/v22/tasks/cell-culture.mp4?v=938e54c0d296",
@@ -485,12 +485,12 @@
     }
   ],
   "feature": "media/film/string-world-v22.mp4?v=d8dffb920cce",
-  "catalog": "d738bbc10153c7",
+  "catalog": "0c226c6102ddc5",
   "deployment": "media/v22/STRING-Deployment.mp4?v=e012fec4b17f",
   "detail": "media/edits/hem.mp4?v=b6a6c0fbadd9",
   "reels": {
-    "science": "media/edits/science.mp4?v=ffd0c11ca664",
+    "science": "media/edits/science.mp4?v=7fe4f780f59c",
     "olympics": "media/edits/olympics.mp4?v=731761bc1756",
-    "daily": "media/edits/daily.mp4?v=1f0dca3a985f"
+    "daily": "media/edits/daily.mp4?v=bd96cbc9b83d"
   }
 }
