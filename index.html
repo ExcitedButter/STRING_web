@@ -4115,7 +4115,7 @@ void main(){
   const nextApp=addAction('next','Next video','M9 5l7 7-7 7',()=>changeApp(1));
   const playlistApp=addAction('playlist','Open application playlist','M3 5h18M3 12h9M3 19h9M16 10l6 5-6 5z',()=>{
     if(!cur||!cur.closest('#deployment'))return;
-    const url=new URL('applications.html',location.href);url.searchParams.set('v','ff763b561a2a7a');
+    const url=new URL('applications.html',location.href);url.searchParams.set('v','ef974a55aa8216');
     if(!document.documentElement.lang.startsWith('zh'))url.searchParams.set('lang','en');
     if(roomCut)url.searchParams.set('cut','2');
     else if(cur.id==='reel-a10'&&!shortCut)url.searchParams.set('cut','0');
