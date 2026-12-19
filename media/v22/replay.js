@@ -323,7 +323,7 @@ function rowRule(c,x,x1,y,col=light,w=1.35){line(c,[[x,y],[x1,y]],col,w)}
 function concepts(c,s,phone){
  const pos=phone?[141,440,739]:[310,960,1610];
  const yy=phone?187:151,kh=phone?177:183;
- const edge=phone?132:235;
+
  for(let i=0;i<3;i++){
   const a=s.hot[i];
   const eq=[
@@ -333,7 +333,7 @@ function concepts(c,s,phone){
   ][i];
   const old=eq[max(s.beat-1,0)],current=eq[s.beat];
   const z=old===current?1:step(s.queue[s.beat],s.queue[s.beat]+.48,s.sec);
-  const x=pos[i],w=phone?235:422;
+  const x=pos[i],w=phone?208:422;
   halo(c,x,yy,w*.74,kh*.83,[pale[i],'rgba(241,246,252,.7)'],.43+.52*a);
   if(phone&&i===2){
    math(c,'da',x,28,38,264);math(c,'db',x,68,38,270);
@@ -345,32 +345,76 @@ function concepts(c,s,phone){
    math(c,current,x,332+4*(1-z),31.5,480,.94*z,z);
   }else math(c,['sa','sb','sc'][i],x,308,32,267,.9);
   const rx=phone?112:223;
-  const lineY=phone?345:375;
-  rowRule(c,x-rx,x+rx,lineY,light,1.6);
+  const lineY=phone?335:362;
+  rowRule(c,x-rx,x+rx,lineY,light,0.9);
   if(a>0)fade(c,a,()=>rowRule(c,x-rx*a,x+rx*a,lineY,blue[i],3.15));
  }
- for(let j=0;j<2;j++){
-  const x1=pos[j]+edge,x2=pos[j+1]-edge;
-  flow(c,[[x1,yy],[x1+22,yy],[x2-22,yy],[x2,yy]],s.t*2-j,blue[j],phone?2.1:1.95,1)
+ // The two forward arrows remain present when a later module is active.
+ // The return circuit is a single parametric path. Its pulse reaches the first
+ // module just as the new wall or time integration rule starts to be written.
+ const rewind=band(-.1,1.20,s.rewrite,.23);
+ const emphasis=max(s.back,rewind,.26*step(25,33,s.sec));
+ const left='#1b67c4',mid='#8d44c2',right='#d44565';
+ function pointArrow(x,y,dx,dy,col,scale=1){
+  c.save();c.translate(x,y);c.rotate(Math.atan2(dy,dx));c.scale(scale,scale);
+  c.fillStyle=col;c.beginPath();c.moveTo(2,0);c.lineTo(-24,-13);
+  c.quadraticCurveTo(-27,-14,-26,-10);c.lineTo(-21,0);c.lineTo(-26,10);
+  c.quadraticCurveTo(-27,14,-24,13);c.closePath();c.fill();c.restore()
  }
- const y=phone?342:370,offset=phone?41:51,sz=phone?90:201;
- const trace=[ [pos[2]-sz,y+offset], [pos[2]-sz,y], [pos[0]+sz,y], [pos[0]+sz,y+offset] ];
- const endX=phone?10:46,end1=phone?MW-10:WIDE-46;
- const low=phone?425:442,high=phone?346:373;
- const a=band(-.1,1.14,s.rewrite,.15);
- // A common return path closes the search loop whenever a test rejects an update.
- fade(c,.38+.56*a,()=>{
-  const ax=phone?92:217,ay=phone?396:421,bx=phone?MW-92:WIDE-217;
-  const nodes=[[bx,high],[bx,ay],[ax,ay],[ax,high]];
-  rowRule(c,ax,bx,ay,'#b3cbd4',1.55);
-  line(c,[[bx-14,high],[bx,high],[bx,ay]],'#b3cbd4',1.55);
-  line(c,[[ax,ay],[ax,high]],'#b3cbd4',1.55);
-  line(c,[[ax-7,high+12],[ax,high],[ax+7,high+12]],'#577681',2.2);
-  if(a>0){
-   const phase=clamp(s.rewrite),z=phase<.1?[bx,mix(high,ay,10*phase)]:phase>.9?[ax,mix(ay,high,(phase-.9)*10)]:[mix(bx,ax,(phase-.1)/.8),ay];
-   disk(c,...z,6,blue[2]);disk(c,...z,2.4,paper);
-  }
+ for(let j=0;j<2;j++){
+  const x1=pos[j]+(phone?112:213),x2=pos[j+1]-(phone?112:213);
+  const g=ramp(c,x1,0,x2-x1,0,j?[mid,right]:[left,mid]),cnt=phone?.63:1;
+  const z=fract(s.sec*.65-j*.37),t=step(0,.92,z);
+  const hot=.27+.73*max(s.hot[j],s.hot[j+1]);
+  fade(c,.61+.23*hot,()=>line(c,[[x1,yy],[x2-8,yy]],g,6.4*cnt));
+  pointArrow(x2,yy,1,0,j?right:mid,cnt);
+  const tail=mix(x1,x2-19*cnt,t),tip=j?right:mid;
+  fade(c,band(0,.99,z,.14)*hot,()=>{
+   const u=max(x1,tail-(phone?32:95));
+   line(c,[[u,yy],[tail,yy]],ramp(c,u,0,max(tail-u,1),0,[tip+'02',tip]),cnt*9.5);
+   disk(c,tail,yy,10*cnt,tip);disk(c,tail,yy,4.2*cnt,'#ffffff')
+  });
+ }
+ const sx=phone?15:36,ex=(phone?MW:WIDE)-sx;
+ const low=phone?349:375,high=phone?260:151,reach=phone?35:73;
+ const radius=phone?14:35;
+ const rt=[[ex-reach,high],[ex-radius,high]];
+ function arc(cx,cy,r,a){
+  for(let k=1;k<=18;k++){let t=a+k/18*Math.PI*.5;rt.push([cx+r*cos(t),cy+r*sin(t)])}
+ }
+ arc(ex-radius,high+radius,radius,-Math.PI/2);
+ rt.push([ex,low-radius]);arc(ex-radius,low-radius,radius,0);
+ rt.push([sx+radius,low]);arc(sx+radius,low-radius,radius,Math.PI/2);
+ rt.push([sx,high+radius]);arc(sx+radius,high+radius,radius,Math.PI);
+ rt.push([sx+reach,high]);
+ const length=[0];for(let j=1;j<rt.length;j++)length.push(length[j-1]+Math.hypot(rt[j][0]-rt[j-1][0],rt[j][1]-rt[j-1][1]));
+ function at(t){
+  const u=clamp(t)*length[length.length-1];let j=1;while(j<length.length-1&&length[j]<u)j++;
+  return [0,1].map(i=>mix(rt[j-1][i],rt[j][i],(u-length[j-1])/(length[j]-length[j-1])))
+ }
+ const circuit=ramp(c,sx,0,ex-sx,0,[left,mid,right]);
+ const weight=phone?.71:1;
+ fade(c,.68+.32*emphasis,()=>{
+  line(c,rt,'#ffffff',14*weight);
+  line(c,rt,circuit,(5.5+2.8*emphasis)*weight);
+  for(let x of (phone?[298,581]:[634,1286]))pointArrow(x,low,-1,0,x<960?'#6157be':'#ae4ba7',weight*.97);
+  pointArrow(sx+reach,high,1,0,left,weight*1.14)
  });
+ // Keep directional movement visible between verification passes as well.
+ const p=rewind>.001?clamp(s.rewrite):fract(.219*s.sec+.12);
+ const intensity=(rewind>.001?rewind:.58*(1-s.back))*band(-.04,1.04,p,.095);
+ if(intensity>0)fade(c,intensity,()=>{
+  const v=at(p),d=at(p-.007);
+  const col=p<.24?right:p<.68?mid:left;
+  for(let j=28;j>0;j--){
+   const e=1-j/29;
+   fade(c,e*.83,()=>line(c,[at(p-.0055*j),at(p-.0055*(j-1))],col,(7+5*e)*weight))
+  }
+  disk(c,...v,22*weight,col+'3d');disk(c,...v,13.5*weight,col);disk(c,...v,6.7*weight,paper);
+  const w=at(p+.022);
+  pointArrow(...w,w[0]-v[0],w[1]-v[1],col,1.15*weight);
+ });
+
  const y0=phone?396:419,mask=phone?329:550,center=phone?MW/2:WIDE/2;
  const g=ramp(c,center-mask,y0,2*mask,0,['#ffffff00','#ffffff','#ffffff','#ffffff','#ffffff','#ffffff','#ffffff','#ffffff00']);
  c.fillStyle=g;c.fillRect(center-mask,y0-27,2*mask,53);
