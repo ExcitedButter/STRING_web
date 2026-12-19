@@ -171,10 +171,10 @@
         "系紧双环结",
         "Tying a shoelace"
       ],
-      "poster": "media/v22/tasks/shoelace.jpg?v=f2ccd4006376",
+      "poster": "media/v22/tasks/shoelace.jpg?v=e39d9f7f05c0",
       "options": [
         {
-          "src": "media/v22/tasks/shoelace.mp4?v=813da476876b",
+          "src": "media/v22/tasks/shoelace.mp4?v=0167b5bc995f",
           "label": [
             "短版",
             "Short"
@@ -243,5 +243,5 @@
     }
   ],
   "feature": "media/film/string-world-v22.mp4?v=d8dffb920cce",
-  "catalog": "0378b762eba72e"
+  "catalog": "0289e2dfb8052e"
 }

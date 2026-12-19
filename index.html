@@ -2393,7 +2393,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
         <h4 id="reels-daily-title"><span>Daily Life</span></h4>
         <div class="chapters" data-count="2">
           <figure id="reel-a9" class="chap" data-task="shoelace" aria-label="Play Tying a shoelace" data-ratio="1.777777778">
-            <div class="shot"><video data-clip="shoelace" data-src="media/v22/tasks/shoelace.mp4?v=813da476876b" poster="media/v22/tasks/shoelace.jpg?v=f2ccd4006376" aria-label="A simulated Unitree G1 crosses the laces, forms two loops and pulls the bow tight." muted loop playsinline preload="none"></video></div>
+            <div class="shot"><video data-clip="shoelace" data-src="media/v22/tasks/shoelace.mp4?v=0167b5bc995f" poster="media/v22/tasks/shoelace.jpg?v=e39d9f7f05c0" aria-label="A simulated Unitree G1 crosses the laces, forms two loops and pulls the bow tight." muted loop playsinline preload="none"></video></div>
             <figcaption>Tying a shoelace</figcaption>
           </figure>
           <figure id="reel-a10" class="chap" data-task="dressing" aria-label="Play Putting on a T-shirt" data-ratio="1.777777778">
@@ -4115,7 +4115,7 @@ void main(){
   const nextApp=addAction('next','Next video','M9 5l7 7-7 7',()=>changeApp(1));
   const playlistApp=addAction('playlist','Open application playlist','M3 5h18M3 12h9M3 19h9M16 10l6 5-6 5z',()=>{
     if(!cur||!cur.closest('#deployment'))return;
-    const url=new URL('applications.html',location.href);url.searchParams.set('v','cb6527d5681e5f');
+    const url=new URL('applications.html',location.href);url.searchParams.set('v','ff763b561a2a7a');
     if(!document.documentElement.lang.startsWith('zh'))url.searchParams.set('lang','en');
     if(roomCut)url.searchParams.set('cut','2');
     else if(cur.id==='reel-a10'&&!shortCut)url.searchParams.set('cut','0');
