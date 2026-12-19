@@ -122,7 +122,16 @@ body:not(.moving) .status i{background:#a2a7b3}
 @container(max-width:535px){.edits>div{flex:1 0 100%;justify-content:space-between}.edits a{flex:1;padding:0 6px;font-size:13px}}
 @media(max-width:565px){.edits>div{flex:1 0 100%;justify-content:space-between;gap:5px}.edits a{flex:1;padding:0 4px;font-size:13px}}
 @media(max-width:359px){.edits a{font-size:12px;gap:2px}}
-</style></head>
+</style><style>
+ .edits #longReel{background:var(--ink,#202637);color:white;border-color:transparent;font-size:13px;gap:7px;flex:none;padding:0 14px}
+ #longReel time{font:inherit;font-variant-numeric:tabular-nums;opacity:.81}
+ #longReel svg{width:14px;height:14px}
+ .edits #longReel:hover,.edits #longReel:focus-visible{background:var(--accent);color:#fff}
+ .edits h2{margin-left:auto}
+ @container(max-width:643px){.edits>div{flex:1 0 100%;justify-content:space-between}.edits>div a{flex:1;padding:0 6px}}
+ @media(max-width:680px){.edits>div{flex:1 0 100%;justify-content:space-between}.edits>div a{flex:1;padding:0 5px}}
+ @media(max-width:389px){.edits #longReel{font-size:12px;padding-inline:9px;gap:4px}.edits h2{font-size:12px}}
+ </style></head>
 <body>
 <header><div class="inner"><a class="word" href="./#deployment" aria-label="STRING"><svg viewBox="0 0 38 34" aria-hidden="true"><path d="M3 25C7 15 21 5 26 8C34 13 7 29 13 14C17 5 31 2 31 8C32 16 19 23 20 28C21 32 31 23 35 18"/></svg>STRING</a><span class="crumb">Real World</span><div class="tools"><a id="reelLink" href="./"><span data-zh="应用合辑" data-en="Applications reel"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/></svg></a><a id="feature" href="./"><span data-zh="主片" data-en="Full film"></span><svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button id="lang">EN</button></div></div></header>
 <main>
@@ -156,6 +165,7 @@ body:not(.moving) .status i{background:#a2a7b3}
 </div></div>
 <p id="alert" role="status"></p>
 <section class="edits" aria-labelledby="editsName">
+ <a href="extended.html?v=4322629301d9a5" id="longReel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2L14 8 4 14Z" fill="currentColor" stroke="none"/></svg><span data-zh="加长合辑" data-en="Extended reel"></span><time>1:42</time></a>
  <h2 id="editsName" data-en="13-second reels" data-zh="13 秒分组短片"></h2>
  <div>
  <a id="mix-science" href="./"><span data-en="Science" data-zh="科学"></span> ↗</a>
@@ -222,6 +232,7 @@ function panel(){
  const i=playlist.indexOf(card);
  $('count').textContent=String(i+1).padStart(2,'0')+' / '+String(playlist.length).padStart(2,'0');
  $('feature').href=db.feature;
+ $('longReel').href='extended.html?v=4322629301d9a5&lang='+(L?'en':'zh');
  for(const [id,path]of Object.entries(db.reels||{}))$('mix-'+id).href=path;
  $('count').hidden=key==='a10'&&!!db.detail;
  $('detailCut').hidden=!$('count').hidden;
