@@ -44,20 +44,7 @@
   function cueCover(){
     const cover=qs(screen,'.cover'),img=qs(cover,'img'),label=qs(btn,'span');
     const previews=JSON.parse(screen.getAttribute('data-chapter-stills'));
-    const shots=[
-      ["applications",3176,"Real-World Applications"],
-      ["science",3286,"Science"],
-      ["liquid",3441,"Liquid handling"],
-      ["slide",3676,"Handling a glass slide"],
-      ["olympics",3831,"Olympics"],
-      ["daily",4090,"Daily Life"],
-      ["comparison",5565,"Simulator comparison"],
-      ["schema",6616,"Physical schema"],
-      ['self-evolution',4472,'Self-evolution'],
-      ['harp',4965,'Acoustic boundary test'],
-      ['agent',5565,'STRING Agent'],
-      ['policy',5819,'STRING Agent']
-    ];
+    const shots=[["world-liquid",426,"Pouring liquid"],["surface-tension",546,"Jet cross-section and surface tension"],["world-air",686,"Air and a paper plane"],["world-cards",1124,"Shuffling cards"],["world-bread",1529,"Cutting bread"],["world-snow",1935,"Shaping snow"],["world-harp",2321,"Plucking the harp"],["applications",2813,"Real Application"],["thread",2960,"Simulated suturing"],["liquid",3345,"Pipetting"],["droplet",3474,"Droplet detachment"],["inside",3567,"Surface waves"],["slide",3735,"Placing a glass slide"],["basketball",3890,"Basketball"],["dressing",4105,"Putting on a T-shirt"],["shoelace",4268,"Tying a shoelace"],["self-evolution",4507,"Self-evolution"],["solver",4857,"Acoustic boundary test"],["comparison",5257,"Simulation comparison"],["agent",5412,"STRING Agent"],["policy",5546,"Watch, Rehearse, Perform"],["watch",5667,"Extract hand motion"],["rehearse",5878,"Rehearse"],["schema",6128,"Physical schema"],["perform",6948,"Perform"],["results",7323,"Results"],["rollout",7935,"Ten autonomous rollouts"],["numbers",8263,"Quantitative comparison"],["poses",8408,"Different starting poses"]];
     const choice=shots.find(a=>Math.abs(a[1]-target*30)<.1);
     if(!choice||!main.paused)return;
     const [key,frame,title]=choice;
@@ -142,9 +129,6 @@
   window.stringV19Caption=caption;
   const param=new URL(location.href).searchParams.get("chapter");
   // Honor existing time links independently of the layout below the player.
-  const frames=new Map([
-    ["film",0],["world",0],["applications",3176],["science",3286],["liquid",3441],["slide",3676],["olympics",3831],["daily",4090],["comparison",5565],["schema",6616],["deployment",3176],["basketball",3831],["shoelace",4264],["dressing",4090],["thread",3286],
-    ["self-evolution",4472],["harp",4965],["agent",5565],["policy",5819]
-  ]);
+  const frames=new Map([["world-liquid",426],["surface-tension",546],["world-air",686],["world-cards",1124],["world-bread",1529],["world-snow",1935],["world-harp",2321],["applications",2813],["thread",2960],["liquid",3345],["droplet",3474],["inside",3567],["slide",3735],["basketball",3890],["dressing",4105],["shoelace",4268],["self-evolution",4507],["solver",4857],["comparison",5257],["agent",5412],["policy",5546],["watch",5667],["rehearse",5878],["schema",6128],["perform",6948],["results",7323],["rollout",7935],["numbers",8263],["poses",8408],["film",0],["world",0],["weber",546],["water",426],["deployment",2813],["science",2960],["white-mouse",2960],["b12",2960],["b13",3345],["cell-culture",3345],["pipetting",3345],["liquid-drop",3474],["dye",3567],["mixing",3567],["glass",3735],["microscope",3735],["cell-counting",3735],["count",3735],["olympics",3890],["daily",4105],["laces",4268],["shoelaces",4268],["shirt",4105],["cloth",4105],["evolution",4507],["harp",2321],["audio",4857],["hand-motion",5667],["physical-schema",6128],["tasks",7935]]);
   if(frames.has(param))start(frames.get(param)/30,true);
 })();
