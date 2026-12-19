@@ -131,14 +131,18 @@ body:not(.moving) .status i{background:#a2a7b3}
  @container(max-width:643px){.edits>div{flex:1 0 100%;justify-content:space-between}.edits>div a{flex:1;padding:0 6px}}
  @media(max-width:680px){.edits>div{flex:1 0 100%;justify-content:space-between}.edits>div a{flex:1;padding:0 5px}}
  @media(max-width:389px){.edits #longReel{font-size:12px;padding-inline:9px;gap:4px}.edits h2{font-size:12px}}
- </style></head>
+ #detailCut{padding-inline:3px;text-decoration:none;border-radius:5px}
+ #detailCut svg{flex-shrink:0}#detailCut.active{color:var(--ink)}
+ #detailCut:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+ @media(max-width:380px){#detailCut{font-size:11px;padding-inline:0}#detailCut svg{width:13px}}
+</style></head>
 <body>
 <header><div class="inner"><a class="word" href="./#deployment" aria-label="STRING"><svg viewBox="0 0 38 34" aria-hidden="true"><path d="M3 25C7 15 21 5 26 8C34 13 7 29 13 14C17 5 31 2 31 8C32 16 19 23 20 28C21 32 31 23 35 18"/></svg>STRING</a><span class="crumb">Real World</span><div class="tools"><a id="reelLink" href="./"><span data-zh="应用合辑" data-en="Applications reel"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/></svg></a><a id="feature" href="./"><span data-zh="主片" data-en="Full film"></span><svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button id="lang">EN</button></div></div></header>
 <main>
 <nav id="tabs"></nav>
 <div class="grid">
 <article id="player">
-<div class="heading"><span id="id"></span><h1 id="title"></h1><span id="count"></span><a href="./" id="detailCut" hidden><span data-zh="衣摆近景" data-en="Hem close-up"></span> ↗</a></div>
+<div class="heading"><span id="id"></span><h1 id="title"></h1><span id="count"></span><a href="./" id="detailCut" hidden><span data-zh="衣摆近景" data-en="Hem close-up"></span><svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7V3h4M12 3h4v4M2 11v4h4M12 15h4v-4"/><circle cx="9" cy="9" r="2"/></svg></a></div>
 <div id="stage">
 <div id="screen">
 <video id="film" playsinline muted preload="metadata"></video><img id="cover" alt="">
@@ -186,11 +190,13 @@ let chosen={},pending=null,tick=0;
 const say=(a,b)=>L?b:a,node=(tag,title,cls='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=title;return el};
 const fmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 const duration=t=>t<60?String(+t.toFixed(1))+' s':fmt(Math.round(t));
-const clip=()=>card.options[take];
+let hemView=false;
+const clip=()=>hemView?{...card.options[2],src:db.detail}:card.options[take];
 function hint(id,name){const el=$(id);el.title=name;el.setAttribute('aria-label',name)}
 function initialCut(c){return c.key==='a10'&&c.options[2]?.frames===174?2:0}
 function urlFor(c,i){
  const u=new URL(location.href);u.hash='reel-'+c.key;
+ if(hemView&&c.key==='a10'&&i===2)u.searchParams.set('angle','hem');else u.searchParams.delete('angle');
  for(const [k,z]of [['lang',L?'en':''],['group',filter==='all'?'':filter],['cut',i||initialCut(c)?String(i):'']]){if(z)u.searchParams.set(k,z);else u.searchParams.delete(k)}
  return u.href
 }
@@ -236,17 +242,24 @@ function panel(){
  for(const [id,path]of Object.entries(db.reels||{}))$('mix-'+id).href=path;
  $('count').hidden=key==='a10'&&!!db.detail;
  $('detailCut').hidden=!$('count').hidden;
- if(db.detail)$('detailCut').href=db.detail;
+ if(db.detail&&key==='a10'){
+  const link=$('detailCut'),label=link.querySelector('span');
+  link.href=hemView?card.options[2].src:db.detail;
+  label.dataset.zh=hemView?'卧室全景':'衣摆近景';
+  label.dataset.en=hemView?'Wide view':'Hem close-up';
+  link.classList.toggle('active',hemView);
+  link.title=hemView?say('保持当前时间，切换至卧室全景','Keep this moment and switch to the wide shot'):say('查看双手拉平衣摆的近景','See both hands pull down the hem');
+ }
  $('reelLink').href=db.deployment;
- $('file').href=c.src;$('file').download='STRING-'+key+'-'+take+'.mp4';
+ $('file').href=c.src;$('file').download='STRING-'+key+'-'+(hemView?'hem':take)+'.mp4';
  $('resolution').textContent=c.w+' × '+c.h+' · '+(+(c.fps*c.rate).toFixed(1))+' fps';
  $('resolution').hidden=card.options.length>1&&innerWidth<730;
  $('chooser').replaceChildren();
  for(let [j,version] of card.options.entries()){
   if(card.options.length===1)break;
-  let b=node('button',key==='a10'&&card.options.length===3?version.label[L]:version.label[L]+' · '+duration(version.seconds));b.setAttribute('aria-pressed',String(take===j));
+  let b=node('button',key==='a10'&&card.options.length===3?version.label[L]:version.label[L]+' · '+duration(version.seconds));b.setAttribute('aria-pressed',String(!hemView&&take===j));
   b.onclick=()=>{
-   if(j===take)return;
+   if(j===take&&!hemView)return;
    const same=version.src===c.src,wasPlaying=!v.paused;
    if(same){take=j;chosen[key]=take;setRate();draw();if(!playing)updatePosition();return}
    select(key,j,wasPlaying,true)
@@ -296,18 +309,21 @@ function draw(){
  }
 }
 function setRate(){v.defaultPlaybackRate=clip().rate;v.playbackRate=clip().rate}
-function select(key,index,auto,stay=false){
+function select(key,index,auto,stay=false,showHem=false){
  if(pending){db=pending;pending=null}
  const found=db.cards.find(c=>c.key===key)||db.cards[0],idx=index??chosen[found.key]??initialCut(found);
  if(filter!=='all'&&found.group!==filter)filter='all';
  const pairedView=stay&&key==='a10'&&key===card?.key&&idx>0&&take>0&&found.options[idx]?.frames===174&&clip().frames===174;
- const hold=pairedView?Math.min(v.currentTime,(174-1)/30):0;
+ const detail=!!(showHem&&key==='a10'&&db.detail&&found.options[2]?.frames===174);
+ const moment=pairedView?Math.min(v.currentTime,173/30):0;
+ const hold=detail&&(moment<92/30||moment>=154/30)?92/30:moment;
+ hemView=detail;
  v.pause();token++;card=found;take=idx>=0&&idx<card.options.length?idx:0;chosen[card.key]=take;
  const src=clip().src;
  $('cover').src=clip().poster||card.poster;$('cover').hidden=false;
  v.poster=clip().poster||card.poster;v.src=src;v.loop=!continuous;setRate();v.load();
  draw();
- if(pairedView&&hold>0){
+ if((pairedView||detail)&&hold>0){
   const expected=token;
   v.addEventListener('loadedmetadata',()=>{
    if(token!==expected)return;
@@ -321,7 +337,8 @@ function route(){
  const key=location.hash.replace(/^#(?:reel-)?/,'').toLowerCase(),p=new URL(location.href).searchParams;
  filter=Object.hasOwn(groups,p.get('group'))?p.get('group'):'all';
  const match=db.cards.find(c=>c.key===key)||db.cards.find(c=>filter==='all'||c.group===filter);
- select(match.key,p.has('cut')?Number(p.get('cut')):initialCut(match),false)
+ const detail=match.key==='a10'&&p.get('angle')==='hem'&&!!db.detail;
+ select(match.key,detail?2:p.has('cut')?Number(p.get('cut')):initialCut(match),false,false,detail)
 }
 function seek(){if(!Number.isFinite(v.duration))return;v.currentTime=Math.min(v.duration-.01,v.duration*slider.value/10000);$('cover').hidden=true}
 function fullscreen(){
@@ -335,6 +352,10 @@ v.addEventListener('ended',()=>{if(continuous)step(1,true)});
 v.addEventListener('loadedmetadata',()=>{setRate();if(!playing)updatePosition()});
 v.addEventListener('seeked',()=>{if(!playing){$('center').hidden=v.currentTime>.015;updatePosition()}});
 v.addEventListener('error',()=>flash(say('未能加载，点播放重试。','Unable to load. Press play to retry.')));
+$('detailCut').onclick=e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||card?.key!=='a10'||!db.detail)return;
+ e.preventDefault();select('a10',2,!v.paused,true,!hemView)
+};
 $('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
 $('again').onclick=()=>{continuous=!continuous;v.loop=!continuous;$('again').setAttribute('aria-pressed',String(continuous))};
 $('play').onclick=$('center').onclick=()=>{if(v.error)v.load();toggle()};v.onclick=toggle;v.ondblclick=fullscreen;
@@ -394,11 +415,11 @@ async function refresh(){
   const data=await catalogue();
   if(data.cards.length!==14||JSON.stringify(db)===JSON.stringify(data))return;
   const updated=data.cards.find(c=>c.key===card.key);
-  const unchanged=updated?.options[take]?.src===clip().src;
+  const unchanged=(hemView?data.detail:updated?.options[take]?.src)===clip().src;
   if(unchanged&&data.feature===db.feature&&JSON.stringify(data.reels)===JSON.stringify(db.reels)&&data.deployment===db.deployment&&data.detail===db.detail&&JSON.stringify(data.cards)===JSON.stringify(db.cards)){db.catalog=data.catalog;return}
   if(!unchanged&&(!v.paused||v.currentTime>.01)){pending=data;return}
   db=data;pending=null;
-  if(unchanged){card=updated;draw()}else{select(card.key,take,false);flash(say('当前影片已更新。','Clip updated.'))}
+  if(unchanged){card=updated;draw()}else{select(card.key,take,false,false,hemView);flash(say('当前影片已更新。','Clip updated.'))}
  }catch(e){}
 }
 refresh();setInterval(refresh,30000);document.addEventListener('visibilitychange',refresh);
