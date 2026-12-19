@@ -2397,7 +2397,7 @@ html{--k:1;--vw:calc(1vw / var(--k));--vh:calc(1vh / var(--k));--svh:calc(1svh /
             <figcaption>Tying a shoelace</figcaption>
           </figure>
           <figure id="reel-a10" class="chap" data-task="dressing" aria-label="Play Putting on a T-shirt" data-ratio="1.777777778">
-            <div class="shot"><video data-clip="dressing" data-src="media/edits/bedside.mp4?v=050ac37762bf" poster="media/edits/bedside.jpg?v=f817196fa0fa" data-archive-src="media/v22/tasks/dressing.mp4?v=faad7e02a4e1" data-archive-poster="media/v22/tasks/dressing.jpg?v=8006c7f810df" aria-label="The robot lifts the cotton T-shirt, guides its head through the collar and straightens the hem." muted loop playsinline preload="none"></video></div>
+            <div class="shot"><video data-clip="dressing" data-src="media/edits/bedside.mp4?v=5adad8c78e6e" poster="media/edits/bedside.jpg?v=470dcf6f77a7" data-archive-src="media/v22/tasks/dressing.mp4?v=2aea0857deb6" data-archive-poster="media/v22/tasks/dressing.jpg?v=41668db9b691" aria-label="The robot lifts the cotton T-shirt, guides its head through the collar and straightens the hem." muted loop playsinline preload="none"></video></div>
             <figcaption>Putting on a T-shirt</figcaption>
           </figure>
         </div>
@@ -4054,7 +4054,7 @@ void main(){
     open(n,true);(step===1?nextApp:prevApp).focus({preventScroll:true});
   }
 
-  const roomSrc='media/edits/bedside.mp4?v=050ac37762bf',roomPoster='media/edits/bedside.jpg?v=f817196fa0fa';
+  const roomSrc='media/edits/bedside.mp4?v=5adad8c78e6e',roomPoster='media/edits/bedside.jpg?v=470dcf6f77a7';
   const paceSrc='media/edits/dressing-pace.mp4?v=a284e5b67b9c';
   function shirtMoment(from,to,t){
  const poses=[0,2,4,6,7,9,11,13,15,17,18,20,22,24,26,27,29,31,33,34,36,38,40,41,43,45,47,48,50,52,53,55,56,58,60,61,63,64,66,68,70,72,74,76,78,81,83,85,88,90,93,96,98,101,104,107,110,113,116,119,123,127,130,134,138,142,146,150,154,157,161,164,168,171,175,178,181,184,188,191,194,197,201,205,208,212,216,219,222,225,227,230,232,234,236,238,240,242,243,245,247,248,250,251,253,254,256,257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,273,274,275,276,277,278,280,281,282,284,286,288,290,292,294,297,299,302,305,308,312,316,319,323,326,329,332,334,337,339,342,344,346,349,351,353,356,358,360,362,364,366,368,370,371,373,374,376,377,379,380];
@@ -4092,7 +4092,7 @@ void main(){
     paceBtn.hidden=!available;
     if(!available)return;
     paceText.nodeValue='';
-    paceBtn.title=shortCut?'Play the 14 s apricot T-shirt film':'Play the 5.8 s six-angle cut';
+    paceBtn.title=shortCut?'Play the 14 s cotton T-shirt film':'Play the 5.8 s six-angle cut';
     paceBtn.setAttribute('aria-label',paceBtn.title);
   }
 
@@ -4122,7 +4122,7 @@ void main(){
   const nextApp=addAction('next','Next video','M9 5l7 7-7 7',()=>changeApp(1));
   const playlistApp=addAction('playlist','Open application playlist','M3 5h18M3 12h9M3 19h9M16 10l6 5-6 5z',()=>{
     if(!cur||!cur.closest('#deployment'))return;
-    const url=new URL('applications.html',location.href);url.searchParams.set('v','2a685b04f2714d');
+    const url=new URL('applications.html',location.href);url.searchParams.set('v','8a42e20f6ddf76');
     if(!document.documentElement.lang.startsWith('zh'))url.searchParams.set('lang','en');
     if(roomCut)url.searchParams.set('cut','2');
     else if(cur.id==='reel-a10'&&!shortCut)url.searchParams.set('cut','0');

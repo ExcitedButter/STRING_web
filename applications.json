@@ -196,13 +196,13 @@
         "穿短袖",
         "Putting on a T-shirt"
       ],
-      "poster": "media/v22/tasks/dressing.jpg?v=8006c7f810df",
+      "poster": "media/v22/tasks/dressing.jpg?v=41668db9b691",
       "options": [
         {
-          "src": "media/v22/tasks/dressing.mp4?v=faad7e02a4e1",
+          "src": "media/v22/tasks/dressing.mp4?v=2aea0857deb6",
           "label": [
-            "杏色短袖",
-            "Apricot"
+            "长版 14 秒",
+            "14 s cut"
           ],
           "frames": 420,
           "fps": 30.0,
@@ -226,10 +226,10 @@
           "poster": "media/edits/dressing-pace.jpg?v=24aba24150c8"
         },
         {
-          "src": "media/edits/bedside.mp4?v=050ac37762bf",
+          "src": "media/edits/bedside.mp4?v=5adad8c78e6e",
           "label": [
-            "卧室运镜",
-            "Moving camera"
+            "灰蓝短袖",
+            "Blue tee"
           ],
           "frames": 174,
           "fps": 30.0,
@@ -237,11 +237,11 @@
           "h": 1080,
           "rate": 1.0,
           "seconds": 5.8,
-          "poster": "media/edits/bedside.jpg?v=f817196fa0fa"
+          "poster": "media/edits/bedside.jpg?v=470dcf6f77a7"
         }
       ]
     }
   ],
   "feature": "media/film/string-world-v22.mp4?v=d8dffb920cce",
-  "catalog": "9de15386f790db"
+  "catalog": "3e2afb707affbe"
 }
